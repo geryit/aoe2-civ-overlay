@@ -268,10 +268,29 @@ async function findTeamsByText(frame, civs) {
     const name = matchCiv(w.text, civNames);
     if (!name) continue;
     const c = center(w);
-    if (found.some((f) => Math.abs(f.x - c.x) < W * 0.02 && Math.abs(f.y - c.y) < H * 0.02)) continue;
-    found.push({ civ: civByName.get(name), x: c.x, y: c.y, w });
+    found.push({ civ: civByName.get(name), x: c.x, y: c.y, h: w.y1 - w.y0, len: w.text.length, w });
   }
-  const sides = [found.filter((f) => f.x < W / 2), found.filter((f) => f.x >= W / 2)].map((side) => side.sort((a, b) => a.x - b.x));
+  found.sort((a, b) => a.len - b.len);
+  const unique = [];
+  for (const f of found)
+    if (!unique.some((u) => u.civ === f.civ && Math.abs(u.x - f.x) < W * 0.06 && Math.abs(u.y - f.y) < u.h * 1.5)) unique.push(f);
+  const rows = [];
+  for (const f of [...unique].sort((a, b) => a.y - b.y)) {
+    const row = rows.find((r) => Math.abs(r.y - f.y) < Math.max(r.h, f.h) * 0.6);
+    if (row) row.items.push(f);
+    else rows.push({ y: f.y, h: f.h, items: [f] });
+  }
+  const line = rows
+    .map((r) => r.items)
+    .filter((items) => items.some((f) => f.x < W / 2) && items.some((f) => f.x >= W / 2))
+    .sort((a, b) => b.length - a.length)[0];
+  if (!line) return null;
+  const seen = new Set();
+  const picked = line.filter((f) => {
+    const key = `${f.x < W / 2}:${f.civ}`;
+    return !seen.has(key) && seen.add(key);
+  });
+  const sides = [picked.filter((f) => f.x < W / 2), picked.filter((f) => f.x >= W / 2)].map((side) => side.sort((a, b) => a.x - b.x));
   if (!sides[0].length || !sides[1].length || sides.some((s) => s.length > 4)) return null;
   const playerWords = words
     .map((w) => ({ w, m: names.length ? matchToken(w.text, names) : null, ...center(w) }))
