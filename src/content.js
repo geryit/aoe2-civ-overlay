@@ -6,8 +6,7 @@
   const COLORS = { blue: '#5b86ff', red: '#ff5252', green: '#4bd65f', yellow: '#ffd60a', cyan: '#34d8f2', purple: '#db6cf2', orange: '#ff9a33' };
 
   let active = false;
-  let scanBtn;
-  let root, bar, statusEl, sides = [], hidden = false, scanning = false, userScale = 0.893, resizeObs;
+  let root, sides = [], hidden = false, scanning = false, userScale = 0.893, resizeObs;
   let last = null, civs = null, videoKey = null;
 
   const el = (tag, props = {}, children = []) => {
@@ -40,24 +39,15 @@
   function ensureUi() {
     if (root && root.isConnected && root.parentElement === host()) return;
     root?.remove();
-    statusEl = el('span', { class: 'aoe2ov-status', text: 'Alt+S' });
-    bar = el('div', { class: 'aoe2ov-bar', 'data-pos': 'bar' }, [
-      (scanBtn = el('button', { class: 'aoe2ov-scan', title: 'Scan civs (Alt+S)', text: 'Scan', onclick: (e) => { e.stopPropagation(); scan(); } })),
-      statusEl,
-      el('button', { class: 'aoe2ov-btn', title: 'Smaller (Alt+-)', text: 'A−', onclick: (e) => { e.stopPropagation(); bump(-1); } }),
-      el('button', { class: 'aoe2ov-btn', title: 'Bigger (Alt+=)', text: 'A+', onclick: (e) => { e.stopPropagation(); bump(1); } }),
-      el('button', { class: 'aoe2ov-btn', title: 'Close (extension icon to reopen)', text: '×', onclick: (e) => { e.stopPropagation(); deactivate(); } }),
-    ]);
     sides = [0, 1].map((i) => el('div', { class: `aoe2ov-side aoe2ov-side${i + 1}`, 'data-pos': `side${i}` }));
-    bar.dataset.origin = 'center';
     sides[0].dataset.origin = 'left';
     sides[1].dataset.origin = 'right';
-    root = el('div', { class: 'aoe2ov-root' }, [bar, ...sides]);
+    root = el('div', { class: 'aoe2ov-root' }, sides);
     host().append(root);
-    for (const node of [bar, ...sides]) makeDraggable(node);
+    for (const node of sides) makeDraggable(node);
     chrome.storage.local.get([POS_KEY, SCALE_KEY]).then((r) => {
       const pos = r[POS_KEY] || {};
-      for (const node of [bar, ...sides]) if (pos[node.dataset.pos]) place(node, pos[node.dataset.pos]);
+      for (const node of sides) if (pos[node.dataset.pos]) place(node, pos[node.dataset.pos]);
       userScale = r[SCALE_KEY] || DEFAULT_SCALE;
       applyScale();
     });
@@ -78,11 +68,7 @@
 
   function deactivate() {
     active = false;
-    resizeObs?.disconnect();
-    root?.remove();
-    root = null;
-    last = null;
-    videoKey = null;
+    setHidden(true);
   }
 
   function setHidden(v) {
@@ -94,10 +80,10 @@
     if (!root) return;
     const h = host().getBoundingClientRect().height || 720;
     const z = Math.min(2.2, Math.max(0.55, h / 720)) * userScale;
-    for (const node of [bar, ...sides]) {
+    for (const node of sides) {
       const o = node.dataset.origin;
-      node.style.transformOrigin = o === 'center' ? 'top center' : o === 'right' ? 'top right' : 'top left';
-      node.style.transform = `${o === 'center' ? 'translateX(-50%) ' : ''}scale(${z.toFixed(3)})`;
+      node.style.transformOrigin = o === 'right' ? 'top right' : 'top left';
+      node.style.transform = `scale(${z.toFixed(3)})`;
     }
   }
 
@@ -115,7 +101,7 @@
 
   function makeDraggable(node) {
     node.addEventListener('mousedown', (e) => {
-      if (e.target.closest('button') || e.button !== 0) return;
+      if (e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
       const box = node.parentElement.getBoundingClientRect();
@@ -149,6 +135,10 @@
     if (!c) return el('div', { class: 'aoe2ov-row', text: entry.civ });
     const color = COLORS[entry.color] || '#e6e6e6';
     const details = el('div', { class: 'aoe2ov-details' }, [
+      el('div', { class: 'aoe2ov-dlabel', text: 'Best units' }),
+      el('ol', { class: 'aoe2ov-best' }, c.bestUnits.map((u, i) =>
+        el('li', {}, [el('i', { text: String(i + 1) }), el('img', { src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: '' }), el('span', { text: u.name })])
+      )),
       el('div', { class: 'aoe2ov-dname', text: `${c.name} · ${c.type}` }),
       el('ul', {}, c.bonuses.map((b) => el('li', { text: b }))),
       c.teamBonus && el('div', { class: 'aoe2ov-dteam', text: `Team: ${c.teamBonus}` }),
@@ -178,16 +168,6 @@
     sides.forEach((side, i) => side.replaceChildren(...(teams[i] || []).map((e) => row(e, i))));
   }
 
-  const setStatus = (t) => statusEl && (statusEl.textContent = t);
-
-  function setScanning(v) {
-    scanning = v;
-    if (!scanBtn) return;
-    scanBtn.textContent = v ? 'Scanning…' : 'Scan';
-    scanBtn.disabled = v;
-    bar?.classList.toggle('aoe2ov-busy', v);
-  }
-
   function grabFrame(v) {
     const h = Math.min(FRAME_MAX_H, v.videoHeight);
     const canvas = document.createElement('canvas');
@@ -204,41 +184,38 @@
     const v = video();
     ensureUi();
     setHidden(false);
-    if (!v || !v.videoWidth || v.readyState < 2) return setStatus('video not ready');
-    if (document.querySelector('#movie_player.ad-showing')) return setStatus('ad playing');
+    if (!v || !v.videoWidth || v.readyState < 2 || document.querySelector('#movie_player.ad-showing')) {
+      chrome.runtime.sendMessage({ type: 'badge', state: 'none' }).catch(() => {});
+      return;
+    }
     const key = currentVideoId();
     if (key !== videoKey) {
       videoKey = key;
       last = null;
       render({ teams: [] });
     }
-    let dataUrl, grabMs;
+    let dataUrl;
     try {
-      const g0 = performance.now();
       dataUrl = grabFrame(v);
-      grabMs = Math.round(performance.now() - g0);
     } catch {
-      return setStatus('cannot read frame');
+      chrome.runtime.sendMessage({ type: 'badge', state: 'error' }).catch(() => {});
+      return;
     }
-    setStatus('');
-    setScanning(true);
+    scanning = true;
     let res;
     try {
       res = await chrome.runtime.sendMessage({ type: 'frame', dataUrl, videoId: key, force });
     } catch {
-      return setStatus('reload page');
+      return;
     } finally {
-      setScanning(false);
+      scanning = false;
     }
-    if (!res || res.status === 'busy') return;
-    if (res.status === 'error') return setStatus('error');
+    if (!res || res.status === 'busy' || res.status === 'error') return;
     civs = res.civs;
     if (res.teams) {
       last = res;
       render(res);
     }
-    setStatus(res.status === 'none' ? (last ? 'no HUD' : 'no civs') : res.status === 'same' ? '' : `${(res.ms / 1000).toFixed(1)}s`);
-    if (statusEl) statusEl.title = Object.entries({ frame: grabMs, ...(res.times || {}) }).map(([k, v]) => `${k} ${v}ms`).join(' · ');
   }
 
   addEventListener(
@@ -265,5 +242,11 @@
     else activate();
   });
 
-  document.addEventListener('yt-navigate-finish', () => active && currentVideoId() !== videoKey && videoKey && deactivate());
+  document.addEventListener('yt-navigate-finish', () => {
+    if (!videoKey || currentVideoId() === videoKey) return;
+    deactivate();
+    last = null;
+    videoKey = null;
+    render({ teams: [] });
+  });
 })();

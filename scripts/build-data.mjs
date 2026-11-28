@@ -4,6 +4,18 @@ const data = JSON.parse(fs.readFileSync('ref/data.json', 'utf8'));
 const strings = JSON.parse(fs.readFileSync('ref/strings_en.json', 'utf8'));
 const curated = JSON.parse(fs.readFileSync('data/curated.json', 'utf8'));
 const spikes = JSON.parse(fs.readFileSync('data/spike.json', 'utf8'));
+const UNIT_ALIASES = { 'heavy cav archer': 'heavy cavalry archer', 'crossbowman (castle age)': 'crossbowman' };
+const allUnits = new Map();
+for (const f of fs.readdirSync('ref/trees'))
+  for (const u of JSON.parse(fs.readFileSync(`ref/trees/${f}`, 'utf8')).units_techs)
+    if (u.use_type === 'Unit' && !allUnits.has(u.name.toLowerCase())) allUnits.set(u.name.toLowerCase(), u.picture_index);
+const unitIcon = (n) => {
+  const key = UNIT_ALIASES[n.toLowerCase()] ?? n.toLowerCase();
+  const icon = allUnits.get(key);
+  if (icon == null) throw new Error(`no icon for unit ${n}`);
+  return icon;
+};
+
 const CODES = {
   Armenians: 'ARM', Aztecs: 'AZT', Bengalis: 'BEN', Berbers: 'BER', Bohemians: 'BOH', Britons: 'BRI', Bulgarians: 'BUL',
   Burgundians: 'BUR', Burmese: 'BRM', Byzantines: 'BYZ', Celts: 'CEL', Chinese: 'CHI', Cumans: 'CUM', Danes: 'DAN',
@@ -53,9 +65,10 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
     uu,
     uniqueTechs,
     teamBonus: pick('Team Bonus:'),
-    bestUnits: curated[name] || null,
+    bestUnits: (curated[name] || []).slice(0, 3).map((n) => ({ name: n, icon: unitIcon(n) })),
   };
 });
 fs.writeFileSync('data/civs.json', JSON.stringify(civs, null, 1));
-const missing = civs.filter((c) => !c.bestUnits).map((c) => c.name);
-console.log(`civs: ${civs.length}, without curated best units: ${missing.join(', ') || 'none'}`);
+const noIcon = civs.flatMap((c) => c.bestUnits.filter((u) => !fs.existsSync(`assets/units/${u.icon}.png`)).map((u) => `${c.name}: ${u.name}`));
+if (noIcon.length) throw new Error(`missing unit icon files: ${noIcon.join(', ')}`);
+console.log(`civs: ${civs.length}`);

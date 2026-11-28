@@ -29,10 +29,18 @@
   ],
   "teamBonus": "Infantry +2 line of sight",
   "bestUnits": [
-   "Composite Bowman",
-   "Warrior Priest",
-   "Champion",
-   "Halberdier"
+   {
+    "name": "Composite Bowman",
+    "icon": 407
+   },
+   {
+    "name": "Warrior Priest",
+    "icon": 409
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   }
   ]
  },
  {
@@ -60,10 +68,18 @@
   ],
   "teamBonus": "Relics generate +33% gold",
   "bestUnits": [
-   "Jaguar Warrior",
-   "Eagle Warrior",
-   "Arbalester",
-   "Monk"
+   {
+    "name": "Jaguar Warrior",
+    "icon": 110
+   },
+   {
+    "name": "Eagle Warrior",
+    "icon": 148
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -92,10 +108,18 @@
   ],
   "teamBonus": "Trade Units generate +10% food in addition to gold",
   "bestUnits": [
-   "Ratha",
-   "Elephant Archer",
-   "Battle Elephant",
-   "Elite Skirmisher"
+   {
+    "name": "Ratha",
+    "icon": 389
+   },
+   {
+    "name": "Elephant Archer",
+    "icon": 393
+   },
+   {
+    "name": "Battle Elephant",
+    "icon": 228
+   }
   ]
  },
  {
@@ -126,10 +150,18 @@
   ],
   "teamBonus": "Genitour available at the Archery Range starting in Castle Age",
   "bestUnits": [
-   "Camel Archer",
-   "Genitour",
-   "Hussar",
-   "Heavy Camel Rider"
+   {
+    "name": "Camel Archer",
+    "icon": 191
+   },
+   {
+    "name": "Genitour",
+    "icon": 201
+   },
+   {
+    "name": "Hussar",
+    "icon": 103
+   }
   ]
  },
  {
@@ -162,10 +194,18 @@
   ],
   "teamBonus": "Markets work +80% faster",
   "bestUnits": [
-   "Hussite Wagon",
-   "Hand Cannoneer",
-   "Houfnice",
-   "Halberdier"
+   {
+    "name": "Hussite Wagon",
+    "icon": 370
+   },
+   {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   {
+    "name": "Houfnice",
+    "icon": 372
+   }
   ]
  },
  {
@@ -192,10 +232,18 @@
   ],
   "teamBonus": "Archery Ranges work +10% faster",
   "bestUnits": [
-   "Longbowman",
-   "Arbalester",
-   "Halberdier",
-   "Trebuchet"
+   {
+    "name": "Longbowman",
+    "icon": 41
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Halberdier",
+    "icon": 104
+   }
   ]
  },
  {
@@ -223,10 +271,18 @@
   ],
   "teamBonus": "Blacksmiths work +80% faster",
   "bestUnits": [
-   "Konnik",
-   "Crossbowman (Castle Age)",
-   "Champion",
-   "Hussar"
+   {
+    "name": "Konnik",
+    "icon": 249
+   },
+   {
+    "name": "Crossbowman (Castle Age)",
+    "icon": 18
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   }
   ]
  },
  {
@@ -258,10 +314,18 @@
   ],
   "teamBonus": "Relics generate food in addition to gold",
   "bestUnits": [
-   "Paladin",
-   "Coustillier",
-   "Flemish Militia",
-   "Arbalester"
+   {
+    "name": "Paladin",
+    "icon": 2
+   },
+   {
+    "name": "Coustillier",
+    "icon": 355
+   },
+   {
+    "name": "Flemish Militia",
+    "icon": 354
+   }
   ]
  },
  {
@@ -289,10 +353,18 @@
   ],
   "teamBonus": "Relics visible on the map at the start of the game",
   "bestUnits": [
-   "Arambai",
-   "Battle Elephant",
-   "Champion",
-   "Halberdier"
+   {
+    "name": "Arambai",
+    "icon": 230
+   },
+   {
+    "name": "Battle Elephant",
+    "icon": 228
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   }
   ]
  },
  {
@@ -322,10 +394,18 @@
   ],
   "teamBonus": "Monks heal +100% faster",
   "bestUnits": [
-   "Cataphract",
-   "Elite Skirmisher",
-   "Halberdier",
-   "Heavy Camel Rider"
+   {
+    "name": "Cataphract",
+    "icon": 35
+   },
+   {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   {
+    "name": "Halberdier",
+    "icon": 104
+   }
   ]
  },
  {
@@ -354,10 +434,18 @@
   ],
   "teamBonus": "Siege Workshops work +20% faster",
   "bestUnits": [
-   "Woad Raider",
-   "Siege Onager",
-   "Halberdier",
-   "Hussar"
+   {
+    "name": "Woad Raider",
+    "icon": 47
+   },
+   {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   {
+    "name": "Halberdier",
+    "icon": 104
+   }
   ]
  },
  {
@@ -389,10 +477,18 @@
   ],
   "teamBonus": "Farms +10% food",
   "bestUnits": [
-   "Chu Ko Nu",
-   "Arbalester",
-   "Hussar",
-   "Heavy Scorpion"
+   {
+    "name": "Chu Ko Nu",
+    "icon": 36
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Hussar",
+    "icon": 103
+   }
   ]
  },
  {
@@ -421,10 +517,18 @@
   ],
   "teamBonus": "Palisade Walls +33% HP",
   "bestUnits": [
-   "Kipchak",
-   "Heavy Cav Archer",
-   "Paladin",
-   "Steppe Lancer"
+   {
+    "name": "Kipchak",
+    "icon": 252
+   },
+   {
+    "name": "Heavy Cav Archer",
+    "icon": 71
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   }
   ]
  },
  {
@@ -452,10 +556,18 @@
   ],
   "teamBonus": "Siege Weapons +2 line of sight",
   "bestUnits": [
-   "Jomsviking",
-   "Champion",
-   "Siege Onager",
-   "Arbalester"
+   {
+    "name": "Jomsviking",
+    "icon": 908
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Siege Onager",
+    "icon": 102
+   }
   ]
  },
  {
@@ -488,10 +600,18 @@
   ],
   "teamBonus": "Docks provide +5 population space",
   "bestUnits": [
-   "Urumi Swordsman",
-   "Elephant Archer",
-   "Elite Skirmisher",
-   "Arbalester"
+   {
+    "name": "Urumi Swordsman",
+    "icon": 386
+   },
+   {
+    "name": "Elephant Archer",
+    "icon": 393
+   },
+   {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   }
   ]
  },
  {
@@ -518,10 +638,18 @@
   ],
   "teamBonus": "Outposts +3 line of sight and cost no stone",
   "bestUnits": [
-   "Arbalester",
-   "Shotel Warrior",
-   "Siege Onager",
-   "Halberdier"
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Shotel Warrior",
+    "icon": 195
+   },
+   {
+    "name": "Siege Onager",
+    "icon": 102
+   }
   ]
  },
  {
@@ -549,10 +677,18 @@
   ],
   "teamBonus": "Knight-line +2 line of sight",
   "bestUnits": [
-   "Paladin",
-   "Throwing Axeman",
-   "Heavy Scorpion",
-   "Halberdier"
+   {
+    "name": "Paladin",
+    "icon": 2
+   },
+   {
+    "name": "Throwing Axeman",
+    "icon": 46
+   },
+   {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   }
   ]
  },
  {
@@ -580,10 +716,18 @@
   ],
   "teamBonus": "Building repairs cost -25%",
   "bestUnits": [
-   "Monaspa",
-   "Cavalier",
-   "Heavy Camel Rider",
-   "Halberdier"
+   {
+    "name": "Monaspa",
+    "icon": 408
+   },
+   {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   }
   ]
  },
  {
@@ -614,10 +758,18 @@
   ],
   "teamBonus": "Barracks work +20% faster",
   "bestUnits": [
-   "Huskarl",
-   "Champion",
-   "Halberdier",
-   "Hand Cannoneer"
+   {
+    "name": "Huskarl",
+    "icon": 50
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Halberdier",
+    "icon": 104
+   }
   ]
  },
  {
@@ -652,10 +804,18 @@
   ],
   "teamBonus": "Camel and Elephant Units train +25% faster",
   "bestUnits": [
-   "Shrivamsha Rider",
-   "Heavy Camel Rider",
-   "Chakram Thrower",
-   "Elephant Archer"
+   {
+    "name": "Shrivamsha Rider",
+    "icon": 391
+   },
+   {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   {
+    "name": "Chakram Thrower",
+    "icon": 390
+   }
   ]
  },
  {
@@ -688,10 +848,18 @@
   ],
   "teamBonus": "Scout Cavalry-line and Camel Units +2 attack vs. buildings",
   "bestUnits": [
-   "Imperial Camel Rider",
-   "Ghulam",
-   "Hand Cannoneer",
-   "Bombard Cannon"
+   {
+    "name": "Imperial Camel Rider",
+    "icon": 185
+   },
+   {
+    "name": "Ghulam",
+    "icon": 385
+   },
+   {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   }
   ]
  },
  {
@@ -719,10 +887,18 @@
   ],
   "teamBonus": "Stables work +20% faster",
   "bestUnits": [
-   "Tarkan",
-   "Paladin",
-   "Heavy Cav Archer",
-   "Hussar"
+   {
+    "name": "Tarkan",
+    "icon": 105
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   },
+   {
+    "name": "Heavy Cav Archer",
+    "icon": 71
+   }
   ]
  },
  {
@@ -750,10 +926,18 @@
   ],
   "teamBonus": "Start with a free Llama",
   "bestUnits": [
-   "Kamayuk",
-   "Slinger",
-   "Eagle Warrior",
-   "Arbalester"
+   {
+    "name": "Kamayuk",
+    "icon": 97
+   },
+   {
+    "name": "Slinger",
+    "icon": 143
+   },
+   {
+    "name": "Eagle Warrior",
+    "icon": 148
+   }
   ]
  },
  {
@@ -786,10 +970,18 @@
   ],
   "teamBonus": "Condottiero available at the Barracks in Imperial Age",
   "bestUnits": [
-   "Genoese Crossbowman",
-   "Arbalester",
-   "Condottiero",
-   "Hand Cannoneer"
+   {
+    "name": "Genoese Crossbowman",
+    "icon": 133
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Condottiero",
+    "icon": 134
+   }
   ]
  },
  {
@@ -817,10 +1009,18 @@
   ],
   "teamBonus": "Galley-line +4 line of sight",
   "bestUnits": [
-   "Samurai",
-   "Champion",
-   "Arbalester",
-   "Halberdier"
+   {
+    "name": "Samurai",
+    "icon": 44
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -853,10 +1053,18 @@
   ],
   "teamBonus": "Gunpowder Units +2 line of sight",
   "bestUnits": [
-   "Iron Pagoda",
-   "Grenadier",
-   "Rocket Cart",
-   "Cavalier"
+   {
+    "name": "Iron Pagoda",
+    "icon": 461
+   },
+   {
+    "name": "Grenadier",
+    "icon": 462
+   },
+   {
+    "name": "Rocket Cart",
+    "icon": 459
+   }
   ]
  },
  {
@@ -888,10 +1096,18 @@
   ],
   "teamBonus": "Infantry +2 attack vs. Ranged Soldiers",
   "bestUnits": [
-   "Liao Dao",
-   "Heavy Cav Archer",
-   "Mounted Trebuchet",
-   "Halberdier"
+   {
+    "name": "Liao Dao",
+    "icon": 463
+   },
+   {
+    "name": "Heavy Cav Archer",
+    "icon": 71
+   },
+   {
+    "name": "Mounted Trebuchet",
+    "icon": 464
+   }
   ]
  },
  {
@@ -919,10 +1135,18 @@
   ],
   "teamBonus": "Scorpions +1 range",
   "bestUnits": [
-   "Ballista Elephant",
-   "Battle Elephant",
-   "Scorpion",
-   "Halberdier"
+   {
+    "name": "Ballista Elephant",
+    "icon": 231
+   },
+   {
+    "name": "Battle Elephant",
+    "icon": 228
+   },
+   {
+    "name": "Scorpion",
+    "icon": 80
+   }
   ]
  },
  {
@@ -954,10 +1178,18 @@
   ],
   "teamBonus": "Villagers +3 line of sight",
   "bestUnits": [
-   "War Wagon",
-   "Arbalester",
-   "Siege Onager",
-   "Turtle Ship"
+   {
+    "name": "War Wagon",
+    "icon": 117
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Siege Onager",
+    "icon": 102
+   }
   ]
  },
  {
@@ -988,10 +1220,18 @@
   ],
   "teamBonus": "Monasteries work +20% faster",
   "bestUnits": [
-   "Leitis",
-   "Winged Hussar",
-   "Paladin",
-   "Elite Skirmisher"
+   {
+    "name": "Leitis",
+    "icon": 253
+   },
+   {
+    "name": "Winged Hussar",
+    "icon": 371
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   }
   ]
  },
  {
@@ -1018,10 +1258,18 @@
   ],
   "teamBonus": "Mounted Archers train +25% faster",
   "bestUnits": [
-   "Magyar Huszar",
-   "Heavy Cav Archer",
-   "Paladin",
-   "Hussar"
+   {
+    "name": "Magyar Huszar",
+    "icon": 99
+   },
+   {
+    "name": "Heavy Cav Archer",
+    "icon": 71
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   }
   ]
  },
  {
@@ -1049,10 +1297,18 @@
   ],
   "teamBonus": "Docks +6 line of sight",
   "bestUnits": [
-   "Karambit Warrior",
-   "Two-Handed Swordsman",
-   "Battle Elephant",
-   "Arbalester"
+   {
+    "name": "Karambit Warrior",
+    "icon": 233
+   },
+   {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   {
+    "name": "Battle Elephant",
+    "icon": 228
+   }
   ]
  },
  {
@@ -1080,10 +1336,18 @@
   ],
   "teamBonus": "Universities work +80% faster",
   "bestUnits": [
-   "Gbeto",
-   "Champion",
-   "Hussar",
-   "Heavy Camel Rider"
+   {
+    "name": "Gbeto",
+    "icon": 197
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Hussar",
+    "icon": 103
+   }
   ]
  },
  {
@@ -1116,10 +1380,18 @@
   ],
   "teamBonus": "Spearman-line and Skirmishers +2 line of sight",
   "bestUnits": [
-   "Kona",
-   "Bolas Rider",
-   "Skirmisher",
-   "Halberdier"
+   {
+    "name": "Kona",
+    "icon": 545
+   },
+   {
+    "name": "Bolas Rider",
+    "icon": 547
+   },
+   {
+    "name": "Skirmisher",
+    "icon": 20
+   }
   ]
  },
  {
@@ -1146,10 +1418,18 @@
   ],
   "teamBonus": "Walls cost -50%",
   "bestUnits": [
-   "Plumed Archer",
-   "Arbalester",
-   "Eagle Warrior",
-   "Halberdier"
+   {
+    "name": "Plumed Archer",
+    "icon": 108
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Eagle Warrior",
+    "icon": 148
+   }
   ]
  },
  {
@@ -1176,10 +1456,18 @@
   ],
   "teamBonus": "Scout Cavalry-line +2 line of sight",
   "bestUnits": [
-   "Mangudai",
-   "Siege Onager",
-   "Hussar",
-   "Steppe Lancer"
+   {
+    "name": "Mangudai",
+    "icon": 42
+   },
+   {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   {
+    "name": "Hussar",
+    "icon": 103
+   }
   ]
  },
  {
@@ -1212,10 +1500,18 @@
   ],
   "teamBonus": "Natural gold sources last +15% longer",
   "bestUnits": [
-   "Guecha Warrior",
-   "Temple Guard",
-   "Arbalester",
-   "Monk"
+   {
+    "name": "Guecha Warrior",
+    "icon": 543
+   },
+   {
+    "name": "Temple Guard",
+    "icon": 553
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -1247,10 +1543,18 @@
   ],
   "teamBonus": "Knight-line +2 attack vs. Ranged Soldiers",
   "bestUnits": [
-   "War Elephant",
-   "Savar",
-   "Heavy Camel Rider",
-   "Hand Cannoneer"
+   {
+    "name": "War Elephant",
+    "icon": 43
+   },
+   {
+    "name": "Savar",
+    "icon": 410
+   },
+   {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   }
   ]
  },
  {
@@ -1282,10 +1586,18 @@
   ],
   "teamBonus": "Scout Cavalry-line +1 attack vs. Ranged Soldiers",
   "bestUnits": [
-   "Winged Hussar",
-   "Obuch",
-   "Paladin",
-   "Halberdier"
+   {
+    "name": "Winged Hussar",
+    "icon": 371
+   },
+   {
+    "name": "Obuch",
+    "icon": 369
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   }
   ]
  },
  {
@@ -1317,10 +1629,18 @@
   ],
   "teamBonus": "Technologies research +25% faster",
   "bestUnits": [
-   "Organ Gun",
-   "Arbalester",
-   "Bombard Cannon",
-   "Caravel"
+   {
+    "name": "Organ Gun",
+    "icon": 190
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   {
+    "name": "Bombard Cannon",
+    "icon": 30
+   }
   ]
  },
  {
@@ -1352,10 +1672,18 @@
   ],
   "teamBonus": "Scorpions minimum range reduced",
   "bestUnits": [
-   "Legionary",
-   "Centurion",
-   "Scorpion",
-   "Halberdier"
+   {
+    "name": "Legionary",
+    "icon": 139
+   },
+   {
+    "name": "Centurion",
+    "icon": 405
+   },
+   {
+    "name": "Scorpion",
+    "icon": 80
+   }
   ]
  },
  {
@@ -1383,10 +1711,18 @@
   ],
   "teamBonus": "Foot Archers and Skirmishers +2 attack vs. buildings",
   "bestUnits": [
-   "Mameluke",
-   "Heavy Camel Rider",
-   "Arbalester",
-   "Hand Cannoneer"
+   {
+    "name": "Mameluke",
+    "icon": 37
+   },
+   {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -1414,10 +1750,18 @@
   ],
   "teamBonus": "Repairers work +25% faster",
   "bestUnits": [
-   "Hearth Troop",
-   "Champion",
-   "Halberdier",
-   "Longship"
+   {
+    "name": "Hearth Troop",
+    "icon": 904
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Halberdier",
+    "icon": 104
+   }
   ]
  },
  {
@@ -1452,10 +1796,18 @@
   ],
   "teamBonus": "Foot Archers +2 line of sight",
   "bestUnits": [
-   "White Feather Guard",
-   "War Chariot",
-   "Arbalester",
-   "Traction Trebuchet"
+   {
+    "name": "White Feather Guard",
+    "icon": 434
+   },
+   {
+    "name": "War Chariot",
+    "icon": 435
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -1484,10 +1836,18 @@
   ],
   "teamBonus": "Transport Ships +5 line of sight and cost -50%",
   "bestUnits": [
-   "Serjeant",
-   "Cavalier",
-   "Champion",
-   "Hand Cannoneer"
+   {
+    "name": "Serjeant",
+    "icon": 356
+   },
+   {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   }
   ]
  },
  {
@@ -1515,10 +1875,18 @@
   ],
   "teamBonus": "Military buildings (except Castles) provide +5 population space",
   "bestUnits": [
-   "Boyar",
-   "Champion",
-   "Siege Onager",
-   "Hussar"
+   {
+    "name": "Boyar",
+    "icon": 114
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Siege Onager",
+    "icon": 102
+   }
   ]
  },
  {
@@ -1551,10 +1919,18 @@
   ],
   "teamBonus": "Trade Units generate +25% gold",
   "bestUnits": [
-   "Conquistador",
-   "Paladin",
-   "Champion",
-   "Bombard Cannon"
+   {
+    "name": "Conquistador",
+    "icon": 106
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   }
   ]
  },
  {
@@ -1586,10 +1962,18 @@
   ],
   "teamBonus": "Mounted Archers +2 line of sight",
   "bestUnits": [
-   "Keshik",
-   "Heavy Cav Archer",
-   "Flaming Camel",
-   "Hussar"
+   {
+    "name": "Keshik",
+    "icon": 251
+   },
+   {
+    "name": "Heavy Cav Archer",
+    "icon": 71
+   },
+   {
+    "name": "Flaming Camel",
+    "icon": 270
+   }
   ]
  },
  {
@@ -1618,10 +2002,18 @@
   ],
   "teamBonus": "Units more resistant to conversion",
   "bestUnits": [
-   "Teutonic Knight",
-   "Paladin",
-   "Halberdier",
-   "Siege Onager"
+   {
+    "name": "Teutonic Knight",
+    "icon": 45
+   },
+   {
+    "name": "Paladin",
+    "icon": 2
+   },
+   {
+    "name": "Halberdier",
+    "icon": 104
+   }
   ]
  },
  {
@@ -1653,10 +2045,18 @@
   ],
   "teamBonus": "Towers and Castles provide +10 population space",
   "bestUnits": [
-   "Blackwood Archer",
-   "Ibirapema Warrior",
-   "Arbalester",
-   "Halberdier"
+   {
+    "name": "Blackwood Archer",
+    "icon": 549
+   },
+   {
+    "name": "Ibirapema Warrior",
+    "icon": 551
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -1684,10 +2084,18 @@
   ],
   "teamBonus": "Gunpowder Units train +25% faster",
   "bestUnits": [
-   "Janissary",
-   "Hand Cannoneer",
-   "Bombard Cannon",
-   "Hussar"
+   {
+    "name": "Janissary",
+    "icon": 39
+   },
+   {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   {
+    "name": "Bombard Cannon",
+    "icon": 30
+   }
   ]
  },
  {
@@ -1715,10 +2123,18 @@
   ],
   "teamBonus": "Knight-line +1 attack vs. Infantry",
   "bestUnits": [
-   "Jarl",
-   "Cavalier",
-   "Champion",
-   "Longship"
+   {
+    "name": "Jarl",
+    "icon": 906
+   },
+   {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   }
   ]
  },
  {
@@ -1750,10 +2166,18 @@
   ],
   "teamBonus": "Imperial Skirmisher upgrade available in Imperial Age",
   "bestUnits": [
-   "Rattan Archer",
-   "Imperial Skirmisher",
-   "Arbalester",
-   "Battle Elephant"
+   {
+    "name": "Rattan Archer",
+    "icon": 232
+   },
+   {
+    "name": "Imperial Skirmisher",
+    "icon": 229
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -1780,10 +2204,18 @@
   ],
   "teamBonus": "Docks cost -15%",
   "bestUnits": [
-   "Berserk",
-   "Champion",
-   "Arbalester",
-   "Longship"
+   {
+    "name": "Berserk",
+    "icon": 38
+   },
+   {
+    "name": "Champion",
+    "icon": 72
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  },
  {
@@ -1818,10 +2250,18 @@
   ],
   "teamBonus": "Cavalry +2 attack vs. Siege Weapons",
   "bestUnits": [
-   "Tiger Cavalry",
-   "Xianbei Raider",
-   "Cavalier",
-   "Traction Trebuchet"
+   {
+    "name": "Tiger Cavalry",
+    "icon": 432
+   },
+   {
+    "name": "Xianbei Raider",
+    "icon": 433
+   },
+   {
+    "name": "Cavalier",
+    "icon": 49
+   }
   ]
  },
  {
@@ -1857,10 +2297,18 @@
   ],
   "teamBonus": "Houses built +100% faster",
   "bestUnits": [
-   "Jian Swordsman",
-   "Fire Archer",
-   "Arbalester",
-   "Lou Chuan"
+   {
+    "name": "Jian Swordsman",
+    "icon": 437
+   },
+   {
+    "name": "Fire Archer",
+    "icon": 436
+   },
+   {
+    "name": "Arbalester",
+    "icon": 90
+   }
   ]
  }
 ]

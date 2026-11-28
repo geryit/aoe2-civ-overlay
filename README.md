@@ -9,15 +9,15 @@ Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it r
 
 ## Use
 
-Open an AoE2 video and click the extension's toolbar icon while the game HUD with civ emblems is on screen: the overlay appears and scans right away. Click the icon again (or ×) to close it; it stays off on other videos until you click it.
+The toolbar icon is the only control:
 
-- **Scan** in the top bar or `Alt+S` rescans (e.g. for the next game); the button reads "Scanning…" while it works
-- `Alt+C` hides/shows the overlay; drag the bar or either team panel to move it (remembered)
-- **A−/A+** or `Alt+-`/`Alt+=` resize it; it also scales with the player (theater, fullscreen)
-- Click a civ row for its bonuses and team bonus
+1. Click it while the game HUD with civ emblems is on screen: the overlay appears and scans. The icon blinks with a "…" badge while it works; a red "?" means no civs were found.
+2. Click again to hide everything.
+3. Click again to show it and scan once more (e.g. for the next game).
+
+- Drag either team panel to move it (remembered); `Alt+-` / `Alt+=` resize it, and it also scales with the player (theater, fullscreen)
+- Click a civ row for its top 3 units (with icons), bonuses and team bonus
 - Works for 1v1 to 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column)
-
-The first scan of a game takes a few seconds; rescanning the same game is instant.
 
 ## How it works
 

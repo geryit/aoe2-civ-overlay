@@ -218,19 +218,66 @@ async function analyze(tabKey, dataUrl, force) {
   return { status: prev ? 'changed' : 'found', teams, civs, times };
 }
 
+const ICON = { 16: 'icons/icon16.png', 32: 'icons/icon32.png', 48: 'icons/icon48.png' };
+const ICON_SCAN = { 16: 'icons/scan16.png', 32: 'icons/scan32.png', 48: 'icons/scan48.png' };
+const blinkers = new Map();
+
+function startScanIndicator(tabId) {
+  stopScanIndicator(tabId);
+  chrome.action.setBadgeBackgroundColor({ tabId, color: '#d99a1e' }).catch(() => {});
+  chrome.action.setBadgeText({ tabId, text: '…' }).catch(() => {});
+  let on = false;
+  const tick = () => {
+    on = !on;
+    chrome.action.setIcon({ tabId, path: on ? ICON_SCAN : ICON }).catch(() => {});
+  };
+  tick();
+  blinkers.set(tabId, setInterval(tick, 350));
+}
+
+function stopScanIndicator(tabId, state) {
+  clearInterval(blinkers.get(tabId));
+  blinkers.delete(tabId);
+  chrome.action.setIcon({ tabId, path: ICON }).catch(() => {});
+  flashBadge(tabId, state);
+}
+
+function flashBadge(tabId, state) {
+  if (state !== 'none' && state !== 'error') {
+    chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {});
+    return;
+  }
+  chrome.action.setBadgeBackgroundColor({ tabId, color: '#c0392b' }).catch(() => {});
+  chrome.action.setBadgeText({ tabId, text: state === 'none' ? '?' : '!' }).catch(() => {});
+  setTimeout(() => chrome.action.setBadgeText({ tabId, text: '' }).catch(() => {}), 3000);
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.type === 'badge' && sender.tab?.id != null) {
+    flashBadge(sender.tab.id, msg.state);
+    return false;
+  }
   if (msg?.type !== 'frame') return false;
-  const key = `${sender.tab?.id}:${msg.videoId}`;
+  const tabId = sender.tab?.id;
+  const key = `${tabId}:${msg.videoId}`;
   if (busy.has(key)) {
     reply({ status: 'busy' });
     return false;
   }
   busy.add(key);
   const t0 = performance.now();
+  if (tabId != null) startScanIndicator(tabId);
+  let state = 'error';
   analyze(key, msg.dataUrl, msg.force)
-    .then((r) => reply({ ...r, ms: Math.round(performance.now() - t0) }))
+    .then((r) => {
+      state = r.status;
+      reply({ ...r, ms: Math.round(performance.now() - t0) });
+    })
     .catch((e) => reply({ status: 'error', error: String(e) }))
-    .finally(() => busy.delete(key));
+    .finally(() => {
+      busy.delete(key);
+      if (tabId != null) stopScanIndicator(tabId, state);
+    });
   return true;
 });
 
@@ -240,5 +287,5 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 });
 
 chrome.action.onClicked.addListener((tab) => {
-  chrome.tabs.sendMessage(tab.id, { type: 'toggle' }).catch(() => {});
+  chrome.tabs.sendMessage(tab.id, { type: 'toggle' }).catch(() => flashBadge(tab.id, 'error'));
 });
