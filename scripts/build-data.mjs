@@ -16,6 +16,34 @@ const unitIcon = (n) => {
   return icon;
 };
 
+const LINES = {
+  pike: ['Halberdier', 'Pikeman'],
+  camel: ['Imperial Camel Rider', 'Heavy Camel Rider', 'Camel Rider'],
+  monk: ['Monk'],
+  skirm: ['Imperial Skirmisher', 'Elite Skirmisher'],
+  knight: ['Paladin', 'Cavalier'],
+  lightcav: ['Winged Hussar', 'Hussar', 'Light Cavalry'],
+  onager: ['Siege Onager', 'Onager'],
+  archer: ['Arbalester', 'Crossbowman'],
+  hc: ['Hand Cannoneer'],
+  bombard: ['Bombard Cannon'],
+  champ: ['Champion', 'Two-Handed Swordsman'],
+  scorpion: ['Heavy Scorpion', 'Scorpion'],
+  ram: ['Siege Ram', 'Capped Ram'],
+  treb: ['Trebuchet (Packed)'],
+};
+const TYPE_THREATS = {
+  Cavalry: 'cavalry', Camel: 'camel', Archer: 'archer', 'Foot Archer': 'archer', 'Cavalry Archer': 'cavarcher',
+  Infantry: 'infantry', Elephant: 'elephant', Gunpowder: 'gunpowder', Siege: 'siege', Monk: 'monk',
+  Defensive: 'defensive', 'Counter-Units': 'counter',
+};
+const UU_THREATS = {
+  Cavalry: 'cavalry', 'Foot Archer': 'archer', 'Mounted Archer': 'cavarcher', 'Ranged Mounted Unit': 'cavarcher',
+  'Mounted Skirmisher': 'cavarcher', Infantry: 'infantry', 'Siege Weapon': 'siege', 'Siege Cavalry': 'siege',
+  'Siege Gunpowder Unit': 'siege', 'Gunpowder Unit': 'gunpowder', 'Foot Gunner': 'gunpowder', 'Mounted Gunner': 'gunpowder',
+  'Mounted Monk': 'monk', Skirmisher: 'archer',
+};
+
 const CODES = {
   Armenians: 'ARM', Aztecs: 'AZT', Bengalis: 'BEN', Berbers: 'BER', Bohemians: 'BOH', Britons: 'BRI', Bulgarians: 'BUL',
   Burgundians: 'BUR', Burmese: 'BRM', Byzantines: 'BYZ', Celts: 'CEL', Chinese: 'CHI', Cumans: 'CUM', Danes: 'DAN',
@@ -50,6 +78,16 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
       return { name: n, icon: u.picture_index };
     });
   if (!CODES[name]) throw new Error(`missing code for ${name}`);
+  const available = new Map(tree.filter((u) => u.use_type === 'Unit' && u.node_status !== 'NotAvailable').map((u) => [u.name, u.picture_index]));
+  const counters = {};
+  for (const [line, tiers] of Object.entries(LINES)) {
+    const tier = tiers.find((t) => available.has(t));
+    if (tier) counters[line] = { name: tier.replace(' (Packed)', ''), icon: available.get(tier) };
+  }
+  const threats = {};
+  const typeText = sections[0].replace(/ civilization$/i, '');
+  for (const part of typeText.split(/\s+and\s+/)) if (TYPE_THREATS[part]) threats[TYPE_THREATS[part]] = (threats[TYPE_THREATS[part]] || 0) + 2;
+  for (const m of uniqueUnits.matchAll(/\(([^)]+)\)/g)) if (UU_THREATS[m[1]]) threats[UU_THREATS[m[1]]] = (threats[UU_THREATS[m[1]]] || 0) + 1;
   if (!spikes[name]) throw new Error(`missing spike for ${name}`);
   const uniqueTechs = pick('Unique Techs:').split('\n').map((l) => l.replace(/^•\s*/, '')).filter(Boolean);
   const id = name.toLowerCase();
@@ -63,12 +101,20 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
     bonuses,
     uniqueUnits,
     uu,
+    threats,
+    counters,
     uniqueTechs,
     teamBonus: pick('Team Bonus:'),
     bestUnits: (curated[name] || []).slice(0, 3).map((n) => ({ name: n, icon: unitIcon(n) })),
   };
 });
+const missingIcons = new Set();
 fs.writeFileSync('data/civs.json', JSON.stringify(civs, null, 1));
+for (const c of civs) for (const u of Object.values(c.counters)) if (!fs.existsSync(`assets/units/${u.icon}.png`)) missingIcons.add(u.icon);
+if (missingIcons.size) {
+  fs.writeFileSync('.scratch/missing-icons.txt', [...missingIcons].join(' '));
+  throw new Error(`missing counter unit icons: ${[...missingIcons].join(' ')}`);
+}
 const noIcon = civs.flatMap((c) => c.bestUnits.filter((u) => !fs.existsSync(`assets/units/${u.icon}.png`)).map((u) => `${c.name}: ${u.name}`));
 if (noIcon.length) throw new Error(`missing unit icon files: ${noIcon.join(', ')}`);
 console.log(`civs: ${civs.length}`);

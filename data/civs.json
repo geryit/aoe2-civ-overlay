@@ -23,6 +23,56 @@
     "icon": 409
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "archer": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 292
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Cilician Fleet (Demolition Ships +20% blast radius; Galley-line and Dromons +1 range)",
    "Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)"
@@ -62,6 +112,48 @@
     "icon": 110
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "monk": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 131
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Atlatl (Skirmishers +1 attack, +1 range)",
    "Garland Wars (Infantry +4 attack)"
@@ -102,6 +194,48 @@
     "icon": 389
    }
   ],
+  "threats": {
+   "elephant": 2,
+   "cavarcher": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Paiks (Rathas and Elephant Units attack +20% faster)",
    "Mahayana (Villagers and Monks take -10% population space)"
@@ -144,6 +278,68 @@
     "icon": 201
    }
   ],
+  "threats": {
+   "cavalry": 2,
+   "cavarcher": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 169
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Kasbah (Team Castles work +25% faster)",
    "Maghrebi Camels (Camel Units regenerate 15 HP per minute)"
@@ -188,6 +384,65 @@
     "icon": 372
    }
   ],
+  "threats": {
+   "gunpowder": 2,
+   "monk": 2,
+   "siege": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Wagenburg Tactics (Gunpowder Units move +10% faster)",
    "Hussite Reforms (Monks and Monastery technologies gold cost is replaced by food cost)"
@@ -226,6 +481,55 @@
     "icon": 41
    }
   ],
+  "threats": {
+   "archer": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Yeomen (Foot Archers and Skirmisher-line +1 range; Watch Tower-line +2 attack)",
    "Warwolf (Trebuchets deal blast damage and are more accurate)"
@@ -265,6 +569,52 @@
     "icon": 249
    }
   ],
+  "threats": {
+   "infantry": 2,
+   "cavalry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 292
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Stirrups (Cavalry attacks +33% faster)",
    "Bagains (Militia-line +5 melee armor)"
@@ -308,6 +658,64 @@
     "icon": 354
    }
   ],
+  "threats": {
+   "cavalry": 3,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Burgundian Vineyards (Farmers slowly generate gold in addition to food)",
    "Flemish Revolution (All existing Villagers are transformed to Flemish Militia)"
@@ -347,6 +755,61 @@
     "icon": 230
    }
   ],
+  "threats": {
+   "infantry": 2,
+   "cavalry": 2,
+   "cavarcher": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Manipur Cavalry (Cavalry +4 attack vs. Ranged Soldiers)",
    "Howdah (Battle Elephants +1 melee/+1 pierce armor)"
@@ -388,6 +851,68 @@
     "icon": 35
    }
   ],
+  "threats": {
+   "defensive": 2,
+   "cavalry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 292
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Greek Fire (Fire Ships +1 range; Dromons and Bombard Towers increased blast radius)",
    "Logistica (Cataphracts and Varangian Guards deal trample damage)"
@@ -428,6 +953,56 @@
     "icon": 47
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "siege": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Stronghold (Castles and Watch Tower-line attack +33% faster; Castles heal allied Infantry in a 7 tile radius)",
    "Furor Celtica (Siege Weapons +40% HP)"
@@ -471,6 +1046,52 @@
     "icon": 178
    }
   ],
+  "threats": {
+   "archer": 3,
+   "gunpowder": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Great Wall (Walls, Watch Tower-line and Bombard Towers +30% HP)",
    "Rocketry (Scorpions, Rocket Carts and Lou Chuans +25% attack; Lou Chuans fire rockets)"
@@ -511,6 +1132,60 @@
     "icon": 252
    }
   ],
+  "threats": {
+   "cavalry": 2,
+   "cavarcher": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "camel": {
+    "name": "Camel Rider",
+    "icon": 78
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 293
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Steppe Husbandry (Scout Cavalry-line, Steppe Lancers and Cavalry Archers train +100% faster)",
    "Cuman Mercenaries (All team members can train 5 free Elite Kipchaks per Castle)"
@@ -550,6 +1225,52 @@
     "icon": 908
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "siege": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 910
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Hamask (Infantry deal more damage as they lose HP)",
    "Northmen's Fury (Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings)"
@@ -594,6 +1315,55 @@
     "icon": 387
    }
   ],
+  "threats": {
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 290
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Medical Corps (Elephant Units regenerate 30 HP per minute)",
    "Wootz Steel (Infantry and Cavalry attacks ignore armor)"
@@ -632,6 +1402,64 @@
     "icon": 195
    }
   ],
+  "threats": {
+   "archer": 2,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 122
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Royal Heirs (Shotel Warriors and Camel Riders receive -3 damage from Mounted Units)",
    "Torsion Engines (Siege Workshop Units' blast radius increased)"
@@ -671,6 +1499,64 @@
     "icon": 46
    }
   ],
+  "threats": {
+   "cavalry": 2,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Ordonnance Companies (Mounted Crossbowmen cost -40% gold)",
    "Chivalry (Stables work +40% faster)"
@@ -710,6 +1596,60 @@
     "icon": 408
    }
   ],
+  "threats": {
+   "defensive": 2,
+   "cavalry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 292
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Svan Towers (Fortifications +2 attack; Watch Tower-line deals pass through damage)",
    "Aznauri Cavalry (Mounted Units take -20% population space)"
@@ -752,6 +1692,63 @@
     "icon": 50
    }
   ],
+  "threats": {
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Anarchy (Huskarls can be trained at Barracks)",
    "Perfusion (Barracks work +100% faster)"
@@ -798,6 +1795,57 @@
     "icon": 392
    }
   ],
+  "threats": {
+   "cavalry": 4,
+   "camel": 2,
+   "infantry": 1
+  },
+  "counters": {
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 290
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Kshatriyas (Military Units cost -25% food)",
    "Frontier Guards (Camel Riders and Elephant Archers +4 melee armor)"
@@ -842,6 +1890,62 @@
     "icon": 185
    }
   ],
+  "threats": {
+   "camel": 2,
+   "gunpowder": 2,
+   "infantry": 1,
+   "cavalry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "camel": {
+    "name": "Imperial Camel Rider",
+    "icon": 185
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 169
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Grand Trunk Road (All gold income +10% faster; Market trading fee reduced to 10%)",
    "Shatagni (Hand Cannoneers +2 range)"
@@ -881,6 +1985,51 @@
     "icon": 105
    }
   ],
+  "threats": {
+   "cavalry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 293
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Marauders (Tarkans can be trained at Stables)",
    "Atheism (Enemy Relics generate -50% resources; Wonder and Relic victory takes +100 years)"
@@ -920,6 +2069,43 @@
     "icon": 97
    }
   ],
+  "threats": {
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 556
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Andean Sling (Skirmishers and Slingers no minimum range; Slingers +1 attack)",
    "Fabric Shields (Kamayuks, Slingers and Champi Warriors +1 melee/+1 pierce armor)"
@@ -964,6 +2150,64 @@
     "icon": 134
    }
   ],
+  "threats": {
+   "archer": 3,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 291
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Silk Road (Trade Units cost -50%)",
    "Pirotechnia (Hand Cannoneers deal +15% pass through damage and are more accurate)"
@@ -1003,6 +2247,59 @@
     "icon": 44
    }
   ],
+  "threats": {
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Yasama (Watch Tower-line fires additional arrows)",
    "Kataparuto (Trebuchets attack and pack/unpack faster)"
@@ -1047,6 +2344,48 @@
     "icon": 462
    }
   ],
+  "threats": {
+   "cavalry": 3,
+   "gunpowder": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Fortified Bastions (Fortifications regenerate 500 HP per minute)",
    "Thunderclap Bombs (Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions)"
@@ -1090,6 +2429,53 @@
     "icon": 464
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "cavalry": 2,
+   "siege": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 293
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Lamellar Armor (Infantry and Skirmishers reflect 25% melee damage back to the attacker)",
    "Ordo Cavalry (Cavalry regenerates HP in combat)"
@@ -1129,6 +2515,60 @@
     "icon": 231
    }
   ],
+  "threats": {
+   "siege": 3,
+   "elephant": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 290
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Tusk Swords (Battle Elephants +3 attack)",
    "Double Crossbow (Ballista Elephants and Scorpions fire an additional projectile)"
@@ -1172,6 +2612,60 @@
     "icon": 116
    }
   ],
+  "threats": {
+   "defensive": 2,
+   "cavarcher": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Eupseong (Watch Tower-line +2 range)",
    "Shinkichon (Rocket Carts and Turtle Ships +1 range, fire additional projectiles)"
@@ -1214,6 +2708,64 @@
     "icon": 371
    }
   ],
+  "threats": {
+   "cavalry": 4,
+   "monk": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Winged Hussar",
+    "icon": 371
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Hill Forts (Town Centers +3 range)",
    "Tower Shields (Spearman-line and Skirmishers +2 pierce armor)"
@@ -1252,6 +2804,55 @@
     "icon": 99
    }
   ],
+  "threats": {
+   "cavalry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Corvinian Army (Magyar Huszar gold cost is replaced by additional food cost)",
    "Recurve Bow (Mounted Archers +1 attack, +1 range)"
@@ -1291,6 +2892,59 @@
     "icon": 233
    }
   ],
+  "threats": {
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Thalassocracy (Docks are upgraded to Harbors)",
    "Forced Levy (Militia-line gold cost is replaced by additional food cost)"
@@ -1330,6 +2984,67 @@
     "icon": 197
    }
   ],
+  "threats": {
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 122
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Tigui (Town Centers fire arrows without garrison)",
    "Farimba (Cavalry +5 attack)"
@@ -1374,6 +3089,45 @@
     "icon": 547
    }
   ],
+  "threats": {
+   "cavalry": 3,
+   "counter": 2,
+   "cavarcher": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 556
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Malon (Bolas Riders, Slingers, and Skirmishers deal pass through damage)",
    "Butalmapu (Team Castle Unique Units and Bolas Riders cost -15%)"
@@ -1412,6 +3166,47 @@
     "icon": 108
    }
   ],
+  "threats": {
+   "archer": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 131
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Hul'che Javelineers (Skirmishers fire an additional projectile)",
    "Holcans (Eagle Warriors +40 HP)"
@@ -1450,6 +3245,59 @@
     "icon": 42
    }
   ],
+  "threats": {
+   "cavarcher": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 293
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Nomads (Lost Houses do not decrease population space)",
    "Drill (Siege Workshop Units move +50% faster)"
@@ -1494,6 +3342,45 @@
     "icon": 553
    }
   ],
+  "threats": {
+   "archer": 3,
+   "monk": 2,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 556
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Herbalism (Archer-line and Champi Warriors move +15% faster)",
    "Huaracas (Slingers +1 range; train +50% faster)"
@@ -1537,6 +3424,63 @@
     "icon": 410
    }
   ],
+  "threats": {
+   "cavalry": 4
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 169
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Kamandaran (Archer-line gold cost replaced by additional wood cost)",
    "Citadels (Castles +4 attack, +3 vs. Rams, +3 vs. Infantry and receive -25% bonus damage)"
@@ -1580,6 +3524,60 @@
     "icon": 371
    }
   ],
+  "threats": {
+   "cavalry": 3,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Winged Hussar",
+    "icon": 371
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Szlachta Privileges (Knight-line costs -60% gold)",
    "Lechitic Legacy (Scout Cavalry-line deals trample damage)"
@@ -1623,6 +3621,64 @@
     "icon": 198
    }
   ],
+  "threats": {
+   "gunpowder": 2,
+   "siege": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 291
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Circumnavigation (Sets the entire map to explored; Ships train +33% faster)",
    "Arquebus (Gunpowder Units fire more accurately at moving targets)"
@@ -1666,6 +3722,52 @@
     "icon": 139
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "cavalry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Ballistas (Scorpions attack +33% faster; Galley-line +2 attack)",
    "Comitatenses (Militia-line, Knight-line, and Centurions train +50% faster and receive a charge attack)"
@@ -1705,6 +3807,64 @@
     "icon": 37
    }
   ],
+  "threats": {
+   "camel": 2,
+   "cavalry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 169
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Bimaristan (Monks passively heal multiple nearby units)",
    "Counterweights (Trebuchets and Mangonel-line +15% attack)"
@@ -1744,6 +3904,56 @@
     "icon": 904
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "defensive": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Clerical Recruitment (Monks +1 conversion range; train +33% faster)",
    "Shield Wall (Infantry gain additional armor when massed)"
@@ -1790,6 +4000,45 @@
     "icon": 466
    }
   ],
+  "threats": {
+   "archer": 2,
+   "siege": 3,
+   "infantry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   }
+  },
   "uniqueTechs": [
    "Coiled Serpent Array (Spearman-line and White Feather Guards gain additional HP when near each other)",
    "Bolt Magazine (Archer-line, War Chariots and Lou Chuans fire additional projectiles)"
@@ -1830,6 +4079,56 @@
     "icon": 356
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "cavalry": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "First Crusade (Up to 5 Town Centers spawn 5 Serjeants each; units more resistant to conversion)",
    "Hauberk (Knight-line +1 melee/+2 pierce armor)"
@@ -1869,6 +4168,57 @@
     "icon": 114
    }
   ],
+  "threats": {
+   "infantry": 2,
+   "siege": 2,
+   "cavalry": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 292
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Detinets (Replaces 40% of Castle and Watch Tower-line stone cost with additional wood cost)",
    "Druzhina (Infantry deals trample damage)"
@@ -1913,6 +4263,60 @@
     "icon": 107
    }
   ],
+  "threats": {
+   "gunpowder": 3,
+   "monk": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 291
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Inquisition (Monks and Missionaries convert faster; Missionaries +1 range)",
    "Supremacy (Villagers +40 HP, +6 attack, +2 melee/+2 pierce armor)"
@@ -1956,6 +4360,65 @@
     "icon": 270
    }
   ],
+  "threats": {
+   "cavarcher": 2,
+   "cavalry": 1,
+   "siege": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 169
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Silk Armor (Scout Cavalry-line, Steppe Lancers and Cavalry Archers +1 melee/+1 pierce armor)",
    "Timurid Siegecraft (Trebuchets +2 range)"
@@ -1996,6 +4459,60 @@
     "icon": 45
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "defensive": 2
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 33
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Paladin",
+    "icon": 2
+   },
+   "onager": {
+    "name": "Siege Onager",
+    "icon": 102
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Ironclad (Siege Weapons +4 melee armor)",
    "Crenellations (Castles +3 range, garrisoned Infantry fires arrows)"
@@ -2039,6 +4556,44 @@
     "icon": 551
    }
   ],
+  "threats": {
+   "archer": 3,
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 556
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Caciques (Champi Warriors and Slingers attack +25% faster)",
    "Curare (Foot Archers and Fortifications deal poison damage)"
@@ -2078,6 +4633,55 @@
     "icon": 39
    }
   ],
+  "threats": {
+   "gunpowder": 3
+  },
+  "counters": {
+   "camel": {
+    "name": "Heavy Camel Rider",
+    "icon": 79
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 169
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "hc": {
+    "name": "Hand Cannoneer",
+    "icon": 22
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Sipahi (Mounted Archers +20 HP)",
    "Artillery (Bombard Towers, Bombard Cannons, Cannon Galleons +2 range)"
@@ -2117,6 +4721,55 @@
     "icon": 906
    }
   ],
+  "threats": {
+   "cavalry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 910
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Vendel Legacy (Knight-line deals trample damage)",
    "Gothikon (Varangian Guards throw axes periodically)"
@@ -2160,6 +4813,59 @@
     "icon": 229
    }
   ],
+  "threats": {
+   "archer": 4
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Imperial Skirmisher",
+    "icon": 229
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "bombard": {
+    "name": "Bombard Cannon",
+    "icon": 30
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Scorpion",
+    "icon": 80
+   },
+   "ram": {
+    "name": "Capped Ram",
+    "icon": 63
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Chatras (Battle Elephants +100 HP)",
    "Paper Money (Lumberjacks slowly generate gold in addition to wood)"
@@ -2198,6 +4904,55 @@
     "icon": 38
    }
   ],
+  "threats": {
+   "infantry": 3
+  },
+  "counters": {
+   "pike": {
+    "name": "Pikeman",
+    "icon": 11
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 910
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "knight": {
+    "name": "Cavalier",
+    "icon": 49
+   },
+   "lightcav": {
+    "name": "Light Cavalry",
+    "icon": 91
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   },
+   "treb": {
+    "name": "Trebuchet",
+    "icon": 29
+   }
+  },
   "uniqueTechs": [
    "Chieftains (Infantry +5 attack vs. Cavalry, +4 vs. Camel Units)",
    "Bogsveigar (Archer-line and Longships +1 attack)"
@@ -2244,6 +4999,48 @@
     "icon": 465
    }
   ],
+  "threats": {
+   "cavalry": 3,
+   "cavarcher": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Crossbowman",
+    "icon": 18
+   },
+   "champ": {
+    "name": "Two-Handed Swordsman",
+    "icon": 12
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   },
+   "ram": {
+    "name": "Siege Ram",
+    "icon": 73
+   }
+  },
   "uniqueTechs": [
    "Tuntian (Soldiers passively produce food)",
    "Ming Guang Armor (Mounted Units +4 melee armor)"
@@ -2291,6 +5088,44 @@
     "icon": 467
    }
   ],
+  "threats": {
+   "infantry": 3,
+   "archer": 1
+  },
+  "counters": {
+   "pike": {
+    "name": "Halberdier",
+    "icon": 104
+   },
+   "monk": {
+    "name": "Monk",
+    "icon": 218
+   },
+   "skirm": {
+    "name": "Elite Skirmisher",
+    "icon": 21
+   },
+   "lightcav": {
+    "name": "Hussar",
+    "icon": 103
+   },
+   "onager": {
+    "name": "Onager",
+    "icon": 101
+   },
+   "archer": {
+    "name": "Arbalester",
+    "icon": 90
+   },
+   "champ": {
+    "name": "Champion",
+    "icon": 72
+   },
+   "scorpion": {
+    "name": "Heavy Scorpion",
+    "icon": 89
+   }
+  },
   "uniqueTechs": [
    "Red Cliffs Tactics (Demolition Ships and Fire Archers deal fire damage to ships and buildings)",
    "Sitting Tiger (Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles)"

@@ -50,3 +50,24 @@ export function aliasCore(alias) {
   const parts = alias.split(/[|.\s]+/).filter((x) => norm(x).length >= 3);
   return parts.length ? parts[parts.length - 1] : alias;
 }
+
+export function matchMap(lines, mapNames) {
+  let best = null;
+  for (const line of lines) {
+    const t = norm(line);
+    if (t.length < 4) continue;
+    for (const name of mapNames) {
+      const n = norm(name);
+      if (n.length < 4) continue;
+      let dist;
+      if (t.includes(n)) dist = 0;
+      else if (n.length >= 6) {
+        dist = substringDistance(n, t);
+        if (dist > 1) continue;
+      } else continue;
+      const score = n.length - dist * 3;
+      if (!best || score > best.score) best = { name, score };
+    }
+  }
+  return best?.name ?? null;
+}

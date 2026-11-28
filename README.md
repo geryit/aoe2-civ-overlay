@@ -17,6 +17,8 @@ The toolbar icon is the only control:
 
 - Drag either team panel to move it (remembered); `Alt+-` / `Alt+=` resize it, and it also scales with the player (theater, fullscreen)
 - Click a civ row for its top 3 units (with icons), bonuses and team bonus
+- In a 1v1, each row also shows the 3 units to make against the opponent and the civ-vs-civ win rate at pro level (RM 1v1, 1900+ Elo, both directions combined, at least 40 games)
+- When the map name under the minimap is a ladder map (e.g. Arabia, Arena), each civ's 1900+ win rate on that map is shown too; custom tournament maps have no data
 - Works for 1v1 to 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column)
 
 ## How it works
@@ -28,7 +30,7 @@ The toolbar icon is the only control:
 
 ## Data
 
-Civ list, emblems, unit icons and help texts come from [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). Power spikes (`data/spike.json`) and best units (`data/curated.json`) are curated by hand. Player names and ratings are fetched at runtime from the official AoE2 leaderboard API and aoe-elo.com.
+Civ list, emblems, unit icons and help texts come from [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). Power spikes (`data/spike.json`) and best units (`data/curated.json`) are curated by hand. Matchup and map win rates (`data/matchups.json`, 1900+ Elo) come from aoe2insights.com; refresh them with `npm run update:matchups`. Player names and ratings are fetched at runtime from the official AoE2 leaderboard API and aoe-elo.com.
 
 ```bash
 npm install

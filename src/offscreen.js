@@ -1,4 +1,4 @@
-const SCALE = 4;
+const DEFAULT_SCALE = 4;
 let workerPromise;
 
 function getWorker() {
@@ -17,7 +17,7 @@ function getWorker() {
   return workerPromise;
 }
 
-async function variants(dataUrl) {
+async function variants(dataUrl, SCALE) {
   const img = await createImageBitmap(await (await fetch(dataUrl)).blob());
   const canvas = document.createElement('canvas');
   canvas.width = img.width * SCALE;
@@ -59,15 +59,18 @@ async function ocr(crops) {
   const results = [];
   for (const crop of crops) {
     const words = [];
-    for (const img of await variants(crop.dataUrl)) {
+    const lines = [];
+    const SCALE = crop.scale || DEFAULT_SCALE;
+    for (const img of await variants(crop.dataUrl, SCALE)) {
       const { data } = await w.recognize(img, {}, { blocks: true });
+      for (const b of data.blocks || []) for (const p of b.paragraphs) for (const l of p.lines) lines.push(l.text.trim());
       for (const b of data.blocks || [])
         for (const p of b.paragraphs)
           for (const l of p.lines)
             for (const wd of l.words)
               words.push({ text: wd.text, conf: wd.confidence, x0: wd.bbox.x0 / SCALE, y0: wd.bbox.y0 / SCALE, x1: wd.bbox.x1 / SCALE, y1: wd.bbox.y1 / SCALE });
     }
-    results.push({ id: crop.id, words });
+    results.push({ id: crop.id, words, lines });
   }
   return results;
 }

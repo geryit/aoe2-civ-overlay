@@ -32,6 +32,32 @@
       .map((p) => TYPE_WORDS[p] || p)
       .join(' · ');
 
+  const COUNTERS = {
+    cavalry: ['pike', 'camel', 'monk'],
+    camel: ['pike', 'champ', 'archer'],
+    archer: ['skirm', 'knight', 'onager'],
+    cavarcher: ['skirm', 'knight', 'onager'],
+    infantry: ['archer', 'hc', 'scorpion'],
+    elephant: ['pike', 'monk', 'camel'],
+    gunpowder: ['skirm', 'lightcav', 'onager'],
+    siege: ['lightcav', 'knight', 'bombard'],
+    monk: ['lightcav', 'archer'],
+    defensive: ['treb', 'bombard', 'ram'],
+    counter: ['archer', 'champ'],
+  };
+
+  function countersVs(me, opp) {
+    const score = {};
+    for (const [threat, weight] of Object.entries(opp.threats || {}))
+      (COUNTERS[threat] || []).forEach((line, i) => {
+        if (me.counters?.[line]) score[line] = (score[line] || 0) + weight * (3 - i);
+      });
+    return Object.entries(score)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([line]) => me.counters[line]);
+  }
+
   const currentVideoId = () => new URLSearchParams(location.search).get('v') || location.pathname;
   const video = () => document.querySelector('#movie_player video') || document.querySelector('video');
   const host = () => document.querySelector('#movie_player') || document.body;
@@ -130,7 +156,37 @@
     for (const ev of ['click', 'dblclick', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'wheel']) node.addEventListener(ev, (e) => e.stopPropagation());
   }
 
-  function row(entry, side) {
+  function versus(entry, opp, matchup, side) {
+    const me = civs[entry.civ], other = civs[opp.civ];
+    if (!me || !other) return null;
+    const picks = countersVs(me, other);
+    const wr = matchup ? matchup.p[side] : null;
+    return el('div', { class: 'aoe2ov-line aoe2ov-vs' }, [
+      el('span', { class: 'aoe2ov-vslabel', text: `vs ${other.code}` }),
+      ...picks.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: `${u.name} (good vs ${other.name})` })),
+      wr != null && el('span', {
+        class: `aoe2ov-wr ${wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
+        text: `${Math.round(wr)}%`,
+        title: `${me.name} vs ${other.name}: ${wr.toFixed(1)}% win rate in RM 1v1 (1900+, ${matchup.games} games)`,
+      }),
+    ]);
+  }
+
+  function mapLine(res, side, entry) {
+    const idx = (res?.teams?.[side] || []).indexOf(entry);
+    const r = res?.mapRates?.[side]?.[idx];
+    if (!res?.map || !r) return null;
+    return el('div', { class: 'aoe2ov-line aoe2ov-map' }, [
+      el('span', { class: 'aoe2ov-vslabel', text: `on ${res.map}` }),
+      el('span', {
+        class: `aoe2ov-wr ${r.wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
+        text: `${Math.round(r.wr)}%`,
+        title: `${civs[entry.civ].name} on ${res.map}: ${r.wr.toFixed(1)}% win rate in RM 1v1 (1900+, ${r.games} games)`,
+      }),
+    ]);
+  }
+
+  function row(entry, side, res) {
     const c = civs[entry.civ];
     if (!c) return el('div', { class: 'aoe2ov-row', text: entry.civ });
     const color = COLORS[entry.color] || '#e6e6e6';
@@ -155,6 +211,8 @@
         ...c.uu.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: u.name })),
         el('span', { class: 'aoe2ov-uuname', text: c.uu.map((u) => u.name).join(', ') }),
       ]),
+      res?.oneVsOne && versus(entry, res.teams[1 - side][0], res.matchup, side),
+      mapLine(res, side, entry),
       details,
     ]);
     node.addEventListener('click', () => {
@@ -165,7 +223,8 @@
 
   function render(res) {
     const teams = res.teams || [];
-    sides.forEach((side, i) => side.replaceChildren(...(teams[i] || []).map((e) => row(e, i))));
+    const oneVsOne = teams.length === 2 && teams[0]?.length === 1 && teams[1]?.length === 1;
+    sides.forEach((side, i) => side.replaceChildren(...(teams[i] || []).map((e) => row(e, i, { ...res, oneVsOne }))));
   }
 
   function grabFrame(v) {

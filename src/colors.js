@@ -23,15 +23,16 @@ function hueName(r, g, b) {
   return 'purple';
 }
 
-export function dominantColor(img, x0, y0, x1, y1, { minVotes = 10, minShare = 0.45 } = {}) {
+export function dominantColor(img, x0, y0, x1, y1, { minVotes = 10, minShare = 0.45, minTextShare = 0 } = {}) {
   const { width: W, height: H, data } = img;
   x0 = Math.max(0, Math.round(x0)); y0 = Math.max(0, Math.round(y0));
   x1 = Math.min(W, Math.round(x1)); y1 = Math.min(H, Math.round(y1));
   const votes = {};
-  let total = 0;
+  let total = 0, bright = 0;
   for (let y = y0; y < y1; y++)
     for (let x = x0; x < x1; x++) {
       const p = (y * W + x) * 4;
+      if (Math.max(data[p], data[p + 1], data[p + 2]) > 140) bright++;
       const c = hueName(data[p], data[p + 1], data[p + 2]);
       if (!c) continue;
       votes[c] = (votes[c] || 0) + 1;
@@ -39,7 +40,7 @@ export function dominantColor(img, x0, y0, x1, y1, { minVotes = 10, minShare = 0
     }
   let best = null;
   for (const c in votes) if (!best || votes[c] > votes[best]) best = c;
-  return best && votes[best] >= minVotes && votes[best] >= minShare * total ? best : null;
+  return best && votes[best] >= minVotes && votes[best] >= minShare * total && votes[best] >= minTextShare * bright ? best : null;
 }
 
 export function emblemColor(img, det) {

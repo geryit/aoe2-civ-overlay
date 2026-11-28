@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build-data.mjs && node scripts/build-templates.mjs",
     "test:detect": "node scripts/test-detect.mjs",
-    "test:e2e": "node scripts/e2e-local.mjs .scratch/sample.webm"
+    "test:e2e": "node scripts/e2e-local.mjs .scratch/sample.webm",
+    "update:matchups": "node scripts/update-matchups.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^25.19.0",

@@ -1,7 +1,7 @@
 import { FRAME_H, prepareTemplates, detect, recheck } from './detector.js';
 import { groupTeams } from './teams.js';
-import { emblemColor } from './colors.js';
-import { prepareNames, matchToken, aliasCore } from './players.js';
+import { emblemColor, dominantColor } from './colors.js';
+import { prepareNames, matchToken, aliasCore, matchMap } from './players.js';
 
 const ELO_URL = 'https://aoe-elo.com/api?request=players';
 const LADDER_URL = 'https://aoe-api.worldsedgelink.com/community/leaderboard/getLeaderBoard2?leaderboard_id=3&title=age2&sortBy=1&count=200&start=';
@@ -11,6 +11,30 @@ const OCR_TIMEOUT_MS = 25000;
 
 let templatesPromise;
 let civsPromise;
+let matchupsPromise;
+
+function loadMatchups() {
+  matchupsPromise ??= fetch(chrome.runtime.getURL('data/matchups.json')).then((r) => r.json()).catch(() => null);
+  return matchupsPromise;
+}
+
+function combine(m, a, b) {
+  const ab = m?.[a]?.[b], ba = m?.[b]?.[a];
+  const n = (ab?.[1] || 0) + (ba?.[1] || 0);
+  if (!n) return null;
+  const p = ((ab ? ab[0] * ab[1] : 0) + (ba ? (100 - ba[0]) * ba[1] : 0)) / n;
+  return { p, n };
+}
+
+async function matchupFor(teams, civs) {
+  if (teams?.length !== 2 || teams[0].length !== 1 || teams[1].length !== 1) return null;
+  const data = await loadMatchups();
+  const a = civs[teams[0][0].civ]?.name, b = civs[teams[1][0].civ]?.name;
+  if (!data || !a || !b || a === b) return null;
+  const r = combine(data.top, a, b);
+  if (!r || r.n < 40) return null;
+  return { p: [Math.round(r.p * 10) / 10, Math.round((100 - r.p) * 10) / 10], games: r.n, bracket: '1900+' };
+}
 let namesPromise;
 const busy = new Set();
 
@@ -113,7 +137,9 @@ function nameRegions(det, W, H, layout) {
   };
   const block = clip(cx - 4.5 * s, cy - 1.2 * s, 5.5 * s, 3.8 * s);
   const strip = clip(cx - 10 * s, cy - 0.75 * s, 9.4 * s, 1.5 * s);
-  return layout === 'row' ? [block] : layout === 'column' ? [strip] : [block, strip];
+  const right = clip(cx + 0.5 * s, cy - 1 * s, 11 * s, 2.2 * s);
+  const kinds = layout === 'row' ? [block, right] : layout === 'column' ? [strip, right] : [block, strip, right];
+  return kinds.map((r) => ({ ...r, fallback: r === right }));
 }
 
 function layoutOf(teams) {
@@ -124,6 +150,30 @@ function layoutOf(teams) {
   return 'mixed';
 }
 
+async function findMap(frame) {
+  const data = await loadMatchups();
+  const names = data?.maps ? [...new Set(Object.values(data.maps).flatMap((m) => Object.keys(m)))] : [];
+  if (!names.length) return null;
+  const { native, canvas } = frame;
+  const r = { x: Math.round(native.width * 0.3), y: Math.round(native.height * 0.8), w: Math.round(native.width * 0.32), h: Math.round(native.height * 0.2) };
+  const res = await Promise.race([
+    chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', crops: [{ id: 'map', scale: 2, dataUrl: await cropDataUrl(canvas, r) }] }),
+    new Promise((resolve) => setTimeout(() => resolve(null), OCR_TIMEOUT_MS)),
+  ]);
+  const lines = res?.results?.[0]?.lines ?? [];
+  return matchMap(lines, names);
+}
+
+function mapRates(teams, map, data, civs) {
+  if (!map || !data?.maps) return null;
+  return teams.map((side) =>
+    side.map((e) => {
+      const r = data.maps[civs[e.civ]?.name]?.[map];
+      return r && r[1] >= 40 ? { wr: r[0], games: r[1] } : null;
+    })
+  );
+}
+
 async function findPlayers(frame, teams) {
   const { native, canvas } = frame;
   const W = native.width, H = native.height;
@@ -131,7 +181,7 @@ async function findPlayers(frame, teams) {
   const layout = layoutOf(teams);
   const crops = [];
   for (const [i, det] of flat.entries())
-    for (const [j, r] of nameRegions(det, W, H, layout).entries()) crops.push({ id: `${i}:${j}`, r, dataUrl: await cropDataUrl(canvas, r) });
+    for (const [j, r] of nameRegions(det, W, H, layout).entries()) crops.push({ id: `${i}:${j}`, r, fallback: r.fallback, owner: i, dataUrl: await cropDataUrl(canvas, r) });
   await ensureOffscreen();
   const timeout = new Promise((resolve) => setTimeout(() => resolve({ error: 'ocr timeout' }), OCR_TIMEOUT_MS));
   const [names, res] = await Promise.all([
@@ -142,24 +192,28 @@ async function findPlayers(frame, teams) {
   if (!res || res.error || !names.length) return new Map();
   const cands = [];
   for (const { id, words } of res.results) {
-    const r = crops.find((c) => c.id === id).r;
+    const crop = crops.find((c) => c.id === id);
+    const r = crop.r;
     for (const w of words) {
       const m = matchToken(w.text, names);
       if (!m) continue;
       const wx = r.x + (w.x0 + w.x1) / 2, wy = r.y + (w.y0 + w.y1) / 2;
+      const color = dominantColor(native, r.x + w.x0, r.y + w.y0, r.x + w.x1, r.y + w.y1, { minVotes: 8, minShare: 0.6, minTextShare: 0.35 });
       flat.forEach((det, k) => {
+        if (crop.fallback && k !== crop.owner) return;
         const s = det.size * H;
         const dx = (wx - det.x * W) / s, dy = (wy - det.y * H) / s;
-        if (dx > 1 || dx < -10.5 || Math.abs(dy) > 3) return;
-        cands.push({ k, player: m.player, cost: Math.hypot(dx + 1.5, dy) + m.dist * 2 });
+        if (dx > 12 || dx < -10.5 || Math.abs(dy) > 3) return;
+        const cost = Math.min(Math.hypot(dx + 1.5, dy), Math.hypot(dx - 3, dy) + 0.5);
+        cands.push({ k, player: m.player, color, fallback: crop.fallback, cost: cost + m.dist * 2 });
       });
     }
   }
-  cands.sort((a, b) => a.cost - b.cost);
+  cands.sort((a, b) => a.fallback - b.fallback || a.cost - b.cost);
   const byDet = new Map(), used = new Set();
   for (const c of cands) {
     if (byDet.has(c.k) || used.has(c.player.name.toLowerCase())) continue;
-    byDet.set(c.k, { name: c.player.name, elo: c.player.elo });
+    byDet.set(c.k, { name: c.player.name, elo: c.player.elo, color: c.color });
     used.add(c.player.name.toLowerCase());
   }
   return byDet;
@@ -195,7 +249,8 @@ async function analyze(tabKey, dataUrl, force) {
   const prev = (await chrome.storage.session.get(tabKey))[tabKey];
   if (prev && !force && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
     lap('recheck');
-    return { status: 'same', teams: prev.teams, civs, times };
+    const data = await loadMatchups();
+    return { status: 'same', teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs), civs, times };
   }
   const found = findTeams(frame, templates, prev?.size);
   lap('detect');
@@ -205,17 +260,21 @@ async function analyze(tabKey, dataUrl, force) {
   lap('ocrWarm');
   const players = await findPlayers(frame, grouped).catch((e) => (console.warn('aoe2ov players:', e), new Map()));
   lap('ocr');
+  const map = await findMap(frame).catch(() => null);
+  lap('map');
   let k = 0;
   const teams = grouped.map((side) =>
     side.map((det) => {
       const same = dets.filter((d) => d.civ === det.civ && (d.x < 0.5) === (det.x < 0.5));
-      const color = emblemColor(frame.native, det) ?? same.map((d) => emblemColor(frame.native, d)).find(Boolean) ?? null;
-      return { civ: det.civ, color, player: players.get(k++) ?? null };
+      const found = players.get(k++) ?? null;
+      const color = found?.color ?? emblemColor(frame.native, det) ?? same.map((d) => emblemColor(frame.native, d)).find(Boolean) ?? null;
+      return { civ: det.civ, color, player: found && { name: found.name, elo: found.elo } };
     })
   );
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
-  await chrome.storage.session.set({ [tabKey]: { dets, teams, size } });
-  return { status: prev ? 'changed' : 'found', teams, civs, times };
+  await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
+  const data = await loadMatchups();
+  return { status: prev ? 'changed' : 'found', teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs), civs, times };
 }
 
 const ICON = { 16: 'icons/icon16.png', 32: 'icons/icon32.png', 48: 'icons/icon48.png' };
