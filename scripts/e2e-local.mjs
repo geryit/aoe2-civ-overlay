@@ -15,6 +15,19 @@ const browser = await puppeteer.launch({
   defaultViewport: { width: 1400, height: 900 },
 });
 const page = await browser.newPage();
+browser.on('targetcreated', async (t) => {
+  if (t.url().includes('offscreen.html')) {
+    const cdp = await t.createCDPSession();
+    await cdp.send('Runtime.enable');
+    cdp.on('Runtime.consoleAPICalled', (e) => console.log('[offscreen]', e.args.map((a) => a.value ?? a.description).join(' ')));
+    cdp.on('Runtime.exceptionThrown', (e) => console.log('[offscreen] exception', e.exceptionDetails.exception?.description || e.exceptionDetails.text));
+    return;
+  }
+  if (!['service_worker', 'page', 'other', 'background_page'].includes(t.type()) || !t.url().startsWith('chrome-extension://')) return;
+  const w = await t.worker().catch(() => null) || await t.page().catch(() => null);
+  w?.on?.('console', (m) => console.log(`[${t.url().split('/').pop()}]`, m.text()));
+  w?.on?.('pageerror', (e) => console.log(`[${t.url().split('/').pop()}] error`, e.message));
+});
 await page.setRequestInterception(true);
 const html = `<!doctype html><body style="margin:0;background:#000">
 <div id="movie_player" style="position:relative;width:1280px;height:745px;overflow:hidden">
@@ -29,18 +42,22 @@ page.on('request', (req) => {
 });
 await page.goto('https://www.youtube.com/watch?v=localtest', { waitUntil: 'domcontentloaded' });
 await page.waitForFunction(() => document.querySelector('video').readyState >= 2, { timeout: 20000 });
-await page.waitForSelector('.aoe2ov-panel', { timeout: 10000 });
+await page.waitForSelector('.aoe2ov-bar', { timeout: 10000 });
 const status = () => page.$eval('.aoe2ov-status', (n) => n.textContent);
-const waitDone = () => page.waitForFunction(() => !/scanning/.test(document.querySelector('.aoe2ov-status').textContent), { timeout: 60000, polling: 200 });
+const waitDone = () => page.waitForFunction(() => !/scanning/.test(document.querySelector('.aoe2ov-status').textContent), { timeout: 120000, polling: 200 });
 console.log('before scan:', await status());
 await page.keyboard.down('Alt');
 await page.keyboard.press('KeyS');
 await page.keyboard.up('Alt');
 await new Promise((r) => setTimeout(r, 300));
 await waitDone();
-const teams = await page.$$eval('.aoe2ov-team', (ts) => ts.map((t) => [...t.querySelectorAll('.aoe2ov-name b')].map((b) => b.textContent)));
-console.log('scan 1 (Alt+S):', await status(), JSON.stringify(teams));
+const teams = await page.$$eval('.aoe2ov-side', (ts) => ts.map((t) => [...t.querySelectorAll('.aoe2ov-row')].map((r) => [r.querySelector('.aoe2ov-code')?.textContent, r.querySelector('.aoe2ov-spike')?.textContent, r.querySelector('.aoe2ov-player')?.textContent || '-', r.querySelector('.aoe2ov-elo')?.textContent || '', r.querySelector('.aoe2ov-code')?.style.color].join(' '))));
+const win = await page.$eval('.aoe2ov-win', (n) => n.textContent + ' | ' + (n.title || ''));
+console.log('scan 1 (Alt+S):', await status());
+console.log(JSON.stringify(teams, null, 1));
+console.log('win:', win);
 await page.click('.aoe2ov-scan');
+await new Promise((r) => setTimeout(r, 100));
 await new Promise((r) => setTimeout(r, 300));
 await waitDone();
 console.log('scan 2 (button):', await status());

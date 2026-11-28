@@ -3,6 +3,17 @@ import fs from 'node:fs';
 const data = JSON.parse(fs.readFileSync('ref/data.json', 'utf8'));
 const strings = JSON.parse(fs.readFileSync('ref/strings_en.json', 'utf8'));
 const curated = JSON.parse(fs.readFileSync('data/curated.json', 'utf8'));
+const spikes = JSON.parse(fs.readFileSync('data/spike.json', 'utf8'));
+const CODES = {
+  Armenians: 'ARM', Aztecs: 'AZT', Bengalis: 'BEN', Berbers: 'BER', Bohemians: 'BOH', Britons: 'BRI', Bulgarians: 'BUL',
+  Burgundians: 'BUR', Burmese: 'BRM', Byzantines: 'BYZ', Celts: 'CEL', Chinese: 'CHI', Cumans: 'CUM', Danes: 'DAN',
+  Dravidians: 'DRA', Ethiopians: 'ETH', Franks: 'FRA', Georgians: 'GEO', Goths: 'GOT', Gurjaras: 'GUR', Hindustanis: 'HIN',
+  Huns: 'HUN', Incas: 'INC', Italians: 'ITA', Japanese: 'JAP', Jurchens: 'JUR', Khitans: 'KHI', Khmer: 'KHM', Koreans: 'KOR',
+  Lithuanians: 'LIT', Magyars: 'MAG', Malay: 'MLY', Malians: 'MAL', Mapuche: 'MAP', Mayans: 'MAY', Mongols: 'MON',
+  Muisca: 'MUI', Persians: 'PER', Poles: 'POL', Portuguese: 'POR', Romans: 'ROM', Saracens: 'SAR', Saxons: 'SAX', Shu: 'SHU',
+  Sicilians: 'SIC', Slavs: 'SLA', Spanish: 'SPA', Tatars: 'TAT', Teutons: 'TEU', Tupi: 'TUP', Turks: 'TUR', Varangians: 'VAR',
+  Vietnamese: 'VIE', Vikings: 'VIK', Wei: 'WEI', Wu: 'WU',
+};
 
 const clean = (s) => s.replace(/<br>\n?/g, '\n').replace(/<\/?b>/g, '').trim();
 const civs = Object.entries(data.civs).map(([name, c]) => {
@@ -15,15 +26,31 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
     return sec ? sec.slice(label.length).trim() : '';
   };
   const uniqueUnits = pick('Unique Units:') || pick('Unique Unit:');
+  const tree = JSON.parse(fs.readFileSync(`ref/trees/${name.toUpperCase()}.json`, 'utf8')).units_techs;
+  const units = new Map(tree.filter((u) => u.use_type === 'Unit').map((u) => [u.name.toLowerCase(), u]));
+  const uu = uniqueUnits
+    .split(/,\s*(?![^()]*\))/)
+    .map((x) => x.replace(/\s*\(.*?\)/g, '').trim())
+    .filter(Boolean)
+    .map((n) => {
+      const u = units.get(n.toLowerCase());
+      if (!u || !fs.existsSync(`assets/units/${u.picture_index}.png`)) throw new Error(`missing unit icon for ${name}: ${n}`);
+      return { name: n, icon: u.picture_index };
+    });
+  if (!CODES[name]) throw new Error(`missing code for ${name}`);
+  if (!spikes[name]) throw new Error(`missing spike for ${name}`);
   const uniqueTechs = pick('Unique Techs:').split('\n').map((l) => l.replace(/^•\s*/, '')).filter(Boolean);
   const id = name.toLowerCase();
   if (!fs.existsSync(`assets/emblems/${id}.png`)) throw new Error(`missing emblem for ${name}`);
   return {
     id,
     name,
+    code: CODES[name],
     type,
+    spike: spikes[name],
     bonuses,
     uniqueUnits,
+    uu,
     uniqueTechs,
     teamBonus: pick('Team Bonus:'),
     bestUnits: curated[name] || null,

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AoE2 Civ Overlay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Detects Age of Empires II civilizations from emblems in YouTube casts and shows each team's civs and key units.",
   "background": {
     "service_worker": "src/background.js",
@@ -24,7 +24,8 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "assets/emblems/*.png"
+        "assets/emblems/*.png",
+        "assets/units/*.png"
       ],
       "matches": [
         "https://www.youtube.com/*"
@@ -32,9 +33,16 @@
     }
   ],
   "permissions": [
-    "storage"
+    "storage",
+    "offscreen"
   ],
   "action": {
     "default_title": "Scan AoE2 civs (Alt+S)"
+  },
+  "host_permissions": [
+    "https://aoe-elo.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   }
 }

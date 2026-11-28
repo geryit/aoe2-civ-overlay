@@ -1,8 +1,15 @@
-import { prepareTemplates, detect, recheck } from './detector.js';
+import { FRAME_H, prepareTemplates, detect, recheck } from './detector.js';
 import { groupTeams } from './teams.js';
+import { emblemColor } from './colors.js';
+import { prepareNames, matchToken } from './players.js';
+
+const ELO_URL = 'https://aoe-elo.com/api?request=players';
+const ELO_TTL_MS = 24 * 3600 * 1000;
+const OCR_TIMEOUT_MS = 25000;
 
 let templatesPromise;
 let civsPromise;
+let namesPromise;
 const busy = new Set();
 
 function loadTemplates() {
@@ -20,12 +27,110 @@ function loadCivs() {
   return civsPromise;
 }
 
-async function toFrame(dataUrl) {
+async function fetchEloPlayers() {
+  const { elo } = await chrome.storage.local.get('elo');
+  if (elo && Date.now() - elo.at < ELO_TTL_MS) return elo.players;
+  try {
+    const players = await (await fetch(ELO_URL)).json();
+    const slim = players.map((p) => ({ id: p.id, name: p.name, elo: p.elo, team_name: p.team_name }));
+    await chrome.storage.local.set({ elo: { at: Date.now(), players: slim } });
+    return slim;
+  } catch {
+    return elo?.players ?? [];
+  }
+}
+
+function loadNames() {
+  namesPromise ??= fetchEloPlayers().then(prepareNames);
+  return namesPromise;
+}
+
+async function decode(dataUrl) {
   const bitmap = await createImageBitmap(await (await fetch(dataUrl)).blob());
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(bitmap, 0, 0);
-  return ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+  const native = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+  const sw = Math.round((bitmap.width * FRAME_H) / bitmap.height);
+  const sc = new OffscreenCanvas(sw, FRAME_H);
+  const sctx = sc.getContext('2d', { willReadFrequently: true });
+  sctx.imageSmoothingQuality = 'high';
+  sctx.drawImage(bitmap, 0, 0, sw, FRAME_H);
+  return { native, small: sctx.getImageData(0, 0, sw, FRAME_H), canvas };
+}
+
+async function ensureOffscreen() {
+  const existing = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
+  if (existing.length) return;
+  await chrome.offscreen.createDocument({ url: 'src/offscreen.html', reasons: ['WORKERS'], justification: 'OCR of player names in the video frame' });
+}
+
+async function cropDataUrl(canvas, r) {
+  const c = new OffscreenCanvas(r.w, r.h);
+  c.getContext('2d').drawImage(canvas, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  const buf = new Uint8Array(await (await c.convertToBlob({ type: 'image/png' })).arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return `data:image/png;base64,${btoa(bin)}`;
+}
+
+function nameRegions(det, W, H) {
+  const s = det.size * H, cx = det.x * W, cy = det.y * H;
+  const clip = (x, y, w, h) => {
+    const x0 = Math.max(0, Math.round(x)), y0 = Math.max(0, Math.round(y));
+    return { x: x0, y: y0, w: Math.max(1, Math.min(W, Math.round(x + w)) - x0), h: Math.max(1, Math.min(H, Math.round(y + h)) - y0) };
+  };
+  return [clip(cx - 4.5 * s, cy - 1.2 * s, 5.5 * s, 3.8 * s), clip(cx - 10 * s, cy - 0.75 * s, 9.4 * s, 1.5 * s)];
+}
+
+async function findPlayers(frame, teams) {
+  const { native, canvas } = frame;
+  const W = native.width, H = native.height;
+  const flat = teams.flat();
+  const crops = [];
+  for (const [i, det] of flat.entries())
+    for (const [j, r] of nameRegions(det, W, H).entries()) crops.push({ id: `${i}:${j}`, r, dataUrl: await cropDataUrl(canvas, r) });
+  await ensureOffscreen();
+  const timeout = new Promise((resolve) => setTimeout(() => resolve({ error: 'ocr timeout' }), OCR_TIMEOUT_MS));
+  const [names, res] = await Promise.all([
+    loadNames(),
+    Promise.race([chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', crops: crops.map(({ id, dataUrl }) => ({ id, dataUrl })) }), timeout]),
+  ]);
+  if (res?.error) console.warn('aoe2ov ocr:', res.error);
+  if (!res || res.error || !names.length) return new Map();
+  const cands = [];
+  for (const { id, words } of res.results) {
+    const r = crops.find((c) => c.id === id).r;
+    for (const w of words) {
+      const m = matchToken(w.text, names);
+      if (!m) continue;
+      const wx = r.x + (w.x0 + w.x1) / 2, wy = r.y + (w.y0 + w.y1) / 2;
+      flat.forEach((det, k) => {
+        const s = det.size * H;
+        const dx = (wx - det.x * W) / s, dy = (wy - det.y * H) / s;
+        if (dx > 1 || dx < -10.5 || Math.abs(dy) > 3) return;
+        cands.push({ k, player: m.player, cost: Math.hypot(dx + 1.5, dy) + m.dist * 2 });
+      });
+    }
+  }
+  cands.sort((a, b) => a.cost - b.cost);
+  const byDet = new Map(), used = new Set();
+  for (const c of cands) {
+    if (byDet.has(c.k) || used.has(c.player.n)) continue;
+    byDet.set(c.k, { name: c.player.name, elo: c.player.elo, team: c.player.team });
+    used.add(c.player.n);
+  }
+  return byDet;
+}
+
+function winChance(teams) {
+  const avg = teams.map((t) => {
+    const elos = t.map((p) => p.player?.elo).filter(Boolean);
+    return elos.length ? { avg: elos.reduce((a, b) => a + b, 0) / elos.length, known: elos.length, total: t.length } : null;
+  });
+  if (avg.length !== 2 || !avg[0] || !avg[1]) return null;
+  const p1 = 1 / (1 + 10 ** ((avg[1].avg - avg[0].avg) / 400));
+  return { p: [p1, 1 - p1], avg: avg.map((a) => Math.round(a.avg)), known: avg.map((a) => a.known), total: avg.map((a) => a.total) };
 }
 
 function unchanged(known, again) {
@@ -34,21 +139,31 @@ function unchanged(known, again) {
 }
 
 async function analyze(tabKey, dataUrl, force) {
-  const [templates, civs, frame] = await Promise.all([loadTemplates(), loadCivs(), toFrame(dataUrl)]);
+  const [templates, civs, frame] = await Promise.all([loadTemplates(), loadCivs(), decode(dataUrl)]);
   const prev = (await chrome.storage.session.get(tabKey))[tabKey];
-  if (prev && !force && unchanged(prev.dets, recheck(frame, templates, prev.dets)))
-    return { status: 'same', teams: prev.teams, civs };
+  if (prev && !force && unchanged(prev.dets, recheck(frame.small, templates, prev.dets)))
+    return { status: 'same', teams: prev.teams, win: prev.win, civs };
   let dets = [];
   if (prev) {
-    const s = Math.round(prev.size * frame.height);
-    dets = detect(frame, templates, { sizes: [s - 1, s, s + 1] });
+    const s = Math.round(prev.size * FRAME_H);
+    dets = detect(frame.small, templates, { sizes: [s - 1, s, s + 1] });
   }
-  if (dets.length < 2) dets = detect(frame, templates);
-  const teams = dets.length >= 2 ? groupTeams(dets) : null;
-  if (!teams || teams.flat().length < 2) return { status: 'none', teams: prev?.teams ?? null, civs };
+  if (dets.length < 2) dets = detect(frame.small, templates);
+  const grouped = dets.length >= 2 ? groupTeams(dets) : null;
+  if (!grouped || grouped.flat().length < 2) return { status: 'none', teams: prev?.teams ?? null, win: prev?.win ?? null, civs };
+  const players = await findPlayers(frame, grouped).catch((e) => (console.warn('aoe2ov players:', e), new Map()));
+  let k = 0;
+  const teams = grouped.map((t) =>
+    t.map((det) => {
+      const same = dets.filter((d) => d.civ === det.civ && (d.x < 0.5) === (det.x < 0.5));
+      const color = emblemColor(frame.native, det) ?? same.map((d) => emblemColor(frame.native, d)).find(Boolean) ?? null;
+      return { civ: det.civ, color, player: players.get(k++) ?? null };
+    })
+  );
+  const win = winChance(teams);
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
-  await chrome.storage.session.set({ [tabKey]: { dets, teams, size } });
-  return { status: prev ? 'changed' : 'found', teams, civs };
+  await chrome.storage.session.set({ [tabKey]: { dets, teams, win, size } });
+  return { status: prev ? 'changed' : 'found', teams, win, civs };
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {

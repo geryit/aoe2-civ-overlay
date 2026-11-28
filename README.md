@@ -1,6 +1,6 @@
 # AoE2 Civ Overlay
 
-Chrome extension that reads the civilization emblems from an Age of Empires II cast on YouTube and shows each team's civs, civ type, best units, unique units and bonuses on top of the player.
+Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color with tournament Elo, the unique units with their icons, and a win chance from the teams' average [aoe-elo.com](https://aoe-elo.com) tournament Elo.
 
 ## Install
 
@@ -9,27 +9,29 @@ Chrome extension that reads the civilization emblems from an Age of Empires II c
 
 ## Use
 
-Open an AoE2 video, then press **Scan** in the panel, `Alt+S`, or the extension's toolbar icon while the game HUD (with civ emblems) is on screen.
+Open an AoE2 video, then press **Scan** (top bar), `Alt+S`, or the toolbar icon while the game HUD with civ emblems is on screen.
 
-- `Alt+C` hides/shows the panel; drag the header to move it (position is remembered)
-- Click a civ card for bonuses, unique techs and team bonus
-- Works for 1v1, 2v2, 3v3 and 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column)
+- `Alt+C` hides/shows the overlay; drag the bar or either team panel to move it (remembered)
+- **A−/A+** or `Alt+-`/`Alt+=` resize it; it also scales with the player (theater, fullscreen)
+- Click a civ row for its bonuses and team bonus
+- Works for 1v1 to 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column)
 
-The first scan of a video takes ~4 s; a rescan of the same game takes ~25 ms.
+The first scan of a game takes a few seconds; rescanning the same game is instant.
 
 ## How it works
 
-- `src/content.js` grabs the current video frame (scaled to 540p) and sends it to the background worker
-- `src/detector.js` finds emblems by template matching: a cheap cell-descriptor pass finds candidates, masked normalized cross-correlation picks the civ, isolated hits are dropped unless they line up with other emblems, and each emblem row/column is swept to catch weaker matches
-- `src/teams.js` splits the detections into teams
+- `src/content.js` grabs the current video frame and sends it to the background worker
+- `src/detector.js` finds emblems by template matching at 540p: cell-descriptor candidates, masked normalized cross-correlation to pick the civ, an alignment filter against false positives, and row/column sweeps for weaker matches
+- `src/teams.js` splits detections into teams; `src/colors.js` reads the player color from the colored HUD text beside each emblem
+- `src/offscreen.js` runs Tesseract OCR on the name area next to each emblem; `src/players.js` fuzzy-matches the text to aoe-elo.com player names (cached for a day)
 
 ## Data
 
-Civ list, emblems and help texts come from [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). "Best units" are curated by hand in `data/curated.json`.
+Civ list, emblems, unit icons and help texts come from [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). Power spikes (`data/spike.json`) and best units (`data/curated.json`) are curated by hand. Player ratings come from the aoe-elo.com API at runtime.
 
 ```bash
 npm install
 npm run build        # rebuild data/civs.json and data/templates.*
-npm run test:detect  # detection on ref/sample.webp
-node scripts/e2e-local.mjs  # full extension test in Chrome for Testing
+npm run test:detect  # emblem detection on ref/sample.webp
+node scripts/e2e-local.mjs <video.webm>  # full extension test in Chrome for Testing
 ```

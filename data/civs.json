@@ -2,7 +2,9 @@
  {
   "id": "armenians",
   "name": "Armenians",
+  "code": "ARM",
   "type": "Infantry and Naval",
+  "spike": "Rush",
   "bonuses": [
    "Mule Carts cost -25%",
    "Mule Cart technology effects +40%",
@@ -11,6 +13,16 @@
    "Galley-line and Dromons fire an additional projectile"
   ],
   "uniqueUnits": "Composite Bowman (Foot Archer), Warrior Priest (Infantry)",
+  "uu": [
+   {
+    "name": "Composite Bowman",
+    "icon": 407
+   },
+   {
+    "name": "Warrior Priest",
+    "icon": 409
+   }
+  ],
   "uniqueTechs": [
    "Cilician Fleet (Demolition Ships +20% blast radius; Galley-line and Dromons +1 range)",
    "Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)"
@@ -26,7 +38,9 @@
  {
   "id": "aztecs",
   "name": "Aztecs",
+  "code": "AZT",
   "type": "Infantry and Monk",
+  "spike": "Rush",
   "bonuses": [
    "Start with +50 gold",
    "Villagers carry +3",
@@ -34,6 +48,12 @@
    "Monks gain +5 HP for each researched Monastery technology"
   ],
   "uniqueUnits": "Jaguar Warrior (Infantry)",
+  "uu": [
+   {
+    "name": "Jaguar Warrior",
+    "icon": 110
+   }
+  ],
   "uniqueTechs": [
    "Atlatl (Skirmishers +1 attack, +1 range)",
    "Garland Wars (Infantry +4 attack)"
@@ -49,7 +69,9 @@
  {
   "id": "bengalis",
   "name": "Bengalis",
+  "code": "BEN",
   "type": "Elephant and Naval",
+  "spike": "Late",
   "bonuses": [
    "Town Centers spawn 2 Villagers when the next Age is reached",
    "Cavalry +2 attack vs. Skirmishers",
@@ -58,6 +80,12 @@
    "Ships regenerate 15 HP per minute"
   ],
   "uniqueUnits": "Ratha (Mounted Archer)",
+  "uu": [
+   {
+    "name": "Ratha",
+    "icon": 389
+   }
+  ],
   "uniqueTechs": [
    "Paiks (Rathas and Elephant Units attack +20% faster)",
    "Mahayana (Villagers and Monks take -10% population space)"
@@ -73,13 +101,25 @@
  {
   "id": "berbers",
   "name": "Berbers",
+  "code": "BER",
   "type": "Cavalry and Naval",
+  "spike": "Mid",
   "bonuses": [
    "Villagers move +5% faster in Dark Age, +10% faster starting in Feudal Age",
    "Stable Units cost -15/20% in Castle/Imperial Age",
    "Ships move +10% faster"
   ],
   "uniqueUnits": "Camel Archer (Mounted Archer), Genitour (Mounted Skirmisher)",
+  "uu": [
+   {
+    "name": "Camel Archer",
+    "icon": 191
+   },
+   {
+    "name": "Genitour",
+    "icon": 201
+   }
+  ],
   "uniqueTechs": [
    "Kasbah (Team Castles work +25% faster)",
    "Maghrebi Camels (Camel Units regenerate 15 HP per minute)"
@@ -95,7 +135,9 @@
  {
   "id": "bohemians",
   "name": "Bohemians",
+  "code": "BOH",
   "type": "Gunpowder and Monk",
+  "spike": "Late",
   "bonuses": [
    "Mining Camp technologies free",
    "Blacksmiths and Universities cost -100 wood",
@@ -104,6 +146,16 @@
    "Chemistry and Hand Cannoneer available in Castle Age"
   ],
   "uniqueUnits": "Hussite Wagon (Siege Gunpowder Unit), Houfnice (Siege Gunpowder Unit)",
+  "uu": [
+   {
+    "name": "Hussite Wagon",
+    "icon": 370
+   },
+   {
+    "name": "Houfnice",
+    "icon": 372
+   }
+  ],
   "uniqueTechs": [
    "Wagenburg Tactics (Gunpowder Units move +10% faster)",
    "Hussite Reforms (Monks and Monastery technologies gold cost is replaced by food cost)"
@@ -119,13 +171,21 @@
  {
   "id": "britons",
   "name": "Britons",
+  "code": "BRI",
   "type": "Foot Archer",
+  "spike": "Mid",
   "bonuses": [
    "Shepherds work +25% faster",
    "Town Centers cost -50% wood starting in Castle Age",
    "Foot Archers +1/+2 range in Castle/Imperial Age "
   ],
   "uniqueUnits": "Longbowman (Foot Archer)",
+  "uu": [
+   {
+    "name": "Longbowman",
+    "icon": 41
+   }
+  ],
   "uniqueTechs": [
    "Yeomen (Foot Archers and Skirmisher-line +1 range; Watch Tower-line +2 attack)",
    "Warwolf (Trebuchets deal blast damage and are more accurate)"
@@ -141,7 +201,9 @@
  {
   "id": "bulgarians",
   "name": "Bulgarians",
+  "code": "BUL",
   "type": "Infantry and Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Militia-line upgrades free",
    "Blacksmith and Siege Workshop technologies cost -50% food",
@@ -149,6 +211,12 @@
    "Can build Krepost in Castle Age"
   ],
   "uniqueUnits": "Konnik (Cavalry)",
+  "uu": [
+   {
+    "name": "Konnik",
+    "icon": 249
+   }
+  ],
   "uniqueTechs": [
    "Stirrups (Cavalry attacks +33% faster)",
    "Bagains (Militia-line +5 melee armor)"
@@ -164,7 +232,9 @@
  {
   "id": "burgundians",
   "name": "Burgundians",
+  "code": "BUR",
   "type": "Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Economic upgrades available one age earlier and cost -40% food",
    "Stable technologies cost -50%",
@@ -172,6 +242,16 @@
    "Gunpowder Units +25% attack"
   ],
   "uniqueUnits": "Coustillier (Cavalry), Flemish Militia (Infantry)",
+  "uu": [
+   {
+    "name": "Coustillier",
+    "icon": 355
+   },
+   {
+    "name": "Flemish Militia",
+    "icon": 354
+   }
+  ],
   "uniqueTechs": [
    "Burgundian Vineyards (Farmers slowly generate gold in addition to food)",
    "Flemish Revolution (All existing Villagers are transformed to Flemish Militia)"
@@ -187,7 +267,9 @@
  {
   "id": "burmese",
   "name": "Burmese",
+  "code": "BRM",
   "type": "Infantry and Cavalry",
+  "spike": "Late",
   "bonuses": [
    "Lumber Camp technologies free",
    "Infantry +1/+2/+3 attack in Feudal/Castle/Imperial Age",
@@ -195,6 +277,12 @@
    "Monastery technologies cost -50%"
   ],
   "uniqueUnits": "Arambai (Ranged Mounted Unit)",
+  "uu": [
+   {
+    "name": "Arambai",
+    "icon": 230
+   }
+  ],
   "uniqueTechs": [
    "Manipur Cavalry (Cavalry +4 attack vs. Ranged Soldiers)",
    "Howdah (Battle Elephants +1 melee/+1 pierce armor)"
@@ -210,7 +298,9 @@
  {
   "id": "byzantines",
   "name": "Byzantines",
+  "code": "BYZ",
   "type": "Defensive",
+  "spike": "Late",
   "bonuses": [
    "Buildings +10/20/30/40% HP in Dark/Feudal/",
    "Castle/Imperial Age",
@@ -220,6 +310,12 @@
    "Fire Ships and Dromons attack +25% faster"
   ],
   "uniqueUnits": "Cataphract (Cavalry)",
+  "uu": [
+   {
+    "name": "Cataphract",
+    "icon": 35
+   }
+  ],
   "uniqueTechs": [
    "Greek Fire (Fire Ships +1 range; Dromons and Bombard Towers increased blast radius)",
    "Logistica (Cataphracts and Varangian Guards deal trample damage)"
@@ -235,7 +331,9 @@
  {
   "id": "celts",
   "name": "Celts",
+  "code": "CEL",
   "type": "Infantry and Siege",
+  "spike": "Mid",
   "bonuses": [
    "Lumberjacks work +15% faster",
    "Livestock animals within Celt unit line of sight cannot be stolen",
@@ -244,6 +342,12 @@
    "Siege Weapons attack +25% faster"
   ],
   "uniqueUnits": "Woad Raider (Infantry)",
+  "uu": [
+   {
+    "name": "Woad Raider",
+    "icon": 47
+   }
+  ],
   "uniqueTechs": [
    "Stronghold (Castles and Watch Tower-line attack +33% faster; Castles heal allied Infantry in a 7 tile radius)",
    "Furor Celtica (Siege Weapons +40% HP)"
@@ -259,7 +363,9 @@
  {
   "id": "chinese",
   "name": "Chinese",
+  "code": "CHI",
   "type": "Archer and Gunpowder",
+  "spike": "Mid",
   "bonuses": [
    "Start with +3 Villagers, but -50 wood and -200 food",
    "Technologies cost -5/10/15% in Feudal/Castle/Imperial Age",
@@ -267,6 +373,16 @@
    "Fire Lancers and Fire Ships move +5/10% faster in Castle/Imperial Age"
   ],
   "uniqueUnits": "Chu Ko Nu (Foot Archer), Dragon Ship (Warship)",
+  "uu": [
+   {
+    "name": "Chu Ko Nu",
+    "icon": 36
+   },
+   {
+    "name": "Dragon Ship",
+    "icon": 178
+   }
+  ],
   "uniqueTechs": [
    "Great Wall (Walls, Watch Tower-line and Bombard Towers +30% HP)",
    "Rocketry (Scorpions, Rocket Carts and Lou Chuans +25% attack; Lou Chuans fire rockets)"
@@ -282,7 +398,9 @@
  {
   "id": "cumans",
   "name": "Cumans",
+  "code": "CUM",
   "type": "Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "One additional Town Center can be built in Feudal Age",
    "Mounted Units move +5/10/15% faster in Feudal/",
@@ -291,6 +409,12 @@
    "Siege Workshop and Battering Ram available in Feudal Age; Capped Ram available in Castle Age"
   ],
   "uniqueUnits": "Kipchak (Mounted Archer)",
+  "uu": [
+   {
+    "name": "Kipchak",
+    "icon": 252
+   }
+  ],
   "uniqueTechs": [
    "Steppe Husbandry (Scout Cavalry-line, Steppe Lancers and Cavalry Archers train +100% faster)",
    "Cuman Mercenaries (All team members can train 5 free Elite Kipchaks per Castle)"
@@ -306,7 +430,9 @@
  {
   "id": "danes",
   "name": "Danes",
+  "code": "DAN",
   "type": "Infantry and Siege",
+  "spike": "Late",
   "bonuses": [
    "Fishing Ships and Villagers drop off +5% food",
    "Loot 25% of the resource cost of each destroyed building",
@@ -314,6 +440,12 @@
    "Varangian Guards and Longships move +10% faster"
   ],
   "uniqueUnits": "Jomsviking (Infantry)",
+  "uu": [
+   {
+    "name": "Jomsviking",
+    "icon": 908
+   }
+  ],
   "uniqueTechs": [
    "Hamask (Infantry deal more damage as they lose HP)",
    "Northmen's Fury (Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings)"
@@ -329,7 +461,9 @@
  {
   "id": "dravidians",
   "name": "Dravidians",
+  "code": "DRA",
   "type": "Infantry and Naval",
+  "spike": "Late",
   "bonuses": [
    "Fishermen and Fishing Ships carry +15",
    "Receive +200 wood when advancing to the next Age",
@@ -338,6 +472,16 @@
    "Siege Weapons cost -33% wood"
   ],
   "uniqueUnits": "Urumi Swordsman (Infantry), Thirisadai (Warship)",
+  "uu": [
+   {
+    "name": "Urumi Swordsman",
+    "icon": 386
+   },
+   {
+    "name": "Thirisadai",
+    "icon": 387
+   }
+  ],
   "uniqueTechs": [
    "Medical Corps (Elephant Units regenerate 30 HP per minute)",
    "Wootz Steel (Infantry and Cavalry attacks ignore armor)"
@@ -353,13 +497,21 @@
  {
   "id": "ethiopians",
   "name": "Ethiopians",
+  "code": "ETH",
   "type": "Archer",
+  "spike": "Mid",
   "bonuses": [
    "Receive +100 gold and +100 food when advancing to the next Age",
    "Foot Archers attack +18% faster",
    "Pikeman upgrade free"
   ],
   "uniqueUnits": "Shotel Warrior (Infantry)",
+  "uu": [
+   {
+    "name": "Shotel Warrior",
+    "icon": 195
+   }
+  ],
   "uniqueTechs": [
    "Royal Heirs (Shotel Warriors and Camel Riders receive -3 damage from Mounted Units)",
    "Torsion Engines (Siege Workshop Units' blast radius increased)"
@@ -375,7 +527,9 @@
  {
   "id": "franks",
   "name": "Franks",
+  "code": "FRA",
   "type": "Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Foragers work +15% faster",
    "Mill technologies free",
@@ -383,6 +537,12 @@
    "Castles cost -15/25% in Castle/Imperial Age"
   ],
   "uniqueUnits": "Throwing Axeman (Infantry)",
+  "uu": [
+   {
+    "name": "Throwing Axeman",
+    "icon": 46
+   }
+  ],
   "uniqueTechs": [
    "Ordonnance Companies (Mounted Crossbowmen cost -40% gold)",
    "Chivalry (Stables work +40% faster)"
@@ -398,7 +558,9 @@
  {
   "id": "georgians",
   "name": "Georgians",
+  "code": "GEO",
   "type": "Defensive and Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Start with a Mule Cart",
    "Units and buildings receive -15% damage when located on higher elevation",
@@ -406,6 +568,12 @@
    "Fortified Churches provide Villagers in a 9 tiles radius with +10% work rate"
   ],
   "uniqueUnits": "Monaspa (Cavalry)",
+  "uu": [
+   {
+    "name": "Monaspa",
+    "icon": 408
+   }
+  ],
   "uniqueTechs": [
    "Svan Towers (Fortifications +2 attack; Watch Tower-line deals pass through damage)",
    "Aznauri Cavalry (Mounted Units take -20% population space)"
@@ -421,7 +589,9 @@
  {
   "id": "goths",
   "name": "Goths",
+  "code": "GOT",
   "type": "Infantry",
+  "spike": "Late",
   "bonuses": [
    "Loom is researched instantly",
    "Hunters carry +15; hunted animals last +20% longer",
@@ -432,6 +602,12 @@
    "+10 population space in Imperial Age"
   ],
   "uniqueUnits": "Huskarl (Infantry)",
+  "uu": [
+   {
+    "name": "Huskarl",
+    "icon": 50
+   }
+  ],
   "uniqueTechs": [
    "Anarchy (Huskarls can be trained at Barracks)",
    "Perfusion (Barracks work +100% faster)"
@@ -447,13 +623,29 @@
  {
   "id": "gurjaras",
   "name": "Gurjaras",
+  "code": "GUR",
   "type": "Cavalry and Camel",
+  "spike": "Mid",
   "bonuses": [
    "Start with 2 Forage Bushes",
    "Can garrison livestock in Mills to passively produce food",
    "Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age"
   ],
   "uniqueUnits": "Chakram Thrower (Infantry), Shrivamsha Rider (Cavalry), Camel Scout (Cavalry)",
+  "uu": [
+   {
+    "name": "Chakram Thrower",
+    "icon": 390
+   },
+   {
+    "name": "Shrivamsha Rider",
+    "icon": 391
+   },
+   {
+    "name": "Camel Scout",
+    "icon": 392
+   }
+  ],
   "uniqueTechs": [
    "Kshatriyas (Military Units cost -25% food)",
    "Frontier Guards (Camel Riders and Elephant Archers +4 melee armor)"
@@ -469,7 +661,9 @@
  {
   "id": "hindustanis",
   "name": "Hindustanis",
+  "code": "HIN",
   "type": "Camel and Gunpowder",
+  "spike": "Late",
   "bonuses": [
    "Villagers cost -8/13/18/23% in Dark/Feudal/Castle/",
    "Imperial Age",
@@ -478,6 +672,16 @@
    "Can build Caravanserai in Imperial Age"
   ],
   "uniqueUnits": "Ghulam (Infantry), Imperial Camel Rider (Cavalry)",
+  "uu": [
+   {
+    "name": "Ghulam",
+    "icon": 385
+   },
+   {
+    "name": "Imperial Camel Rider",
+    "icon": 185
+   }
+  ],
   "uniqueTechs": [
    "Grand Trunk Road (All gold income +10% faster; Market trading fee reduced to 10%)",
    "Shatagni (Hand Cannoneers +2 range)"
@@ -493,7 +697,9 @@
  {
   "id": "huns",
   "name": "Huns",
+  "code": "HUN",
   "type": "Cavalry",
+  "spike": "Rush",
   "bonuses": [
    "Do not need houses, but start with -100 wood",
    "Cavalry Archers cost -10/20% in Castle/Imperial Age",
@@ -501,6 +707,12 @@
    "On Nomadic maps, the first Town Center spawns a scouting Horse"
   ],
   "uniqueUnits": "Tarkan (Cavalry)",
+  "uu": [
+   {
+    "name": "Tarkan",
+    "icon": 105
+   }
+  ],
   "uniqueTechs": [
    "Marauders (Tarkans can be trained at Stables)",
    "Atheism (Enemy Relics generate -50% resources; Wonder and Relic victory takes +100 years)"
@@ -516,7 +728,9 @@
  {
   "id": "incas",
   "name": "Incas",
+  "code": "INC",
   "type": "Infantry",
+  "spike": "Rush",
   "bonuses": [
    "Houses and Settlements provide +5 population space",
    "Buildings cost -15% stone",
@@ -524,6 +738,12 @@
    "Villagers affected by Infantry Blacksmith upgrades starting in Castle Age"
   ],
   "uniqueUnits": "Kamayuk (Infantry)",
+  "uu": [
+   {
+    "name": "Kamayuk",
+    "icon": 97
+   }
+  ],
   "uniqueTechs": [
    "Andean Sling (Skirmishers and Slingers no minimum range; Slingers +1 attack)",
    "Fabric Shields (Kamayuks, Slingers and Champi Warriors +1 melee/+1 pierce armor)"
@@ -539,7 +759,9 @@
  {
   "id": "italians",
   "name": "Italians",
+  "code": "ITA",
   "type": "Archer and Naval",
+  "spike": "Late",
   "bonuses": [
    "Advancing to the next Age costs -15%",
    "Foot Archers and Condottieri +1 melee/+1 pierce armor",
@@ -548,6 +770,16 @@
    "Fishing Ships cost -15%"
   ],
   "uniqueUnits": "Genoese Crossbowman (Foot Archer), Condottiero (Infantry)",
+  "uu": [
+   {
+    "name": "Genoese Crossbowman",
+    "icon": 133
+   },
+   {
+    "name": "Condottiero",
+    "icon": 134
+   }
+  ],
   "uniqueTechs": [
    "Silk Road (Trade Units cost -50%)",
    "Pirotechnia (Hand Cannoneers deal +15% pass through damage and are more accurate)"
@@ -563,7 +795,9 @@
  {
   "id": "japanese",
   "name": "Japanese",
+  "code": "JAP",
   "type": "Infantry",
+  "spike": "Rush",
   "bonuses": [
    "Mills, Lumber- and Mining Camps cost -50%",
    "Infantry attacks +33% faster starting in Feudal Age",
@@ -571,6 +805,12 @@
    "Fishing Ships work +5/10/15/20% faster in Dark/Feudal/Castle/Imperial Age; +100% HP"
   ],
   "uniqueUnits": "Samurai (Infantry)",
+  "uu": [
+   {
+    "name": "Samurai",
+    "icon": 44
+   }
+  ],
   "uniqueTechs": [
    "Yasama (Watch Tower-line fires additional arrows)",
    "Kataparuto (Trebuchets attack and pack/unpack faster)"
@@ -586,7 +826,9 @@
  {
   "id": "jurchens",
   "name": "Jurchens",
+  "code": "JUR",
   "type": "Cavalry and Gunpowder",
+  "spike": "Mid",
   "bonuses": [
    "Meat of hunted and livestock animals doesn't decay",
    "Mounted Units and Fire Lancers attack +25% faster starting in Feudal Age",
@@ -595,6 +837,16 @@
    "Units receive -50% friendly fire damage"
   ],
   "uniqueUnits": "Iron Pagoda (Cavalry), Grenadier (Gunpowder Unit)",
+  "uu": [
+   {
+    "name": "Iron Pagoda",
+    "icon": 461
+   },
+   {
+    "name": "Grenadier",
+    "icon": 462
+   }
+  ],
   "uniqueTechs": [
    "Fortified Bastions (Fortifications regenerate 500 HP per minute)",
    "Thunderclap Bombs (Rocket Carts, Grenadiers and Lou Chuans detonate when defeated; projectiles produce additional explosions)"
@@ -610,7 +862,9 @@
  {
   "id": "khitans",
   "name": "Khitans",
+  "code": "KHI",
   "type": "Infantry and Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Pastures replace Farms",
    "Melee attack upgrade effects are doubled",
@@ -618,6 +872,16 @@
    "Heavy Cavalry Archer upgrade available in Castle Age and costs -50%"
   ],
   "uniqueUnits": "Liao Dao (Infantry), Mounted Trebuchet (Siege Cavalry)",
+  "uu": [
+   {
+    "name": "Liao Dao",
+    "icon": 463
+   },
+   {
+    "name": "Mounted Trebuchet",
+    "icon": 464
+   }
+  ],
   "uniqueTechs": [
    "Lamellar Armor (Infantry and Skirmishers reflect 25% melee damage back to the attacker)",
    "Ordo Cavalry (Cavalry regenerates HP in combat)"
@@ -633,7 +897,9 @@
  {
   "id": "khmer",
   "name": "Khmer",
+  "code": "KHM",
   "type": "Siege and Elephant",
+  "spike": "Late",
   "bonuses": [
    "No buildings required to advance to the next Age or to unlock other buildings",
    "Farmers don't require Mills or Town Centers to drop off food",
@@ -641,6 +907,12 @@
    "Battle Elephants move +10% faster"
   ],
   "uniqueUnits": "Ballista Elephant (Siege Cavalry)",
+  "uu": [
+   {
+    "name": "Ballista Elephant",
+    "icon": 231
+   }
+  ],
   "uniqueTechs": [
    "Tusk Swords (Battle Elephants +3 attack)",
    "Double Crossbow (Ballista Elephants and Scorpions fire an additional projectile)"
@@ -656,7 +928,9 @@
  {
   "id": "koreans",
   "name": "Koreans",
+  "code": "KOR",
   "type": "Defensive and Naval",
+  "spike": "Late",
   "bonuses": [
    "Stone miners work +20% faster",
    "Ranged Soldiers and Infantry cost -50% wood",
@@ -664,6 +938,16 @@
    "Warships cost -20% wood"
   ],
   "uniqueUnits": "War Wagon (Mounted Archer), Turtle Ship (Warship)",
+  "uu": [
+   {
+    "name": "War Wagon",
+    "icon": 117
+   },
+   {
+    "name": "Turtle Ship",
+    "icon": 116
+   }
+  ],
   "uniqueTechs": [
    "Eupseong (Watch Tower-line +2 range)",
    "Shinkichon (Rocket Carts and Turtle Ships +1 range, fire additional projectiles)"
@@ -679,13 +963,25 @@
  {
   "id": "lithuanians",
   "name": "Lithuanians",
+  "code": "LIT",
   "type": "Cavalry and Monk",
+  "spike": "Mid",
   "bonuses": [
    "Each Town Center provides +100 food",
    "Spearman-line and Skirmisher-line move +10% faster",
    "Each garrisoned Relic provides +1 attack to Knight-line and Leitis (maximum +4)"
   ],
   "uniqueUnits": "Leitis (Cavalry), Winged Hussar (Cavalry)",
+  "uu": [
+   {
+    "name": "Leitis",
+    "icon": 253
+   },
+   {
+    "name": "Winged Hussar",
+    "icon": 371
+   }
+  ],
   "uniqueTechs": [
    "Hill Forts (Town Centers +3 range)",
    "Tower Shields (Spearman-line and Skirmishers +2 pierce armor)"
@@ -701,13 +997,21 @@
  {
   "id": "magyars",
   "name": "Magyars",
+  "code": "MAG",
   "type": "Cavalry",
+  "spike": "Rush",
   "bonuses": [
    "Villagers defeat wolves with one strike",
    "Scout Cavalry-line costs -15%",
    "Melee attack upgrades free"
   ],
   "uniqueUnits": "Magyar Huszar (Cavalry)",
+  "uu": [
+   {
+    "name": "Magyar Huszar",
+    "icon": 99
+   }
+  ],
   "uniqueTechs": [
    "Corvinian Army (Magyar Huszar gold cost is replaced by additional food cost)",
    "Recurve Bow (Mounted Archers +1 attack, +1 range)"
@@ -723,7 +1027,9 @@
  {
   "id": "malay",
   "name": "Malay",
+  "code": "MLY",
   "type": "Naval",
+  "spike": "Mid",
   "bonuses": [
    "Advancing to the next Age is +66% faster",
    "Infantry armor upgrades free",
@@ -731,6 +1037,12 @@
    "Fish Traps cost -33% and provide +200% food"
   ],
   "uniqueUnits": "Karambit Warrior (Infantry)",
+  "uu": [
+   {
+    "name": "Karambit Warrior",
+    "icon": 233
+   }
+  ],
   "uniqueTechs": [
    "Thalassocracy (Docks are upgraded to Harbors)",
    "Forced Levy (Militia-line gold cost is replaced by additional food cost)"
@@ -746,7 +1058,9 @@
  {
   "id": "malians",
   "name": "Malians",
+  "code": "MAL",
   "type": "Infantry",
+  "spike": "Mid",
   "bonuses": [
    "Buildings cost -15% wood",
    "Villagers drop off +10% more gold",
@@ -754,6 +1068,12 @@
    "Castle/Imperial Age"
   ],
   "uniqueUnits": "Gbeto (Infantry)",
+  "uu": [
+   {
+    "name": "Gbeto",
+    "icon": 197
+   }
+  ],
   "uniqueTechs": [
    "Tigui (Town Centers fire arrows without garrison)",
    "Farimba (Cavalry +5 attack)"
@@ -769,7 +1089,9 @@
  {
   "id": "mapuche",
   "name": "Mapuche",
+  "code": "MAP",
   "type": "Cavalry and Counter-Units",
+  "spike": "Rush",
   "bonuses": [
    "Foragers drop off +25% food",
    "Settlements can train Spearman-line and Skirmishers",
@@ -778,6 +1100,16 @@
    "Enemy Castles are revealed on the map"
   ],
   "uniqueUnits": "Kona (Cavalry), Bolas Rider (Mounted Archer)",
+  "uu": [
+   {
+    "name": "Kona",
+    "icon": 545
+   },
+   {
+    "name": "Bolas Rider",
+    "icon": 547
+   }
+  ],
   "uniqueTechs": [
    "Malon (Bolas Riders, Slingers, and Skirmishers deal pass through damage)",
    "Butalmapu (Team Castle Unique Units and Bolas Riders cost -15%)"
@@ -793,13 +1125,21 @@
  {
   "id": "mayans",
   "name": "Mayans",
+  "code": "MAY",
   "type": "Archer",
+  "spike": "Rush",
   "bonuses": [
    "Start with +1 Villager, but -50 food",
    "Resources last +15% longer",
    "Foot Archers cost -10/20/30% in Feudal/Castle/Imperial Age"
   ],
   "uniqueUnits": "Plumed Archer (Foot Archer)",
+  "uu": [
+   {
+    "name": "Plumed Archer",
+    "icon": 108
+   }
+  ],
   "uniqueTechs": [
    "Hul'che Javelineers (Skirmishers fire an additional projectile)",
    "Holcans (Eagle Warriors +40 HP)"
@@ -815,13 +1155,21 @@
  {
   "id": "mongols",
   "name": "Mongols",
+  "code": "MON",
   "type": "Cavalry Archer",
+  "spike": "Rush",
   "bonuses": [
    "Hunters work +40% faster",
    "Cavalry Archers attack +25% faster",
    "Scout Cavalry-line and Steppe Lancers +20/30% HP in Castle/Imperial Age"
   ],
   "uniqueUnits": "Mangudai (Mounted Archer)",
+  "uu": [
+   {
+    "name": "Mangudai",
+    "icon": 42
+   }
+  ],
   "uniqueTechs": [
    "Nomads (Lost Houses do not decrease population space)",
    "Drill (Siege Workshop Units move +50% faster)"
@@ -837,7 +1185,9 @@
  {
   "id": "muisca",
   "name": "Muisca",
+  "code": "MUI",
   "type": "Archer and Monk",
+  "spike": "Mid",
   "bonuses": [
    "Advancing to the next Age costs -50% gold",
    "Settlements cost -33% and heal nearby units",
@@ -846,6 +1196,16 @@
    "Caravan, Guilds free"
   ],
   "uniqueUnits": "Guecha Warrior (Skirmisher), Temple Guard (Infantry)",
+  "uu": [
+   {
+    "name": "Guecha Warrior",
+    "icon": 543
+   },
+   {
+    "name": "Temple Guard",
+    "icon": 553
+   }
+  ],
   "uniqueTechs": [
    "Herbalism (Archer-line and Champi Warriors move +15% faster)",
    "Huaracas (Slingers +1 range; train +50% faster)"
@@ -861,7 +1221,9 @@
  {
   "id": "persians",
   "name": "Persians",
+  "code": "PER",
   "type": "Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Start with +50 wood and +50 food",
    "Town Centers and Docks +100% HP and work +5/10/15/20% faster in Dark/Feudal/Castle/Imperial Age",
@@ -869,6 +1231,16 @@
    "Can build Caravanserai in Imperial Age"
   ],
   "uniqueUnits": "War Elephant (Cavalry), Savar (Cavalry)",
+  "uu": [
+   {
+    "name": "War Elephant",
+    "icon": 43
+   },
+   {
+    "name": "Savar",
+    "icon": 410
+   }
+  ],
   "uniqueTechs": [
    "Kamandaran (Archer-line gold cost replaced by additional wood cost)",
    "Citadels (Castles +4 attack, +3 vs. Rams, +3 vs. Infantry and receive -25% bonus damage)"
@@ -884,7 +1256,9 @@
  {
   "id": "poles",
   "name": "Poles",
+  "code": "POL",
   "type": "Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Folwark replaces Mill",
    "Villagers regenerate 10/15/20 HP in Feudal/Castle/Imperial Age",
@@ -892,6 +1266,16 @@
    "Bloodlines and Scout Cavalry-line upgrades cost -50% food"
   ],
   "uniqueUnits": "Obuch (Infantry), Winged Hussar (Cavalry)",
+  "uu": [
+   {
+    "name": "Obuch",
+    "icon": 369
+   },
+   {
+    "name": "Winged Hussar",
+    "icon": 371
+   }
+  ],
   "uniqueTechs": [
    "Szlachta Privileges (Knight-line costs -60% gold)",
    "Lechitic Legacy (Scout Cavalry-line deals trample damage)"
@@ -907,7 +1291,9 @@
  {
   "id": "portuguese",
   "name": "Portuguese",
+  "code": "POR",
   "type": "Naval and Gunpowder",
+  "spike": "Late",
   "bonuses": [
    "Foragers generate wood in addition to food",
    "All units cost -20% gold",
@@ -915,6 +1301,16 @@
    "Ships +10/15/20% HP in Feudal/Castle/Imperial Age"
   ],
   "uniqueUnits": "Organ Gun (Siege Gunpowder Unit), Caravel (Warship)",
+  "uu": [
+   {
+    "name": "Organ Gun",
+    "icon": 190
+   },
+   {
+    "name": "Caravel",
+    "icon": 198
+   }
+  ],
   "uniqueTechs": [
    "Circumnavigation (Sets the entire map to explored; Ships train +33% faster)",
    "Arquebus (Gunpowder Units fire more accurately at moving targets)"
@@ -930,7 +1326,9 @@
  {
   "id": "romans",
   "name": "Romans",
+  "code": "ROM",
   "type": "Infantry and Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Villagers gather, build, and repair +5% faster",
    "Infantry armor upgrade effects are doubled",
@@ -938,6 +1336,16 @@
    "Galley-line and Dromons +1 melee/+1 pierce armor"
   ],
   "uniqueUnits": "Centurion (Cavalry), Legionary (Infantry)",
+  "uu": [
+   {
+    "name": "Centurion",
+    "icon": 405
+   },
+   {
+    "name": "Legionary",
+    "icon": 139
+   }
+  ],
   "uniqueTechs": [
    "Ballistas (Scorpions attack +33% faster; Galley-line +2 attack)",
    "Comitatenses (Militia-line, Knight-line, and Centurions train +50% faster and receive a charge attack)"
@@ -953,7 +1361,9 @@
  {
   "id": "saracens",
   "name": "Saracens",
+  "code": "SAR",
   "type": "Camel and Naval",
+  "spike": "Mid",
   "bonuses": [
    "Market trading fee only 5%; Markets cost -100 wood",
    "Camel Units +25% HP",
@@ -961,6 +1371,12 @@
    "Transport Ships +100% HP, +20 carry capacity"
   ],
   "uniqueUnits": "Mameluke (Cavalry)",
+  "uu": [
+   {
+    "name": "Mameluke",
+    "icon": 37
+   }
+  ],
   "uniqueTechs": [
    "Bimaristan (Monks passively heal multiple nearby units)",
    "Counterweights (Trebuchets and Mangonel-line +15% attack)"
@@ -976,7 +1392,9 @@
  {
   "id": "saxons",
   "name": "Saxons",
+  "code": "SAX",
   "type": "Infantry and Defensive",
+  "spike": "Late",
   "bonuses": [
    "Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built",
    "Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)",
@@ -984,6 +1402,12 @@
    "Longships and Catapult Galleons +20% HP"
   ],
   "uniqueUnits": "Hearth Troop (Infantry)",
+  "uu": [
+   {
+    "name": "Hearth Troop",
+    "icon": 904
+   }
+  ],
   "uniqueTechs": [
    "Clerical Recruitment (Monks +1 conversion range; train +33% faster)",
    "Shield Wall (Infantry gain additional armor when massed)"
@@ -999,13 +1423,29 @@
  {
   "id": "shu",
   "name": "Shu",
+  "code": "SHU",
   "type": "Archer and Siege",
+  "spike": "Mid",
   "bonuses": [
    "Lumberjacks generate food in addition to wood",
    "Archery Unit technologies at the Archery Range and Blacksmith cost -25%",
    "Siege Weapons and Siege Warships move +10/15% faster in Castle/Imperial Age"
   ],
   "uniqueUnits": "White Feather Guard (Infantry), War Chariot (Siege Weapon), Liu Bei (Hero)",
+  "uu": [
+   {
+    "name": "White Feather Guard",
+    "icon": 434
+   },
+   {
+    "name": "War Chariot",
+    "icon": 435
+   },
+   {
+    "name": "Liu Bei",
+    "icon": 466
+   }
+  ],
   "uniqueTechs": [
    "Coiled Serpent Array (Spearman-line and White Feather Guards gain additional HP when near each other)",
    "Bolt Magazine (Archer-line, War Chariots and Lou Chuans fire additional projectiles)"
@@ -1021,7 +1461,9 @@
  {
   "id": "sicilians",
   "name": "Sicilians",
+  "code": "SIC",
   "type": "Infantry and Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Start with +100 stone",
    "Farm upgrades provide +125% additional food",
@@ -1030,6 +1472,12 @@
    "Fortifications built +50% faster; Town Centers built +100% faster"
   ],
   "uniqueUnits": "Serjeant (Infantry)",
+  "uu": [
+   {
+    "name": "Serjeant",
+    "icon": 356
+   }
+  ],
   "uniqueTechs": [
    "First Crusade (Up to 5 Town Centers spawn 5 Serjeants each; units more resistant to conversion)",
    "Hauberk (Knight-line +1 melee/+2 pierce armor)"
@@ -1045,7 +1493,9 @@
  {
   "id": "slavs",
   "name": "Slavs",
+  "code": "SLA",
   "type": "Infantry and Siege",
+  "spike": "Mid",
   "bonuses": [
    "Farmers work +15% faster",
    "Arson, Gambesons free",
@@ -1053,6 +1503,12 @@
    "Monks move +20% faster"
   ],
   "uniqueUnits": "Boyar (Cavalry)",
+  "uu": [
+   {
+    "name": "Boyar",
+    "icon": 114
+   }
+  ],
   "uniqueTechs": [
    "Detinets (Replaces 40% of Castle and Watch Tower-line stone cost with additional wood cost)",
    "Druzhina (Infantry deals trample damage)"
@@ -1068,7 +1524,9 @@
  {
   "id": "spanish",
   "name": "Spanish",
+  "code": "SPA",
   "type": "Gunpowder and Monk",
+  "spike": "Late",
   "bonuses": [
    "Builders work +30% faster",
    "Receive +20 gold for each technology researched",
@@ -1077,6 +1535,16 @@
    "Cannon Galleons fire more accurately at moving targets"
   ],
   "uniqueUnits": "Conquistador (Mounted Gunner), Missionary (Mounted Monk)",
+  "uu": [
+   {
+    "name": "Conquistador",
+    "icon": 106
+   },
+   {
+    "name": "Missionary",
+    "icon": 107
+   }
+  ],
   "uniqueTechs": [
    "Inquisition (Monks and Missionaries convert faster; Missionaries +1 range)",
    "Supremacy (Villagers +40 HP, +6 attack, +2 melee/+2 pierce armor)"
@@ -1092,7 +1560,9 @@
  {
   "id": "tatars",
   "name": "Tatars",
+  "code": "TAT",
   "type": "Cavalry Archer",
+  "spike": "Mid",
   "bonuses": [
    "Livestock animals last +50% longer",
    "Units deal +25% damage when fighting from higher elevation",
@@ -1100,6 +1570,16 @@
    "Thumb Ring, Parthian Tactics free"
   ],
   "uniqueUnits": "Keshik (Cavalry), Flaming Camel (Siege Cavalry)",
+  "uu": [
+   {
+    "name": "Keshik",
+    "icon": 251
+   },
+   {
+    "name": "Flaming Camel",
+    "icon": 270
+   }
+  ],
   "uniqueTechs": [
    "Silk Armor (Scout Cavalry-line, Steppe Lancers and Cavalry Archers +1 melee/+1 pierce armor)",
    "Timurid Siegecraft (Trebuchets +2 range)"
@@ -1115,7 +1595,9 @@
  {
   "id": "teutons",
   "name": "Teutons",
+  "code": "TEU",
   "type": "Infantry and Defensive",
+  "spike": "Late",
   "bonuses": [
    "Farms cost -40%",
    "Town Centers +10 garrison capacity; Towers +5 garrison capacity",
@@ -1124,6 +1606,12 @@
    "Murder Holes, Herbal Medicine free"
   ],
   "uniqueUnits": "Teutonic Knight (Infantry)",
+  "uu": [
+   {
+    "name": "Teutonic Knight",
+    "icon": 45
+   }
+  ],
   "uniqueTechs": [
    "Ironclad (Siege Weapons +4 melee armor)",
    "Crenellations (Castles +3 range, garrisoned Infantry fires arrows)"
@@ -1139,7 +1627,9 @@
  {
   "id": "tupi",
   "name": "Tupi",
+  "code": "TUP",
   "type": "Archer and Infantry",
+  "spike": "Rush",
   "bonuses": [
    "Start with +25 of each resource",
    "Villagers can garrison in Settlements",
@@ -1147,6 +1637,16 @@
    "Archery Range and Barracks upgrades cost -50% food"
   ],
   "uniqueUnits": "Blackwood Archer (Foot Archer), Ibirapema Warrior (Infantry)",
+  "uu": [
+   {
+    "name": "Blackwood Archer",
+    "icon": 549
+   },
+   {
+    "name": "Ibirapema Warrior",
+    "icon": 551
+   }
+  ],
   "uniqueTechs": [
    "Caciques (Champi Warriors and Slingers attack +25% faster)",
    "Curare (Foot Archers and Fortifications deal poison damage)"
@@ -1162,7 +1662,9 @@
  {
   "id": "turks",
   "name": "Turks",
+  "code": "TUR",
   "type": "Gunpowder",
+  "spike": "Late",
   "bonuses": [
    "Gold miners work +25% faster",
    "Scout Cavalry-line +1 pierce armor and upgrades free",
@@ -1170,6 +1672,12 @@
    "Gunpowder Units +25% HP"
   ],
   "uniqueUnits": "Janissary (Foot Gunner)",
+  "uu": [
+   {
+    "name": "Janissary",
+    "icon": 39
+   }
+  ],
   "uniqueTechs": [
    "Sipahi (Mounted Archers +20 HP)",
    "Artillery (Bombard Towers, Bombard Cannons, Cannon Galleons +2 range)"
@@ -1185,7 +1693,9 @@
  {
   "id": "varangians",
   "name": "Varangians",
+  "code": "VAR",
   "type": "Cavalry and Naval",
+  "spike": "Mid",
   "bonuses": [
    "Shepherding, fishing, and hunting also generate gold",
    "Bloodlines and Caravan effects +50%",
@@ -1193,6 +1703,12 @@
    "Longships and Catapult Galleons attack +15% faster"
   ],
   "uniqueUnits": "Jarl (Cavalry)",
+  "uu": [
+   {
+    "name": "Jarl",
+    "icon": 906
+   }
+  ],
   "uniqueTechs": [
    "Vendel Legacy (Knight-line deals trample damage)",
    "Gothikon (Varangian Guards throw axes periodically)"
@@ -1208,7 +1724,9 @@
  {
   "id": "vietnamese",
   "name": "Vietnamese",
+  "code": "VIE",
   "type": "Archer",
+  "spike": "Mid",
   "bonuses": [
    "Enemy Town Centers are revealed at the start of the game",
    "Economic upgrades cost no wood and research +100% faster",
@@ -1216,6 +1734,16 @@
    "Conscription free"
   ],
   "uniqueUnits": "Rattan Archer (Foot Archer), Imperial Skirmisher (Skirmisher)",
+  "uu": [
+   {
+    "name": "Rattan Archer",
+    "icon": 232
+   },
+   {
+    "name": "Imperial Skirmisher",
+    "icon": 229
+   }
+  ],
   "uniqueTechs": [
    "Chatras (Battle Elephants +100 HP)",
    "Paper Money (Lumberjacks slowly generate gold in addition to wood)"
@@ -1231,13 +1759,21 @@
  {
   "id": "vikings",
   "name": "Vikings",
+  "code": "VIK",
   "type": "Infantry and Naval",
+  "spike": "Rush",
   "bonuses": [
    "Wheelbarrow, Hand Cart free",
    "Infantry +20% HP starting in Feudal Age",
    "Warships cost -10/15/20% in Feudal/Castle/Imperial Age"
   ],
   "uniqueUnits": "Berserk (Infantry)",
+  "uu": [
+   {
+    "name": "Berserk",
+    "icon": 38
+   }
+  ],
   "uniqueTechs": [
    "Chieftains (Infantry +5 attack vs. Cavalry, +4 vs. Camel Units)",
    "Bogsveigar (Archer-line and Longships +1 attack)"
@@ -1253,13 +1789,29 @@
  {
   "id": "wei",
   "name": "Wei",
+  "code": "WEI",
   "type": "Cavalry",
+  "spike": "Mid",
   "bonuses": [
    "Receive one free Villager for each economic upgrade researched",
    "Hei Guang Cavalry and Xianbei Raider +20/30% HP in Castle/Imperial Age",
    "Traction Trebuchets and Lou Chuans cost -25%"
   ],
   "uniqueUnits": "Tiger Cavalry (Cavalry), Xianbei Raider (Mounted Archer), Cao Cao (Hero)",
+  "uu": [
+   {
+    "name": "Tiger Cavalry",
+    "icon": 432
+   },
+   {
+    "name": "Xianbei Raider",
+    "icon": 433
+   },
+   {
+    "name": "Cao Cao",
+    "icon": 465
+   }
+  ],
   "uniqueTechs": [
    "Tuntian (Soldiers passively produce food)",
    "Ming Guang Armor (Mounted Units +4 melee armor)"
@@ -1275,7 +1827,9 @@
  {
   "id": "wu",
   "name": "Wu",
+  "code": "WU",
   "type": "Infantry and Naval",
+  "spike": "Mid",
   "bonuses": [
    "Military production buildings and Docks provide +55 food when built",
    "Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age",
@@ -1283,6 +1837,20 @@
    "Careening, Dry Dock free"
   ],
   "uniqueUnits": "Fire Archer (Foot Archer), Jian Swordsman (Infantry), Sun Jian (Hero)",
+  "uu": [
+   {
+    "name": "Fire Archer",
+    "icon": 436
+   },
+   {
+    "name": "Jian Swordsman",
+    "icon": 437
+   },
+   {
+    "name": "Sun Jian",
+    "icon": 467
+   }
+  ],
   "uniqueTechs": [
    "Red Cliffs Tactics (Demolition Ships and Fire Archers deal fire damage to ships and buildings)",
    "Sitting Tiger (Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles)"

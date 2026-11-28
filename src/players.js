@@ -1,0 +1,47 @@
+export const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+
+export function prepareNames(list) {
+  const byNorm = new Map();
+  for (const p of list) {
+    const n = norm(p.name || '');
+    if (n.length < 3 || /^\d+$/.test(n)) continue;
+    const prev = byNorm.get(n);
+    if (!prev || (p.elo || 0) > (prev.elo || 0)) byNorm.set(n, { id: p.id, name: p.name, elo: p.elo, team: p.team_name || null, n });
+  }
+  return [...byNorm.values()].sort((a, b) => b.n.length - a.n.length);
+}
+
+function substringDistance(pattern, text) {
+  const m = pattern.length;
+  let prev = new Array(m + 1);
+  for (let i = 0; i <= m; i++) prev[i] = i;
+  let best = prev[m];
+  for (let j = 1; j <= text.length; j++) {
+    const cur = [0];
+    for (let i = 1; i <= m; i++)
+      cur[i] = Math.min(prev[i] + 1, cur[i - 1] + 1, prev[i - 1] + (pattern[i - 1] === text[j - 1] ? 0 : 1));
+    best = Math.min(best, cur[m]);
+    prev = cur;
+  }
+  return best;
+}
+
+export function matchToken(token, names) {
+  const t = norm(token);
+  if (t.length < 3) return null;
+  let best = null;
+  for (const p of names) {
+    const L = p.n.length;
+    let dist;
+    if (t === p.n) dist = 0;
+    else if (L >= 4 && t.includes(p.n)) dist = 0;
+    else if (L >= 6 && t.length >= L - 1) {
+      const allowed = L >= 9 ? 2 : 1;
+      dist = substringDistance(p.n, t);
+      if (dist > allowed) continue;
+    } else continue;
+    const score = L - dist * 3;
+    if (!best || score > best.score || (score === best.score && (p.elo || 0) > (best.player.elo || 0))) best = { player: p, dist, score };
+  }
+  return best;
+}

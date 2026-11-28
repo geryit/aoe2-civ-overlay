@@ -16,4 +16,4 @@ for (const f of found) console.log(f.civ.padEnd(12), 'score', f.score, 'margin',
 const t1 = performance.now();
 const again = recheck({ width, height: FRAME_H, data }, templates, found);
 console.log(`recheck: ${again.map((d) => (d ? d.civ : '-')).join(',')} in ${Math.round(performance.now() - t1)} ms`);
-console.log('teams:', JSON.stringify(groupTeams(found)));
+console.log('teams:', JSON.stringify(groupTeams(found)?.map((t) => t.map((d) => d.civ))));
