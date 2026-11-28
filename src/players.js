@@ -71,3 +71,30 @@ export function matchMap(lines, mapNames) {
   }
   return best?.name ?? null;
 }
+
+export function matchCiv(word, civNames) {
+  const t = norm(word);
+  if (t.length < 2) return null;
+  let best = null;
+  for (const name of civNames) {
+    const n = norm(name);
+    let dist;
+    if (t === n) dist = 0;
+    else if (n.length >= 5 && Math.abs(t.length - n.length) <= 1) {
+      dist = editDistance(n, t);
+      if (dist > 1) continue;
+    } else continue;
+    if (!best || dist < best.dist) best = { name, dist };
+  }
+  return best?.name ?? null;
+}
+
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}

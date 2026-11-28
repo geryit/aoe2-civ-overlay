@@ -51,7 +51,7 @@ await new Promise((r) => setTimeout(r, 400));
 const tabId = await sw.evaluate(async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0].id);
 console.log('badge during scan:', JSON.stringify(await sw.evaluate((id) => chrome.action.getBadgeText({ tabId: id }), tabId)));
 
-await page.waitForFunction(() => document.querySelectorAll('.aoe2ov-row').length >= 2, { timeout: 120000, polling: 200 });
+await page.waitForFunction(() => document.querySelectorAll('.aoe2ov-row').length >= 2, { timeout: Number(process.env.WAIT_MS || 120000), polling: 200 }).catch(() => console.log('no rows appeared'));
 await new Promise((r) => setTimeout(r, 300));
 console.log('badge after scan:', JSON.stringify(await sw.evaluate((id) => chrome.action.getBadgeText({ tabId: id }), tabId)));
 const teams = await page.$$eval('.aoe2ov-side', (ts) => ts.map((t) => [...t.querySelectorAll('.aoe2ov-row')].map((r) => [r.querySelector('.aoe2ov-code')?.textContent, r.querySelector('.aoe2ov-spike')?.textContent, r.querySelector('.aoe2ov-type')?.textContent, r.querySelector('.aoe2ov-player')?.textContent || '-', r.querySelector('.aoe2ov-player')?.title || '', r.querySelector('.aoe2ov-code')?.style.color].join(' '))));

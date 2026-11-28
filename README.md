@@ -19,7 +19,7 @@ The toolbar icon is the only control:
 - Click a civ row for its top 3 units (with icons), bonuses and team bonus
 - In a 1v1, each row also shows the 3 units to make against the opponent and the civ-vs-civ win rate at pro level (RM 1v1, 1900+ Elo, both directions combined, at least 40 games)
 - When the map name under the minimap is a ladder map (e.g. Arabia, Arena), each civ's 1900+ win rate on that map is shown too; custom tournament maps have no data
-- Works for 1v1 to 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column)
+- Works for 1v1 to 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column); overlays that write the civ as text ("Shu", "Spanish") instead of an emblem are read with OCR
 
 ## How it works
 

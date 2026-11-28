@@ -1,7 +1,7 @@
 import { FRAME_H, prepareTemplates, detect, recheck } from './detector.js';
 import { groupTeams } from './teams.js';
 import { emblemColor, dominantColor } from './colors.js';
-import { prepareNames, matchToken, aliasCore, matchMap } from './players.js';
+import { prepareNames, matchToken, aliasCore, matchMap, matchCiv } from './players.js';
 
 const ELO_URL = 'https://aoe-elo.com/api?request=players';
 const LADDER_URL = 'https://aoe-api.worldsedgelink.com/community/leaderboard/getLeaderBoard2?leaderboard_id=3&title=age2&sortBy=1&count=200&start=';
@@ -226,16 +226,88 @@ function unchanged(known, again) {
 
 const validTeams = (t) => t && t.every((side) => side.length) && new Set(t.flat().map((d) => d.civ)).size >= 2;
 
-function findTeams(frame, templates, prevSize) {
+function findTeams(frame, templates, prevSize, scope) {
   const sizes = prevSize ? (() => { const s = Math.round(prevSize * FRAME_H); return [s - 1, s, s + 1]; })() : undefined;
   const top = [0, 0.2];
-  const attempts = sizes ? [{ yRange: top, sizes }, { yRange: top }, { sizes }, {}] : [{ yRange: top }, {}];
+  const attempts =
+    scope === 'top' ? (sizes ? [{ yRange: top, sizes }, { yRange: top }] : [{ yRange: top }]) : sizes ? [{ sizes }, {}] : [{}];
   for (const opts of attempts) {
     const dets = detect(frame.small, templates, opts);
     const grouped = dets.length >= 2 ? groupTeams(dets) : null;
     if (validTeams(grouped)) return { dets, grouped };
   }
   return null;
+}
+
+async function findTeamsByText(frame, civs) {
+  const { native, canvas } = frame;
+  const W = native.width, H = native.height;
+  const r = { x: 0, y: 0, w: W, h: Math.round(H * 0.13) };
+  await ensureOffscreen();
+  const [names, res] = await Promise.all([
+    loadNames(),
+    Promise.race([
+      chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', crops: [{ id: 'top', scale: 2, dataUrl: await cropDataUrl(canvas, r) }] }),
+      new Promise((resolve) => setTimeout(() => resolve(null), OCR_TIMEOUT_MS)),
+    ]),
+  ]);
+  const words = res?.results?.[0]?.words ?? [];
+  const civByName = new Map(Object.values(civs).map((c) => [c.name, c.id]));
+  const civNames = [...civByName.keys()];
+  const center = (w) => ({ x: (w.x0 + w.x1) / 2, y: (w.y0 + w.y1) / 2 });
+  const found = [];
+  const sorted = [...words].sort((a, b) => a.x0 - b.x0);
+  const merged = [...words];
+  for (const a of sorted)
+    for (const b of sorted) {
+      const h = Math.max(a.y1 - a.y0, b.y1 - b.y0);
+      if (b === a || b.x0 <= a.x0 || b.x0 < a.x1 - h * 1.5 || b.x0 - a.x1 > h * 1.2 || Math.abs((a.y0 + a.y1) / 2 - (b.y0 + b.y1) / 2) > h * 0.5) continue;
+      merged.push({ text: a.text + b.text, x0: a.x0, y0: Math.min(a.y0, b.y0), x1: b.x1, y1: Math.max(a.y1, b.y1) });
+    }
+  for (const w of merged) {
+    const name = matchCiv(w.text, civNames);
+    if (!name) continue;
+    const c = center(w);
+    if (found.some((f) => Math.abs(f.x - c.x) < W * 0.02 && Math.abs(f.y - c.y) < H * 0.02)) continue;
+    found.push({ civ: civByName.get(name), x: c.x, y: c.y, w });
+  }
+  const sides = [found.filter((f) => f.x < W / 2), found.filter((f) => f.x >= W / 2)].map((side) => side.sort((a, b) => a.x - b.x));
+  if (!sides[0].length || !sides[1].length || sides.some((s) => s.length > 4)) return null;
+  const playerWords = words
+    .map((w) => ({ w, m: names.length ? matchToken(w.text, names) : null, ...center(w) }))
+    .filter((p) => p.m && !matchCiv(p.w.text, civNames));
+  const cands = [];
+  sides.forEach((side, si) =>
+    side.forEach((f, fi) => {
+      for (const p of playerWords) {
+        if ((p.x < W / 2) !== (si === 0)) continue;
+        const d = Math.hypot((p.x - f.x) / W, (p.y - f.y) / H);
+        if (d < 0.15) cands.push({ key: `${si}:${fi}`, p, d });
+      }
+    })
+  );
+  cands.sort((a, b) => a.d - b.d);
+  const assigned = new Map(), used = new Set();
+  for (const c of cands) {
+    if (assigned.has(c.key) || used.has(c.p.m.player.name)) continue;
+    assigned.set(c.key, c.p);
+    used.add(c.p.m.player.name);
+  }
+  const colorOf = (w) => dominantColor(native, w.x0, w.y0, w.x1, w.y1, { minVotes: 8, minShare: 0.6, minTextShare: 0.35 });
+  const barColor = (w) => {
+    const h = w.y1 - w.y0;
+    return dominantColor(native, w.x0 - h, w.y1, w.x1 + h, w.y1 + 2 * h, { minVotes: 20, minShare: 0.7 });
+  };
+  return sides.map((side, si) =>
+    side.map((f, fi) => {
+      const p = assigned.get(`${si}:${fi}`);
+      return {
+        civ: f.civ,
+        color: (p && colorOf(p.w)) ?? colorOf(f.w) ?? barColor(f.w) ?? null,
+        player: p ? { name: p.m.player.name, elo: p.m.player.elo } : null,
+      };
+    })
+  );
 }
 
 async function analyze(tabKey, dataUrl, force) {
@@ -247,13 +319,27 @@ async function analyze(tabKey, dataUrl, force) {
   const [templates, civs, frame] = await Promise.all([loadTemplates(), loadCivs(), decode(dataUrl)]);
   lap('decode');
   const prev = (await chrome.storage.session.get(tabKey))[tabKey];
-  if (prev && !force && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
+  if (prev && !force && prev.mode !== 'text' && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
     lap('recheck');
     const data = await loadMatchups();
     return { status: 'same', teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs), civs, times };
   }
-  const found = findTeams(frame, templates, prev?.size);
+  let found = findTeams(frame, templates, prev?.size, 'top');
   lap('detect');
+  if (!found) {
+    await warm;
+    const textTeams = await findTeamsByText(frame, civs).catch((e) => (console.warn('aoe2ov text:', e), null));
+    lap('text');
+    if (textTeams) {
+      const map = await findMap(frame).catch(() => null);
+      lap('map');
+      await chrome.storage.session.set({ [tabKey]: { mode: 'text', dets: [], teams: textTeams, map } });
+      const data = await loadMatchups();
+      return { status: prev ? 'changed' : 'found', teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs), civs, times };
+    }
+    found = findTeams(frame, templates, prev?.size, 'full');
+    lap('detectFull');
+  }
   if (!found) return { status: 'none', teams: prev?.teams ?? null, civs, times };
   const { dets, grouped } = found;
   await warm;
