@@ -12,10 +12,6 @@
 .aoe2ov-btn:hover { color: #fff; }
 .aoe2ov-status { color: #999; font-size: 10px; }
 .aoe2ov-status:empty { display: none; }
-.aoe2ov-win { display: flex; align-items: center; gap: 5px; font-size: 12px; }
-.aoe2ov-win:empty { display: none; }
-.aoe2ov-winbar { width: 70px; height: 5px; border-radius: 3px; background: #c25454; overflow: hidden; }
-.aoe2ov-winbar i { display: block; height: 100%; background: #4f8cff; }
 .aoe2ov-side { position: absolute; top: 19.5%; width: 232px; display: flex; flex-direction: column; gap: 3px; cursor: move; user-select: none; }
 .aoe2ov-side:empty { display: none; }
 .aoe2ov-side1 { left: 0.6%; }

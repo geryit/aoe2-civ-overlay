@@ -1,6 +1,6 @@
 # AoE2 Civ Overlay
 
-Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), the unique units with their icons, and a win chance from the teams' average [aoe-elo.com](https://aoe-elo.com) tournament Elo.
+Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), and the unique units with their icons. Player names are matched against [aoe-elo.com](https://aoe-elo.com).
 
 ## Install
 

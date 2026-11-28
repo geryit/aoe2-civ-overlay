@@ -6,7 +6,7 @@
 
   let active = false;
   let scanBtn;
-  let root, bar, statusEl, winEl, sides = [], hidden = false, scanning = false, userScale = 1, resizeObs;
+  let root, bar, statusEl, sides = [], hidden = false, scanning = false, userScale = 1, resizeObs;
   let last = null, civs = null, videoKey = null;
 
   const el = (tag, props = {}, children = []) => {
@@ -26,16 +26,13 @@
   const currentVideoId = () => new URLSearchParams(location.search).get('v') || location.pathname;
   const video = () => document.querySelector('#movie_player video') || document.querySelector('video');
   const host = () => document.querySelector('#movie_player') || document.body;
-  const pct = (p) => `${Math.round(p * 100)}%`;
 
   function ensureUi() {
     if (root && root.isConnected && root.parentElement === host()) return;
     root?.remove();
     statusEl = el('span', { class: 'aoe2ov-status', text: 'Alt+S' });
-    winEl = el('span', { class: 'aoe2ov-win' });
     bar = el('div', { class: 'aoe2ov-bar', 'data-pos': 'bar' }, [
       (scanBtn = el('button', { class: 'aoe2ov-scan', title: 'Scan civs (Alt+S)', text: 'Scan', onclick: (e) => { e.stopPropagation(); scan(); } })),
-      winEl,
       statusEl,
       el('button', { class: 'aoe2ov-btn', title: 'Smaller (Alt+-)', text: 'A−', onclick: (e) => { e.stopPropagation(); bump(-1); } }),
       el('button', { class: 'aoe2ov-btn', title: 'Bigger (Alt+=)', text: 'A+', onclick: (e) => { e.stopPropagation(); bump(1); } }),
@@ -168,19 +165,6 @@
   function render(res) {
     const teams = res.teams || [];
     sides.forEach((side, i) => side.replaceChildren(...(teams[i] || []).map((e) => row(e, i))));
-    if (res.win) {
-      const [a, b] = res.win.p;
-      const note = res.win.known.some((k, i) => k < res.win.total[i]) ? ` (${res.win.known[0]}/${res.win.total[0]} vs ${res.win.known[1]}/${res.win.total[1]} players)` : '';
-      winEl.replaceChildren(
-        el('b', { text: pct(a) }),
-        el('span', { class: 'aoe2ov-winbar' }, [el('i', { style: { width: pct(a) } })]),
-        el('b', { text: pct(b) })
-      );
-      winEl.title = `Win chance from aoe-elo.com tournament Elo: ${res.win.avg[0]} vs ${res.win.avg[1]}${note}`;
-    } else {
-      winEl.replaceChildren();
-      winEl.removeAttribute('title');
-    }
   }
 
   const setStatus = (t) => statusEl && (statusEl.textContent = t);

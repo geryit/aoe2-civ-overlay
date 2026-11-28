@@ -123,16 +123,6 @@ async function findPlayers(frame, teams) {
   return byDet;
 }
 
-function winChance(teams) {
-  const avg = teams.map((t) => {
-    const elos = t.map((p) => p.player?.elo).filter(Boolean);
-    return elos.length ? { avg: elos.reduce((a, b) => a + b, 0) / elos.length, known: elos.length, total: t.length } : null;
-  });
-  if (avg.length !== 2 || !avg[0] || !avg[1]) return null;
-  const p1 = 1 / (1 + 10 ** ((avg[1].avg - avg[0].avg) / 400));
-  return { p: [p1, 1 - p1], avg: avg.map((a) => Math.round(a.avg)), known: avg.map((a) => a.known), total: avg.map((a) => a.total) };
-}
-
 function unchanged(known, again) {
   const hits = again.filter(Boolean);
   return hits.length >= Math.ceil(known.length / 2) && again.every((r, i) => !r || r.civ === known[i].civ);
@@ -142,7 +132,7 @@ async function analyze(tabKey, dataUrl, force) {
   const [templates, civs, frame] = await Promise.all([loadTemplates(), loadCivs(), decode(dataUrl)]);
   const prev = (await chrome.storage.session.get(tabKey))[tabKey];
   if (prev && !force && unchanged(prev.dets, recheck(frame.small, templates, prev.dets)))
-    return { status: 'same', teams: prev.teams, win: prev.win, civs };
+    return { status: 'same', teams: prev.teams, civs };
   let dets = [];
   if (prev) {
     const s = Math.round(prev.size * FRAME_H);
@@ -150,7 +140,7 @@ async function analyze(tabKey, dataUrl, force) {
   }
   if (dets.length < 2) dets = detect(frame.small, templates);
   const grouped = dets.length >= 2 ? groupTeams(dets) : null;
-  if (!grouped || grouped.flat().length < 2) return { status: 'none', teams: prev?.teams ?? null, win: prev?.win ?? null, civs };
+  if (!grouped || grouped.flat().length < 2) return { status: 'none', teams: prev?.teams ?? null, civs };
   const players = await findPlayers(frame, grouped).catch((e) => (console.warn('aoe2ov players:', e), new Map()));
   let k = 0;
   const teams = grouped.map((t) =>
@@ -160,10 +150,9 @@ async function analyze(tabKey, dataUrl, force) {
       return { civ: det.civ, color, player: players.get(k++) ?? null };
     })
   );
-  const win = winChance(teams);
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
-  await chrome.storage.session.set({ [tabKey]: { dets, teams, win, size } });
-  return { status: prev ? 'changed' : 'found', teams, win, civs };
+  await chrome.storage.session.set({ [tabKey]: { dets, teams, size } });
+  return { status: prev ? 'changed' : 'found', teams, civs };
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
