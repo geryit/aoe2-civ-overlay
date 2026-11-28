@@ -11,4 +11,4 @@ Civ Overlay for AoE2 Casts does not collect, store or share any personal data.
 
 This is an unofficial fan-made tool. It is not affiliated with or endorsed by Microsoft, World's Edge, Forgotten Empires, YouTube, Twitch or Kick.
 
-Contact: open an issue on the project's GitHub repository.
+Contact: open an issue at https://github.com/geryit/aoe2-civ-overlay/issues

@@ -48,7 +48,7 @@ Shows information about the Age of Empires II civilizations and players in the Y
 ## Data usage (privacy practices form)
 - Collects: nothing. Check none of the data categories.
 - Certify: data is not sold, not used for unrelated purposes, not used for creditworthiness.
-- Privacy policy URL: (public URL of PRIVACY.md)
+- Privacy policy URL: https://github.com/geryit/aoe2-civ-overlay/blob/main/PRIVACY.md
 
 ## Assets
 - Icon 128x128: icons/icon128.png
