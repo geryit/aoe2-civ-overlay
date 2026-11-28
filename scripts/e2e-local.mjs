@@ -53,7 +53,7 @@ console.log('button during scan:', await page.$eval('.aoe2ov-scan', (b) => b.tex
 const status = () => page.$eval('.aoe2ov-status', (n) => n.textContent);
 const waitDone = () => page.waitForFunction(() => document.querySelector('.aoe2ov-scan').textContent === 'Scan', { timeout: 120000, polling: 200 });
 await page.waitForFunction(() => document.querySelector('.aoe2ov-scan').textContent === 'Scan', { timeout: 120000, polling: 200 });
-const teams = await page.$$eval('.aoe2ov-side', (ts) => ts.map((t) => [...t.querySelectorAll('.aoe2ov-row')].map((r) => [r.querySelector('.aoe2ov-code')?.textContent, r.querySelector('.aoe2ov-spike')?.textContent, r.querySelector('.aoe2ov-player')?.textContent || '-', r.querySelector('.aoe2ov-elo')?.textContent || '', r.querySelector('.aoe2ov-code')?.style.color].join(' '))));
+const teams = await page.$$eval('.aoe2ov-side', (ts) => ts.map((t) => [...t.querySelectorAll('.aoe2ov-row')].map((r) => [r.querySelector('.aoe2ov-code')?.textContent, r.querySelector('.aoe2ov-spike')?.textContent, r.querySelector('.aoe2ov-player')?.textContent || '-', r.querySelector('.aoe2ov-player')?.title || '', r.querySelector('.aoe2ov-code')?.style.color].join(' '))));
 console.log('scan 1 (icon click):', await status());
 console.log(JSON.stringify(teams, null, 1));
 console.log('win bar present:', !!(await page.$('.aoe2ov-win')));

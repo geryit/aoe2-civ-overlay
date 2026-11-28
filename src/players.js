@@ -3,10 +3,10 @@ export const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/
 export function prepareNames(list) {
   const byNorm = new Map();
   for (const p of list) {
-    const n = norm(p.name || '');
+    const n = norm(p.key ?? p.name ?? '');
     if (n.length < 3 || /^\d+$/.test(n)) continue;
     const prev = byNorm.get(n);
-    if (!prev || (p.elo || 0) > (prev.elo || 0)) byNorm.set(n, { id: p.id, name: p.name, elo: p.elo, team: p.team_name || null, n });
+    if (!prev || (p.elo || 0) > (prev.elo || 0)) byNorm.set(n, { name: p.name, elo: p.elo ?? null, n });
   }
   return [...byNorm.values()].sort((a, b) => b.n.length - a.n.length);
 }
@@ -44,4 +44,9 @@ export function matchToken(token, names) {
     if (!best || score > best.score || (score === best.score && (p.elo || 0) > (best.player.elo || 0))) best = { player: p, dist, score };
   }
   return best;
+}
+
+export function aliasCore(alias) {
+  const parts = alias.split(/[|.\s]+/).filter((x) => norm(x).length >= 3);
+  return parts.length ? parts[parts.length - 1] : alias;
 }

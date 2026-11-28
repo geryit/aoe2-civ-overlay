@@ -148,7 +148,7 @@
         el('img', { class: 'aoe2ov-emblem', src: chrome.runtime.getURL(`assets/emblems/${entry.civ}.png`), alt: '' }),
         el('b', { class: 'aoe2ov-code', text: c.code, style: { color }, title: `${c.name} · ${c.type}` }),
         el('span', { class: `aoe2ov-spike aoe2ov-spike-${c.spike.toLowerCase()}`, text: c.spike }),
-        entry.player && el('span', { class: 'aoe2ov-player', text: entry.player.name, style: { color }, title: [entry.player.name, entry.player.team, entry.player.elo && `Elo ${entry.player.elo}`].filter(Boolean).join(' · ') }),
+        entry.player && el('span', { class: 'aoe2ov-player', text: entry.player.name, style: { color }, title: entry.player.elo ? `${entry.player.name} · RM 1v1 Elo ${entry.player.elo}` : entry.player.name }),
       ]),
       el('div', { class: 'aoe2ov-line aoe2ov-line2' }, [
         ...c.uu.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: u.name })),

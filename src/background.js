@@ -1,10 +1,12 @@
 import { FRAME_H, prepareTemplates, detect, recheck } from './detector.js';
 import { groupTeams } from './teams.js';
 import { emblemColor } from './colors.js';
-import { prepareNames, matchToken } from './players.js';
+import { prepareNames, matchToken, aliasCore } from './players.js';
 
 const ELO_URL = 'https://aoe-elo.com/api?request=players';
-const ELO_TTL_MS = 24 * 3600 * 1000;
+const LADDER_URL = 'https://aoe-api.worldsedgelink.com/community/leaderboard/getLeaderBoard2?leaderboard_id=3&title=age2&sortBy=1&count=200&start=';
+const LADDER_SIZE = 2000;
+const NAMES_TTL_MS = 12 * 3600 * 1000;
 const OCR_TIMEOUT_MS = 25000;
 
 let templatesPromise;
@@ -27,21 +29,44 @@ function loadCivs() {
   return civsPromise;
 }
 
-async function fetchEloPlayers() {
-  const { elo } = await chrome.storage.local.get('elo');
-  if (elo && Date.now() - elo.at < ELO_TTL_MS) return elo.players;
-  try {
-    const players = await (await fetch(ELO_URL)).json();
-    const slim = players.map((p) => ({ id: p.id, name: p.name, elo: p.elo, team_name: p.team_name }));
-    await chrome.storage.local.set({ elo: { at: Date.now(), players: slim } });
-    return slim;
-  } catch {
-    return elo?.players ?? [];
+async function fetchLadder() {
+  const pages = [];
+  for (let start = 1; start <= LADDER_SIZE; start += 200) pages.push(fetch(LADDER_URL + start).then((r) => r.json()));
+  const out = [];
+  for (const d of await Promise.all(pages)) {
+    const groups = new Map((d.statGroups || []).map((g) => [g.id, g]));
+    for (const st of d.leaderboardStats || []) {
+      const m = groups.get(st.statgroup_id)?.members?.[0];
+      if (m) out.push({ alias: m.alias, rating: st.rating });
+    }
   }
+  if (!out.length) throw new Error('empty ladder');
+  return out;
+}
+
+async function fetchTournamentNames() {
+  const players = await (await fetch(ELO_URL)).json();
+  return players.map((p) => p.name);
+}
+
+async function fetchNameList() {
+  const { names } = await chrome.storage.local.get('names');
+  if (names && Date.now() - names.at < NAMES_TTL_MS) return names.list;
+  const [ladder, tournament] = await Promise.all([fetchLadder().catch(() => []), fetchTournamentNames().catch(() => [])]);
+  if (!ladder.length && !tournament.length) return names?.list ?? [];
+  const list = [];
+  for (const p of ladder) {
+    const core = aliasCore(p.alias);
+    list.push({ name: core, key: p.alias, elo: p.rating }, { name: core, key: core, elo: p.rating });
+  }
+  for (const n of tournament) list.push({ name: n, key: n, elo: null });
+  await chrome.storage.local.set({ names: { at: Date.now(), list } });
+  await chrome.storage.local.remove('elo');
+  return list;
 }
 
 function loadNames() {
-  namesPromise ??= fetchEloPlayers().then(prepareNames);
+  namesPromise ??= fetchNameList().then(prepareNames);
   return namesPromise;
 }
 
@@ -116,9 +141,9 @@ async function findPlayers(frame, teams) {
   cands.sort((a, b) => a.cost - b.cost);
   const byDet = new Map(), used = new Set();
   for (const c of cands) {
-    if (byDet.has(c.k) || used.has(c.player.n)) continue;
-    byDet.set(c.k, { name: c.player.name, elo: c.player.elo, team: c.player.team });
-    used.add(c.player.n);
+    if (byDet.has(c.k) || used.has(c.player.name.toLowerCase())) continue;
+    byDet.set(c.k, { name: c.player.name, elo: c.player.elo });
+    used.add(c.player.name.toLowerCase());
   }
   return byDet;
 }

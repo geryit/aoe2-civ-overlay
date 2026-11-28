@@ -1,6 +1,6 @@
 # AoE2 Civ Overlay
 
-Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), and the unique units with their icons. Player names are matched against [aoe-elo.com](https://aoe-elo.com).
+Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), and the unique units with their icons. Player names are matched against the official ranked 1v1 leaderboard (top 2,000, Elo on hover) and [aoe-elo.com](https://aoe-elo.com) tournament players.
 
 ## Install
 
@@ -24,11 +24,11 @@ The first scan of a game takes a few seconds; rescanning the same game is instan
 - `src/content.js` grabs the current video frame and sends it to the background worker
 - `src/detector.js` finds emblems by template matching at 540p: cell-descriptor candidates, masked normalized cross-correlation to pick the civ, an alignment filter against false positives, and row/column sweeps for weaker matches
 - `src/teams.js` splits detections into teams; `src/colors.js` reads the player color from the colored HUD text beside each emblem
-- `src/offscreen.js` runs Tesseract OCR on the name area next to each emblem; `src/players.js` fuzzy-matches the text to aoe-elo.com player names (cached for a day)
+- `src/offscreen.js` runs Tesseract OCR on the name area next to each emblem; `src/players.js` fuzzy-matches the text to the top 2,000 ranked 1v1 players plus aoe-elo.com tournament players (cached for 12 hours)
 
 ## Data
 
-Civ list, emblems, unit icons and help texts come from [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). Power spikes (`data/spike.json`) and best units (`data/curated.json`) are curated by hand. Player ratings come from the aoe-elo.com API at runtime.
+Civ list, emblems, unit icons and help texts come from [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree). Power spikes (`data/spike.json`) and best units (`data/curated.json`) are curated by hand. Player names and ratings are fetched at runtime from the official AoE2 leaderboard API and aoe-elo.com.
 
 ```bash
 npm install
