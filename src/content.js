@@ -162,12 +162,12 @@
     const picks = countersVs(me, other);
     const wr = matchup ? matchup.p[side] : null;
     return el('div', { class: 'aoe2ov-line aoe2ov-vs' }, [
-      el('span', { class: 'aoe2ov-vslabel', text: `vs ${other.code}` }),
+      el('span', { class: 'aoe2ov-vslabel', text: matchup?.map ? `vs ${other.code} · ${matchup.map}` : `vs ${other.code}` }),
       ...picks.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: `${u.name} (good vs ${other.name})` })),
       wr != null && el('span', {
         class: `aoe2ov-wr ${wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
-        text: `Win rate ${Math.round(wr)}%`,
-        title: `${me.name} vs ${other.name}: ${wr.toFixed(1)}% win rate in RM 1v1 (1900+, ${matchup.games} games)`,
+        text: `${Math.round(wr)}% WR`,
+        title: `${me.name} win rate vs ${other.name}${matchup.map ? ` on ${matchup.map}` : ' (all maps)'}: ${wr.toFixed(1)}% · RM 1v1, 1900+ Elo, ${matchup.games} games`,
       }),
     ]);
   }
@@ -180,7 +180,7 @@
       el('span', { class: 'aoe2ov-vslabel', text: `on ${res.map}` }),
       el('span', {
         class: `aoe2ov-wr ${r.wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
-        text: `Win rate ${Math.round(r.wr)}%`,
+        text: `${Math.round(r.wr)}% WR`,
         title: `${civs[entry.civ].name} on ${res.map}: ${r.wr.toFixed(1)}% win rate in RM 1v1 (1900+, ${r.games} games)`,
       }),
     ]);
@@ -212,7 +212,7 @@
         el('span', { class: 'aoe2ov-uuname', text: c.uu.map((u) => u.name).join(', ') }),
       ]),
       res?.oneVsOne && versus(entry, res.teams[1 - side][0], res.matchup, side),
-      mapLine(res, side, entry),
+      !res?.oneVsOne && mapLine(res, side, entry),
       details,
     ]);
     node.addEventListener('click', () => {

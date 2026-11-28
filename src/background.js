@@ -26,14 +26,16 @@ function combine(m, a, b) {
   return { p, n };
 }
 
-async function matchupFor(teams, civs) {
+async function matchupFor(teams, civs, map) {
   if (teams?.length !== 2 || teams[0].length !== 1 || teams[1].length !== 1) return null;
   const data = await loadMatchups();
   const a = civs[teams[0][0].civ]?.name, b = civs[teams[1][0].civ]?.name;
   if (!data || !a || !b || a === b) return null;
+  const pack = (r, onMap) => ({ p: [Math.round(r.p * 10) / 10, Math.round((100 - r.p) * 10) / 10], games: r.n, map: onMap });
+  const onMap = map ? combine(data.pairMaps?.[map], a, b) : null;
+  if (onMap && onMap.n >= 40) return pack(onMap, map);
   const r = combine(data.top, a, b);
-  if (!r || r.n < 40) return null;
-  return { p: [Math.round(r.p * 10) / 10, Math.round((100 - r.p) * 10) / 10], games: r.n, bracket: '1900+' };
+  return r && r.n >= 40 ? pack(r, null) : null;
 }
 let namesPromise;
 const busy = new Set();
@@ -341,7 +343,7 @@ async function analyze(tabKey, dataUrl, force) {
   if (prev && !force && prev.mode !== 'text' && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
     lap('recheck');
     const data = await loadMatchups();
-    return { status: 'same', teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs), civs, times };
+    return { status: 'same', teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs, prev.map), civs, times };
   }
   let found = findTeams(frame, templates, prev?.size, 'top');
   lap('detect');
@@ -354,7 +356,7 @@ async function analyze(tabKey, dataUrl, force) {
       lap('map');
       await chrome.storage.session.set({ [tabKey]: { mode: 'text', dets: [], teams: textTeams, map } });
       const data = await loadMatchups();
-      return { status: prev ? 'changed' : 'found', teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs), civs, times };
+      return { status: prev ? 'changed' : 'found', teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs, map), civs, times };
     }
     found = findTeams(frame, templates, prev?.size, 'full');
     lap('detectFull');
@@ -379,7 +381,7 @@ async function analyze(tabKey, dataUrl, force) {
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
   await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
   const data = await loadMatchups();
-  return { status: prev ? 'changed' : 'found', teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs), civs, times };
+  return { status: prev ? 'changed' : 'found', teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };
 }
 
 const ICON = { 16: 'icons/icon16.png', 32: 'icons/icon32.png', 48: 'icons/icon48.png' };

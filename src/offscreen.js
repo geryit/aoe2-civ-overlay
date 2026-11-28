@@ -11,7 +11,7 @@ function getWorker() {
     gzip: true,
     cacheMethod: 'none',
   }).then(async (w) => {
-    await w.setParameters({ tessedit_pageseg_mode: '11' });
+    await w.setParameters({ tessedit_pageseg_mode: '11', debug_file: '/dev/null' });
     return w;
   });
   return workerPromise;
