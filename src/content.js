@@ -166,7 +166,7 @@
       ...picks.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: `${u.name} (good vs ${other.name})` })),
       wr != null && el('span', {
         class: `aoe2ov-wr ${wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
-        text: `${Math.round(wr)}%`,
+        text: `Win rate ${Math.round(wr)}%`,
         title: `${me.name} vs ${other.name}: ${wr.toFixed(1)}% win rate in RM 1v1 (1900+, ${matchup.games} games)`,
       }),
     ]);
@@ -180,7 +180,7 @@
       el('span', { class: 'aoe2ov-vslabel', text: `on ${res.map}` }),
       el('span', {
         class: `aoe2ov-wr ${r.wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
-        text: `${Math.round(r.wr)}%`,
+        text: `Win rate ${Math.round(r.wr)}%`,
         title: `${civs[entry.civ].name} on ${res.map}: ${r.wr.toFixed(1)}% win rate in RM 1v1 (1900+, ${r.games} games)`,
       }),
     ]);

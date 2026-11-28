@@ -31,7 +31,7 @@
 .aoe2ov-best img { width: 22px; height: 22px; border-radius: 2px; }
 .aoe2ov-vs { margin-top: 2px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .aoe2ov-vslabel { color: #aaa; font-size: 9px; text-transform: uppercase; }
-.aoe2ov-wr { margin-left: auto; font-weight: 700; font-size: 12px; }
+.aoe2ov-wr { margin-left: auto; font-weight: 700; font-size: 11px; white-space: nowrap; }
 .aoe2ov-wr-up { color: #6fdc7f; }
 .aoe2ov-wr-down { color: #ff7a7a; }
 .aoe2ov-map { margin-top: 1px; }
