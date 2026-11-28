@@ -1,6 +1,6 @@
 # AoE2 Civ Overlay
 
-Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color with tournament Elo, the unique units with their icons, and a win chance from the teams' average [aoe-elo.com](https://aoe-elo.com) tournament Elo.
+Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), the unique units with their icons, and a win chance from the teams' average [aoe-elo.com](https://aoe-elo.com) tournament Elo.
 
 ## Install
 
@@ -9,8 +9,9 @@ Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it r
 
 ## Use
 
-Open an AoE2 video, then press **Scan** (top bar), `Alt+S`, or the toolbar icon while the game HUD with civ emblems is on screen.
+Open an AoE2 video and click the extension's toolbar icon while the game HUD with civ emblems is on screen: the overlay appears and scans right away. Click the icon again (or ×) to close it; it stays off on other videos until you click it.
 
+- **Scan** in the top bar or `Alt+S` rescans (e.g. for the next game); the button reads "Scanning…" while it works
 - `Alt+C` hides/shows the overlay; drag the bar or either team panel to move it (remembered)
 - **A−/A+** or `Alt+-`/`Alt+=` resize it; it also scales with the player (theater, fullscreen)
 - Click a civ row for its bonuses and team bonus

@@ -188,5 +188,5 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 });
 
 chrome.action.onClicked.addListener((tab) => {
-  chrome.tabs.sendMessage(tab.id, { type: 'scan' }).catch(() => {});
+  chrome.tabs.sendMessage(tab.id, { type: 'toggle' }).catch(() => {});
 });

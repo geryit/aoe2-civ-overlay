@@ -31,7 +31,6 @@
 .aoe2ov-spike-mid { background: #8a6d1f; color: #fff; }
 .aoe2ov-spike-late { background: #2f5fa8; color: #fff; }
 .aoe2ov-player { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.aoe2ov-elo { color: #999; font-size: 10px; margin-left: auto; }
 .aoe2ov-uu { width: 20px; height: 20px; flex: none; border-radius: 2px; }
 .aoe2ov-uuname { color: #bbb; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
 .aoe2ov-details { display: none; margin-top: 3px; color: #ccc; font-size: 10px; }
@@ -39,3 +38,6 @@
 .aoe2ov-dname { color: #f3cf6b; }
 .aoe2ov-details ul { margin: 2px 0; padding-left: 12px; }
 .aoe2ov-dteam { color: #aaa; }
+.aoe2ov-scan:disabled { cursor: progress; background: #f3cf6b; opacity: 0.85; }
+.aoe2ov-busy .aoe2ov-scan { animation: aoe2ov-pulse 1s ease-in-out infinite; }
+@keyframes aoe2ov-pulse { 50% { opacity: 0.55; } }

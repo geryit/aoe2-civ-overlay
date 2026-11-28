@@ -4,6 +4,8 @@
   const SCALE_KEY = 'aoe2-overlay-scale';
   const COLORS = { blue: '#5b86ff', red: '#ff5252', green: '#4bd65f', yellow: '#ffd60a', cyan: '#34d8f2', purple: '#db6cf2', orange: '#ff9a33' };
 
+  let active = false;
+  let scanBtn;
   let root, bar, statusEl, winEl, sides = [], hidden = false, scanning = false, userScale = 1, resizeObs;
   let last = null, civs = null, videoKey = null;
 
@@ -32,12 +34,12 @@
     statusEl = el('span', { class: 'aoe2ov-status', text: 'Alt+S' });
     winEl = el('span', { class: 'aoe2ov-win' });
     bar = el('div', { class: 'aoe2ov-bar', 'data-pos': 'bar' }, [
-      el('button', { class: 'aoe2ov-scan', title: 'Scan civs (Alt+S)', text: 'Scan', onclick: (e) => { e.stopPropagation(); scan(); } }),
+      (scanBtn = el('button', { class: 'aoe2ov-scan', title: 'Scan civs (Alt+S)', text: 'Scan', onclick: (e) => { e.stopPropagation(); scan(); } })),
       winEl,
       statusEl,
       el('button', { class: 'aoe2ov-btn', title: 'Smaller (Alt+-)', text: 'A−', onclick: (e) => { e.stopPropagation(); bump(-1); } }),
       el('button', { class: 'aoe2ov-btn', title: 'Bigger (Alt+=)', text: 'A+', onclick: (e) => { e.stopPropagation(); bump(1); } }),
-      el('button', { class: 'aoe2ov-btn', title: 'Hide (Alt+C)', text: '×', onclick: (e) => { e.stopPropagation(); setHidden(true); } }),
+      el('button', { class: 'aoe2ov-btn', title: 'Close (extension icon to reopen)', text: '×', onclick: (e) => { e.stopPropagation(); deactivate(); } }),
     ]);
     sides = [0, 1].map((i) => el('div', { class: `aoe2ov-side aoe2ov-side${i + 1}`, 'data-pos': `side${i}` }));
     bar.dataset.origin = 'center';
@@ -58,6 +60,22 @@
     applyScale();
     root.classList.toggle('aoe2ov-hidden', hidden);
     if (last && civs) render(last);
+  }
+
+  function activate() {
+    active = true;
+    ensureUi();
+    setHidden(false);
+    scan();
+  }
+
+  function deactivate() {
+    active = false;
+    resizeObs?.disconnect();
+    root?.remove();
+    root = null;
+    last = null;
+    videoKey = null;
   }
 
   function setHidden(v) {
@@ -133,8 +151,7 @@
         el('img', { class: 'aoe2ov-emblem', src: chrome.runtime.getURL(`assets/emblems/${entry.civ}.png`), alt: '' }),
         el('b', { class: 'aoe2ov-code', text: c.code, style: { color }, title: `${c.name} · ${c.type}` }),
         el('span', { class: `aoe2ov-spike aoe2ov-spike-${c.spike.toLowerCase()}`, text: c.spike }),
-        entry.player && el('span', { class: 'aoe2ov-player', text: entry.player.name, style: { color }, title: entry.player.team ? `${entry.player.name} (${entry.player.team})` : entry.player.name }),
-        entry.player?.elo && el('span', { class: 'aoe2ov-elo', text: String(entry.player.elo), title: 'aoe-elo.com tournament Elo' }),
+        entry.player && el('span', { class: 'aoe2ov-player', text: entry.player.name, style: { color }, title: [entry.player.name, entry.player.team, entry.player.elo && `Elo ${entry.player.elo}`].filter(Boolean).join(' · ') }),
       ]),
       el('div', { class: 'aoe2ov-line aoe2ov-line2' }, [
         ...c.uu.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: u.name })),
@@ -168,6 +185,14 @@
 
   const setStatus = (t) => statusEl && (statusEl.textContent = t);
 
+  function setScanning(v) {
+    scanning = v;
+    if (!scanBtn) return;
+    scanBtn.textContent = v ? 'Scanning…' : 'Scan';
+    scanBtn.disabled = v;
+    bar?.classList.toggle('aoe2ov-busy', v);
+  }
+
   function grabFrame(v) {
     const h = Math.min(FRAME_MAX_H, v.videoHeight);
     const canvas = document.createElement('canvas');
@@ -180,7 +205,7 @@
   }
 
   async function scan(force = false) {
-    if (scanning) return;
+    if (scanning || !active) return;
     const v = video();
     ensureUi();
     setHidden(false);
@@ -198,15 +223,15 @@
     } catch {
       return setStatus('cannot read frame');
     }
-    setStatus('scanning…');
-    scanning = true;
+    setStatus('');
+    setScanning(true);
     let res;
     try {
       res = await chrome.runtime.sendMessage({ type: 'frame', dataUrl, videoId: key, force });
     } catch {
       return setStatus('reload page');
     } finally {
-      scanning = false;
+      setScanning(false);
     }
     if (!res || res.status === 'busy') return;
     if (res.status === 'error') return setStatus('error');
@@ -221,17 +246,15 @@
   addEventListener(
     'keydown',
     (e) => {
-      if (!e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!active || !e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.code === 'KeyS') {
         e.preventDefault();
         scan();
       } else if (e.code === 'Equal' || e.code === 'Minus') {
         e.preventDefault();
-        ensureUi();
         bump(e.code === 'Equal' ? 1 : -1);
       } else if (e.code === 'KeyC') {
         e.preventDefault();
-        ensureUi();
         setHidden(!hidden);
       }
     },
@@ -239,11 +262,10 @@
   );
 
   chrome.runtime.onMessage.addListener((msg) => {
-    if (msg?.type === 'scan') scan();
+    if (msg?.type !== 'toggle') return;
+    if (active) deactivate();
+    else activate();
   });
 
-  setInterval(() => {
-    const v = video();
-    if (v && v.videoWidth) ensureUi();
-  }, 1500);
+  document.addEventListener('yt-navigate-finish', () => active && currentVideoId() !== videoKey && videoKey && deactivate());
 })();
