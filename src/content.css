@@ -1,0 +1,78 @@
+.aoe2ov-panel {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  min-width: 260px;
+  max-width: min(760px, 70%);
+  background: rgba(12, 14, 18, 0.84);
+  color: #eee;
+  border: 1px solid rgba(255, 215, 120, 0.35);
+  border-radius: 8px;
+  font: 12px/1.35 Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+.aoe2ov-hidden { display: none; }
+.aoe2ov-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  cursor: move;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.aoe2ov-title { font-weight: 700; color: #f3cf6b; }
+.aoe2ov-status { flex: 1; color: #999; font-size: 11px; }
+.aoe2ov-btn {
+  background: none;
+  border: 0;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.aoe2ov-btn:hover { color: #fff; }
+.aoe2ov-collapsed .aoe2ov-body { display: none; }
+.aoe2ov-body { display: flex; gap: 10px; padding: 6px 8px 8px; }
+.aoe2ov-body:empty { display: none; }
+.aoe2ov-team { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.aoe2ov-teamname { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #888; }
+.aoe2ov-team2 .aoe2ov-teamname { text-align: right; }
+.aoe2ov-card {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+}
+.aoe2ov-card:hover { background: rgba(255, 255, 255, 0.1); }
+.aoe2ov-card img { width: 30px; height: 30px; flex: none; }
+.aoe2ov-info { min-width: 0; }
+.aoe2ov-name { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-size: 13px; }
+.aoe2ov-type {
+  font-size: 10px;
+  color: #f3cf6b;
+  border: 1px solid rgba(243, 207, 107, 0.4);
+  border-radius: 9px;
+  padding: 0 6px;
+}
+.aoe2ov-units { color: #fff; }
+.aoe2ov-uu { color: #aaa; font-size: 11px; }
+.aoe2ov-k { color: #888; }
+.aoe2ov-details { display: none; margin-top: 4px; color: #ccc; font-size: 11px; }
+.aoe2ov-open .aoe2ov-details { display: block; }
+.aoe2ov-details ul { margin: 2px 0 4px; padding-left: 14px; }
+.aoe2ov-label { color: #f3cf6b; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+.aoe2ov-scan {
+  font-size: 11px;
+  font-weight: 600;
+  color: #111;
+  background: #f3cf6b;
+  border-radius: 4px;
+  padding: 1px 8px;
+}
+.aoe2ov-scan:hover { color: #000; background: #ffe08a; }
