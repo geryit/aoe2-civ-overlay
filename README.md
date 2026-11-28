@@ -1,6 +1,6 @@
-# AoE2 Civ Overlay
+# Civ Overlay for AoE2 Casts
 
-Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), and the unique units with their icons. Player names are matched against the official ranked 1v1 leaderboard (top 2,000, Elo on hover) and [aoe-elo.com](https://aoe-elo.com) tournament players.
+Chrome extension for Age of Empires II casts on YouTube, Twitch and Kick. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), and the unique units with their icons. Player names are matched against the official ranked 1v1 leaderboard (top 2,000, Elo on hover) and [aoe-elo.com](https://aoe-elo.com) tournament players.
 
 ## Install
 
@@ -9,7 +9,7 @@ Chrome extension for Age of Empires II casts on YouTube. Press **Scan** and it r
 
 ## Use
 
-The toolbar icon is the only control:
+The toolbar icon is the only control (it is greyed out on other sites):
 
 1. Click it while the game HUD with civ emblems is on screen: the overlay appears and scans. The icon blinks with a "…" badge while it works; a red "?" means no civs were found.
 2. Click again to hide everything.
@@ -27,6 +27,10 @@ The toolbar icon is the only control:
 - `src/detector.js` finds emblems by template matching at 540p: cell-descriptor candidates, masked normalized cross-correlation to pick the civ, an alignment filter against false positives, and row/column sweeps for weaker matches
 - `src/teams.js` splits detections into teams; `src/colors.js` reads the player color from the colored HUD text beside each emblem
 - `src/offscreen.js` runs Tesseract OCR on the name area next to each emblem; `src/players.js` fuzzy-matches the text to the top 2,000 ranked 1v1 players plus aoe-elo.com tournament players (cached for 12 hours)
+
+## Publishing
+
+`npm run package` builds `dist/aoe2-civ-overlay-<version>.zip` with only the runtime files. Store texts, permission justifications and assets are in `store/`; the privacy policy is `PRIVACY.md`.
 
 ## Data
 

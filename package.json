@@ -1,13 +1,14 @@
 {
   "name": "aoe2-civ-overlay",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build-data.mjs && node scripts/build-templates.mjs",
     "test:detect": "node scripts/test-detect.mjs",
     "test:e2e": "node scripts/e2e-local.mjs .scratch/sample.webm",
-    "update:matchups": "node scripts/update-matchups.mjs"
+    "update:matchups": "node scripts/update-matchups.mjs",
+    "package": "node scripts/package.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^25.19.0",

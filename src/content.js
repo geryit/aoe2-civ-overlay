@@ -59,8 +59,27 @@
   }
 
   const currentVideoId = () => new URLSearchParams(location.search).get('v') || location.pathname;
-  const video = () => document.querySelector('#movie_player video') || document.querySelector('video');
-  const host = () => document.querySelector('#movie_player') || document.body;
+  const ytPlayer = () => document.querySelector('#movie_player');
+  const video = () => {
+    const yt = document.querySelector('#movie_player video');
+    if (yt) return yt;
+    let best = null, area = 0;
+    for (const v of document.querySelectorAll('video')) {
+      const r = v.getBoundingClientRect();
+      if (v.videoWidth && r.width * r.height > area) { best = v; area = r.width * r.height; }
+    }
+    return best;
+  };
+  const floating = () => !ytPlayer();
+  const host = () => ytPlayer() || (document.fullscreenElement?.contains(video()) ? document.fullscreenElement : document.body);
+  const frameRect = () => (floating() ? video()?.getBoundingClientRect() : host().getBoundingClientRect());
+
+  function syncFloating() {
+    if (!root || !floating()) return;
+    const r = video()?.getBoundingClientRect();
+    if (!r) return;
+    Object.assign(root.style, { inset: 'auto', position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 2147483000 });
+  }
 
   function ensureUi() {
     if (root && root.isConnected && root.parentElement === host()) return;
@@ -70,6 +89,7 @@
     sides[1].dataset.origin = 'right';
     root = el('div', { class: 'aoe2ov-root' }, sides);
     host().append(root);
+    syncFloating();
     for (const node of sides) makeDraggable(node);
     chrome.storage.local.get([POS_KEY, SCALE_KEY]).then((r) => {
       const pos = r[POS_KEY] || {};
@@ -80,6 +100,7 @@
     resizeObs?.disconnect();
     resizeObs = new ResizeObserver(applyScale);
     resizeObs.observe(host());
+    if (video()) resizeObs.observe(video());
     applyScale();
     root.classList.toggle('aoe2ov-hidden', hidden);
     if (last && civs) render(last);
@@ -104,7 +125,8 @@
 
   function applyScale() {
     if (!root) return;
-    const h = host().getBoundingClientRect().height || 720;
+    syncFloating();
+    const h = frameRect()?.height || 720;
     const z = Math.min(2.2, Math.max(0.55, h / 720)) * userScale;
     for (const node of sides) {
       const o = node.dataset.origin;
@@ -301,11 +323,25 @@
     else activate();
   });
 
-  document.addEventListener('yt-navigate-finish', () => {
+  const hello = () => chrome.runtime.sendMessage({ type: 'hello' }).catch(() => {});
+  hello();
+  addEventListener('pageshow', hello);
+  let lastUrl = location.href;
+  setInterval(() => {
+    if (active) {
+      if (root && root.parentElement !== host()) ensureUi();
+      syncFloating();
+    }
+    if (location.href === lastUrl) return;
+    lastUrl = location.href;
+    hello();
     if (!videoKey || currentVideoId() === videoKey) return;
     deactivate();
     last = null;
     videoKey = null;
     render({ teams: [] });
-  });
+  }, 500);
+  addEventListener('resize', syncFloating);
+  addEventListener('scroll', syncFloating, true);
+  document.addEventListener('fullscreenchange', () => active && ensureUi());
 })();

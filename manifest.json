@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "AoE2 Civ Overlay",
-  "version": "0.5.0",
-  "description": "Detects Age of Empires II civilizations from emblems in YouTube casts and shows each team's civs and key units.",
+  "name": "Civ Overlay for AoE2 Casts",
+  "version": "1.0.0",
+  "description": "Click while watching an Age of Empires II cast on YouTube, Twitch or Kick to see each player's civ, units, counters and win rates.",
   "background": {
     "service_worker": "src/background.js",
     "type": "module"
@@ -10,7 +10,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://www.youtube.com/*"
+        "https://www.youtube.com/*",
+        "https://www.twitch.tv/*",
+        "https://kick.com/*"
       ],
       "js": [
         "src/content.js"
@@ -28,7 +30,9 @@
         "assets/units/*.png"
       ],
       "matches": [
-        "https://www.youtube.com/*"
+        "https://www.youtube.com/*",
+        "https://www.twitch.tv/*",
+        "https://kick.com/*"
       ]
     }
   ],
@@ -37,7 +41,7 @@
     "offscreen"
   ],
   "action": {
-    "default_title": "AoE2 Civ Overlay: click to scan, click again to hide",
+    "default_title": "Civ Overlay: click to scan, click again to hide",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -56,5 +60,6 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "short_name": "AoE2 Civ Overlay"
 }

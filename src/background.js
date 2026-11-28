@@ -419,6 +419,10 @@ function flashBadge(tabId, state) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.type === 'hello' && sender.tab?.id != null) {
+    chrome.action.enable(sender.tab.id).catch(() => {});
+    return false;
+  }
   if (msg?.type === 'badge' && sender.tab?.id != null) {
     flashBadge(sender.tab.id, msg.state);
     return false;
@@ -454,4 +458,10 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
 
 chrome.action.onClicked.addListener((tab) => {
   chrome.tabs.sendMessage(tab.id, { type: 'toggle' }).catch(() => flashBadge(tab.id, 'error'));
+});
+
+chrome.action.disable();
+chrome.runtime.onInstalled.addListener(() => chrome.action.disable());
+chrome.tabs.onUpdated.addListener((tabId, info) => {
+  if (info.status === 'loading') chrome.action.disable(tabId).catch(() => {});
 });
