@@ -73,7 +73,12 @@ async function ocr(crops) {
 }
 
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
-  if (msg?.target !== 'offscreen' || msg.type !== 'ocr') return false;
+  if (msg?.target !== 'offscreen') return false;
+  if (msg.type === 'warm') {
+    getWorker().then(() => reply({ ok: true }), (e) => reply({ error: String(e) }));
+    return true;
+  }
+  if (msg.type !== 'ocr') return false;
   ocr(msg.crops)
     .then((results) => reply({ results }))
     .catch((e) => reply({ error: String(e) }));

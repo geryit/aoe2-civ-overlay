@@ -44,5 +44,5 @@ export function dominantColor(img, x0, y0, x1, y1, { minVotes = 10, minShare = 0
 
 export function emblemColor(img, det) {
   const s = det.size * img.height, cx = det.x * img.width, cy = det.y * img.height;
-  return dominantColor(img, cx - 3.2 * s, cy - 0.9 * s, cx - 0.8 * s, cy + 0.9 * s);
+  return dominantColor(img, cx - 1.7 * s, cy - 1.2 * s, cx - 0.6 * s, cy + 0.6 * s);
 }

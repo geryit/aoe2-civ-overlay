@@ -26,7 +26,8 @@
 .aoe2ov-spike-rush { background: #b33a3a; color: #fff; }
 .aoe2ov-spike-mid { background: #8a6d1f; color: #fff; }
 .aoe2ov-spike-late { background: #2f5fa8; color: #fff; }
-.aoe2ov-player { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.aoe2ov-type { color: #c9b98a; font-size: 9px; white-space: nowrap; }
+.aoe2ov-player { margin-left: auto; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .aoe2ov-uu { width: 20px; height: 20px; flex: none; border-radius: 2px; }
 .aoe2ov-uuname { color: #bbb; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
 .aoe2ov-details { display: none; margin-top: 3px; color: #ccc; font-size: 10px; }

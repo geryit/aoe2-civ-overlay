@@ -90,6 +90,12 @@ async function ensureOffscreen() {
   await chrome.offscreen.createDocument({ url: 'src/offscreen.html', reasons: ['WORKERS'], justification: 'OCR of player names in the video frame' });
 }
 
+function warmOcr() {
+  return ensureOffscreen()
+    .then(() => chrome.runtime.sendMessage({ target: 'offscreen', type: 'warm' }))
+    .catch(() => {});
+}
+
 async function cropDataUrl(canvas, r) {
   const c = new OffscreenCanvas(r.w, r.h);
   c.getContext('2d').drawImage(canvas, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
@@ -99,22 +105,33 @@ async function cropDataUrl(canvas, r) {
   return `data:image/png;base64,${btoa(bin)}`;
 }
 
-function nameRegions(det, W, H) {
+function nameRegions(det, W, H, layout) {
   const s = det.size * H, cx = det.x * W, cy = det.y * H;
   const clip = (x, y, w, h) => {
     const x0 = Math.max(0, Math.round(x)), y0 = Math.max(0, Math.round(y));
     return { x: x0, y: y0, w: Math.max(1, Math.min(W, Math.round(x + w)) - x0), h: Math.max(1, Math.min(H, Math.round(y + h)) - y0) };
   };
-  return [clip(cx - 4.5 * s, cy - 1.2 * s, 5.5 * s, 3.8 * s), clip(cx - 10 * s, cy - 0.75 * s, 9.4 * s, 1.5 * s)];
+  const block = clip(cx - 4.5 * s, cy - 1.2 * s, 5.5 * s, 3.8 * s);
+  const strip = clip(cx - 10 * s, cy - 0.75 * s, 9.4 * s, 1.5 * s);
+  return layout === 'row' ? [block] : layout === 'column' ? [strip] : [block, strip];
+}
+
+function layoutOf(teams) {
+  const flat = teams.flat();
+  const tol = Math.max(...flat.map((d) => d.size)) * 0.6;
+  if (flat.every((d) => Math.abs(d.y - flat[0].y) < tol)) return 'row';
+  if (teams.every((t) => t.every((d) => Math.abs(d.x - t[0].x) < tol * 2))) return 'column';
+  return 'mixed';
 }
 
 async function findPlayers(frame, teams) {
   const { native, canvas } = frame;
   const W = native.width, H = native.height;
   const flat = teams.flat();
+  const layout = layoutOf(teams);
   const crops = [];
   for (const [i, det] of flat.entries())
-    for (const [j, r] of nameRegions(det, W, H).entries()) crops.push({ id: `${i}:${j}`, r, dataUrl: await cropDataUrl(canvas, r) });
+    for (const [j, r] of nameRegions(det, W, H, layout).entries()) crops.push({ id: `${i}:${j}`, r, dataUrl: await cropDataUrl(canvas, r) });
   await ensureOffscreen();
   const timeout = new Promise((resolve) => setTimeout(() => resolve({ error: 'ocr timeout' }), OCR_TIMEOUT_MS));
   const [names, res] = await Promise.all([
@@ -153,23 +170,44 @@ function unchanged(known, again) {
   return hits.length >= Math.ceil(known.length / 2) && again.every((r, i) => !r || r.civ === known[i].civ);
 }
 
-async function analyze(tabKey, dataUrl, force) {
-  const [templates, civs, frame] = await Promise.all([loadTemplates(), loadCivs(), decode(dataUrl)]);
-  const prev = (await chrome.storage.session.get(tabKey))[tabKey];
-  if (prev && !force && unchanged(prev.dets, recheck(frame.small, templates, prev.dets)))
-    return { status: 'same', teams: prev.teams, civs };
-  let dets = [];
-  if (prev) {
-    const s = Math.round(prev.size * FRAME_H);
-    dets = detect(frame.small, templates, { sizes: [s - 1, s, s + 1] });
+const validTeams = (t) => t && t.every((side) => side.length) && new Set(t.flat().map((d) => d.civ)).size >= 2;
+
+function findTeams(frame, templates, prevSize) {
+  const sizes = prevSize ? (() => { const s = Math.round(prevSize * FRAME_H); return [s - 1, s, s + 1]; })() : undefined;
+  const top = [0, 0.2];
+  const attempts = sizes ? [{ yRange: top, sizes }, { yRange: top }, { sizes }, {}] : [{ yRange: top }, {}];
+  for (const opts of attempts) {
+    const dets = detect(frame.small, templates, opts);
+    const grouped = dets.length >= 2 ? groupTeams(dets) : null;
+    if (validTeams(grouped)) return { dets, grouped };
   }
-  if (dets.length < 2) dets = detect(frame.small, templates);
-  const grouped = dets.length >= 2 ? groupTeams(dets) : null;
-  if (!grouped || grouped.flat().length < 2) return { status: 'none', teams: prev?.teams ?? null, civs };
+  return null;
+}
+
+async function analyze(tabKey, dataUrl, force) {
+  const times = {};
+  let t = performance.now();
+  const lap = (k) => { const n = performance.now(); times[k] = Math.round(n - t); t = n; };
+  const warm = warmOcr();
+  loadNames().catch(() => {});
+  const [templates, civs, frame] = await Promise.all([loadTemplates(), loadCivs(), decode(dataUrl)]);
+  lap('decode');
+  const prev = (await chrome.storage.session.get(tabKey))[tabKey];
+  if (prev && !force && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
+    lap('recheck');
+    return { status: 'same', teams: prev.teams, civs, times };
+  }
+  const found = findTeams(frame, templates, prev?.size);
+  lap('detect');
+  if (!found) return { status: 'none', teams: prev?.teams ?? null, civs, times };
+  const { dets, grouped } = found;
+  await warm;
+  lap('ocrWarm');
   const players = await findPlayers(frame, grouped).catch((e) => (console.warn('aoe2ov players:', e), new Map()));
+  lap('ocr');
   let k = 0;
-  const teams = grouped.map((t) =>
-    t.map((det) => {
+  const teams = grouped.map((side) =>
+    side.map((det) => {
       const same = dets.filter((d) => d.civ === det.civ && (d.x < 0.5) === (det.x < 0.5));
       const color = emblemColor(frame.native, det) ?? same.map((d) => emblemColor(frame.native, d)).find(Boolean) ?? null;
       return { civ: det.civ, color, player: players.get(k++) ?? null };
@@ -177,7 +215,7 @@ async function analyze(tabKey, dataUrl, force) {
   );
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
   await chrome.storage.session.set({ [tabKey]: { dets, teams, size } });
-  return { status: prev ? 'changed' : 'found', teams, civs };
+  return { status: prev ? 'changed' : 'found', teams, civs, times };
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {

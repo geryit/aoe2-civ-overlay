@@ -10,6 +10,7 @@ const MIN_SCORE = 0.76;
 const MIN_MARGIN = 0.05;
 const SOLO_SCORE = 0.88;
 const MIN_VARIANCE = 15 * 15;
+const MIN_CHROMA_RATIO = 0.45;
 const COLOR_PENALTY = 0.004;
 
 function bounds(s) {
@@ -58,7 +59,12 @@ export function prepareTemplates(index, buffer) {
     const mask = [];
     for (let i = 0; i < s * s; i++) if (a[i] > 0.6) mask.push(i);
     const mean = [0, 0, 0];
-    for (const i of mask) for (let c = 0; c < 3; c++) mean[c] += rgb[i * 3 + c];
+    let chroma = 0;
+    for (const i of mask) {
+      for (let c = 0; c < 3; c++) mean[c] += rgb[i * 3 + c];
+      chroma += Math.max(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]) - Math.min(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]);
+    }
+    chroma /= mask.length || 1;
     for (let c = 0; c < 3; c++) mean[c] /= mask.length;
     const dev = new Float32Array(mask.length * 3);
     let norm = 0;
@@ -69,7 +75,7 @@ export function prepareTemplates(index, buffer) {
         norm += v * v;
       }
     });
-    return { civ, s, b, cells, inner, cvar, mean, mask: Int32Array.from(mask), dev, norm: Math.sqrt(norm) };
+    return { civ, s, b, cells, inner, cvar, mean, chroma, mask: Int32Array.from(mask), dev, norm: Math.sqrt(norm) };
   });
 }
 
@@ -94,12 +100,16 @@ function ncc(frame, t, x, y) {
   const { width: W, data } = frame;
   const m = t.mask, n = m.length, s = t.s;
   const mean = [0, 0, 0];
+  let chroma = 0;
   for (let k = 0; k < n; k++) {
     const i = m[k];
     const p = ((y + ((i / s) | 0)) * W + x + (i % s)) * 4;
-    mean[0] += data[p]; mean[1] += data[p + 1]; mean[2] += data[p + 2];
+    const r = data[p], g = data[p + 1], b = data[p + 2];
+    mean[0] += r; mean[1] += g; mean[2] += b;
+    chroma += Math.max(r, g, b) - Math.min(r, g, b);
   }
   mean[0] /= n; mean[1] /= n; mean[2] /= n;
+  if (t.chroma > 40 && chroma / n < t.chroma * MIN_CHROMA_RATIO) return -1;
   let dot = 0, nf = 0;
   for (let k = 0; k < n; k++) {
     const i = m[k];
@@ -139,7 +149,9 @@ export function detect(frame, templates, opts = {}) {
   for (const [s, ts] of bySize) {
     const step = s >= 16 ? 2 : 1;
     const b = ts[0].b;
-    for (let y = 0; y + s <= H; y += step)
+    const yStart = Math.max(0, Math.floor((opts.yRange?.[0] ?? 0) * H));
+    const yEnd = Math.min(H, Math.ceil((opts.yRange?.[1] ?? 1) * H));
+    for (let y = yStart; y + s <= yEnd; y += step)
       for (let x = 0; x + s <= W; x += step) {
         boxMean(x + b[1], y + b[1], x + b[3], y + b[3], v);
         const ir = v[0], ig = v[1], ib = v[2];

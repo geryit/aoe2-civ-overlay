@@ -2,11 +2,12 @@
   const FRAME_MAX_H = 1080;
   const POS_KEY = 'aoe2-overlay-pos2';
   const SCALE_KEY = 'aoe2-overlay-scale';
+  const DEFAULT_SCALE = 0.893;
   const COLORS = { blue: '#5b86ff', red: '#ff5252', green: '#4bd65f', yellow: '#ffd60a', cyan: '#34d8f2', purple: '#db6cf2', orange: '#ff9a33' };
 
   let active = false;
   let scanBtn;
-  let root, bar, statusEl, sides = [], hidden = false, scanning = false, userScale = 1, resizeObs;
+  let root, bar, statusEl, sides = [], hidden = false, scanning = false, userScale = 0.893, resizeObs;
   let last = null, civs = null, videoKey = null;
 
   const el = (tag, props = {}, children = []) => {
@@ -22,6 +23,15 @@
     for (const c of [].concat(children)) if (c != null && c !== false) n.append(c);
     return n;
   };
+
+  const TYPE_WORDS = { Cavalry: 'Cav', Infantry: 'Inf', Gunpowder: 'Gun', Defensive: 'Def', Elephant: 'Eleph', 'Counter-Units': 'Counter' };
+  const shortType = (t) =>
+    t
+      .replace(/Cavalry Archer/g, 'Cav Arch')
+      .replace(/Foot Archer/g, 'Foot Arch')
+      .split(/\s+and\s+/)
+      .map((p) => TYPE_WORDS[p] || p)
+      .join(' · ');
 
   const currentVideoId = () => new URLSearchParams(location.search).get('v') || location.pathname;
   const video = () => document.querySelector('#movie_player video') || document.querySelector('video');
@@ -48,7 +58,7 @@
     chrome.storage.local.get([POS_KEY, SCALE_KEY]).then((r) => {
       const pos = r[POS_KEY] || {};
       for (const node of [bar, ...sides]) if (pos[node.dataset.pos]) place(node, pos[node.dataset.pos]);
-      userScale = r[SCALE_KEY] || 1;
+      userScale = r[SCALE_KEY] || DEFAULT_SCALE;
       applyScale();
     });
     resizeObs?.disconnect();
@@ -148,6 +158,7 @@
         el('img', { class: 'aoe2ov-emblem', src: chrome.runtime.getURL(`assets/emblems/${entry.civ}.png`), alt: '' }),
         el('b', { class: 'aoe2ov-code', text: c.code, style: { color }, title: `${c.name} · ${c.type}` }),
         el('span', { class: `aoe2ov-spike aoe2ov-spike-${c.spike.toLowerCase()}`, text: c.spike }),
+        el('span', { class: 'aoe2ov-type', text: shortType(c.type), title: `${c.type} civilization` }),
         entry.player && el('span', { class: 'aoe2ov-player', text: entry.player.name, style: { color }, title: entry.player.elo ? `${entry.player.name} · RM 1v1 Elo ${entry.player.elo}` : entry.player.name }),
       ]),
       el('div', { class: 'aoe2ov-line aoe2ov-line2' }, [
@@ -201,9 +212,11 @@
       last = null;
       render({ teams: [] });
     }
-    let dataUrl;
+    let dataUrl, grabMs;
     try {
+      const g0 = performance.now();
       dataUrl = grabFrame(v);
+      grabMs = Math.round(performance.now() - g0);
     } catch {
       return setStatus('cannot read frame');
     }
@@ -225,6 +238,7 @@
       render(res);
     }
     setStatus(res.status === 'none' ? (last ? 'no HUD' : 'no civs') : res.status === 'same' ? '' : `${(res.ms / 1000).toFixed(1)}s`);
+    if (statusEl) statusEl.title = Object.entries({ frame: grabMs, ...(res.times || {}) }).map(([k, v]) => `${k} ${v}ms`).join(' · ');
   }
 
   addEventListener(
