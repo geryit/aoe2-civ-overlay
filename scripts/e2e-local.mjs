@@ -1,8 +1,9 @@
 import puppeteer from 'puppeteer-core';
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 
-const exe = process.env.CHROME || '/Users/goksel/.cache/puppeteer/chrome/mac_arm-157.0.8103.78/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const exe = process.env.CHROME || `${os.homedir()}/.cache/puppeteer/chrome/mac_arm-157.0.8103.78/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const videoFile = process.argv[2] || '.scratch/sample.webm';
 const out = process.env.OUT || '.scratch/e2e-local';
 fs.mkdirSync(out, { recursive: true });

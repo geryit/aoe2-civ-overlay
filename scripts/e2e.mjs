@@ -1,8 +1,9 @@
 import puppeteer from 'puppeteer-core';
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 
-const exe = process.env.CHROME || '/Users/goksel/.cache/puppeteer/chrome/mac_arm-157.0.8103.78/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const exe = process.env.CHROME || `${os.homedir()}/.cache/puppeteer/chrome/mac_arm-157.0.8103.78/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const query = process.argv[2] || 'aoe2 3v3 grand final cast';
 const seek = Number(process.argv[3] || 1500);
 const out = process.argv[4] || '.scratch/e2e';
