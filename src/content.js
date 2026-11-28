@@ -179,8 +179,8 @@
     scan();
   });
 
-  const mount = () => video() && ensurePanel();
-  mount();
-  setTimeout(mount, 3000);
-  document.addEventListener('yt-navigate-finish', () => setTimeout(mount, 1500));
+  setInterval(() => {
+    const v = video();
+    if (v && v.videoWidth && !(panel && panel.isConnected && panel.parentElement === (document.querySelector('#movie_player') || document.body))) ensurePanel();
+  }, 1500);
 })();
