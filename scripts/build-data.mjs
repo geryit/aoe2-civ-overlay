@@ -17,21 +17,21 @@ const unitIcon = (n) => {
 };
 
 const LINES = {
-  pike: ['Halberdier', 'Pikeman'],
+  pike: ['Halberdier', 'Pikeman', 'Spearman'],
   camel: ['Imperial Camel Rider', 'Heavy Camel Rider', 'Camel Rider'],
   monk: ['Monk'],
-  skirm: ['Imperial Skirmisher', 'Elite Skirmisher'],
-  knight: ['Paladin', 'Cavalier'],
-  lightcav: ['Winged Hussar', 'Hussar', 'Light Cavalry'],
-  onager: ['Siege Onager', 'Onager'],
-  archer: ['Arbalester', 'Crossbowman'],
+  skirm: ['Imperial Skirmisher', 'Elite Skirmisher', 'Skirmisher'],
+  knight: ['Paladin', 'Cavalier', 'Knight'],
+  lightcav: ['Winged Hussar', 'Hussar', 'Light Cavalry', 'Scout Cavalry'],
+  onager: ['Siege Onager', 'Onager', 'Mangonel'],
+  archer: ['Arbalester', 'Crossbowman', 'Archer'],
   hc: ['Hand Cannoneer'],
   bombard: ['Bombard Cannon'],
-  champ: ['Champion', 'Two-Handed Swordsman'],
+  champ: ['Champion', 'Two-Handed Swordsman', 'Long Swordsman', 'Man-at-Arms'],
   scorpion: ['Heavy Scorpion', 'Scorpion'],
-  ram: ['Siege Ram', 'Capped Ram'],
+  ram: ['Siege Ram', 'Capped Ram', 'Battering Ram'],
   treb: ['Trebuchet (Packed)'],
-  eagle: ['Elite Eagle Warrior', 'Eagle Warrior'],
+  eagle: ['Elite Eagle Warrior', 'Eagle Warrior', 'Eagle Scout'],
   galley: ['Galleon', 'War Galley', 'Galley'],
   fire: ['Fast Fire Ship', 'Fire Ship', 'Fire Galley'],
   demo: ['Heavy Demolition Ship', 'Demolition Ship', 'Demolition Raft'],
@@ -88,11 +88,13 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
       return { name: n, icon: u.picture_index };
     });
   if (!CODES[name]) throw new Error(`missing code for ${name}`);
-  const available = new Map(tree.filter((u) => u.use_type === 'Unit' && u.node_status !== 'NotAvailable').map((u) => [u.name, u.picture_index]));
+  const availNodes = new Map(tree.filter((u) => u.use_type === 'Unit' && u.node_status !== 'NotAvailable').map((u) => [u.name, u]));
+  const available = new Map([...availNodes].map(([n, u]) => [n, u.picture_index]));
+  const tierOf = (n) => ({ name: n.replace(' (Packed)', ''), icon: availNodes.get(n).picture_index, age: availNodes.get(n).age_id });
   const counters = {};
   for (const [line, tiers] of Object.entries(LINES)) {
-    const tier = tiers.find((t) => available.has(t));
-    if (tier) counters[line] = { name: tier.replace(' (Packed)', ''), icon: available.get(tier) };
+    const have = tiers.filter((t) => availNodes.has(t)).map(tierOf);
+    if (have.length) counters[line] = { ...have[0], tiers: have };
   }
   for (const [i, part] of uniqueUnits.split(/,\s*(?![^()]*\))/).entries()) {
     const m = part.match(/^(.*?)\s*\(([^)]+)\)/);
@@ -100,8 +102,8 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
     const as = UU_ROLE[m[2]];
     const base = m[1].trim();
     const elite = `Elite ${base}`;
-    const pickName = available.has(elite) ? elite : available.has(base) ? base : null;
-    if (as && pickName) counters[`uu${i}`] = { name: pickName, icon: available.get(pickName), as };
+    const have = [elite, base].filter((n) => availNodes.has(n)).map(tierOf);
+    if (as && have.length) counters[`uu${i}`] = { ...have[0], as, tiers: have };
   }
   const threats = {};
   const typeText = sections[0].replace(/ civilization$/i, '');
@@ -128,6 +130,11 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
   };
 });
 const missingIcons = new Set();
+const unitAge = {};
+for (const f of fs.readdirSync('ref/trees'))
+  for (const u of JSON.parse(fs.readFileSync(`ref/trees/${f}`, 'utf8')).units_techs)
+    if (u.use_type === 'Unit' && u.age_id) unitAge[u.name] = Math.min(unitAge[u.name] ?? 9, u.age_id);
+fs.writeFileSync('data/unitage.json', JSON.stringify(unitAge));
 fs.writeFileSync('data/civs.json', JSON.stringify(civs, null, 1));
 for (const c of civs) for (const u of Object.values(c.counters)) if (!fs.existsSync(`assets/units/${u.icon}.png`)) missingIcons.add(u.icon);
 if (missingIcons.size) {

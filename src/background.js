@@ -3,6 +3,7 @@ import { groupTeams } from './teams.js';
 import { emblemColor, dominantColor, hueName } from './colors.js';
 import { findBoxes, classifyBox, prepareArmy, readBoxCount } from './army.js';
 import { colorTextLines, lineBitmap, parseListName } from './namelist.js';
+import { prepareListAges, findListAge } from './listage.js';
 import { prepareNames, matchToken, aliasCore, matchMap, matchCiv } from './players.js';
 
 const ELO_URL = 'https://aoe-elo.com/api?request=players';
@@ -41,6 +42,83 @@ async function matchupFor(teams, civs, map) {
 }
 let namesPromise;
 let armyPromise;
+let agesPromise;
+
+let listAgesPromise;
+
+function loadListAges() {
+  listAgesPromise ??= Promise.all([
+    fetch(chrome.runtime.getURL('data/listages.json')).then((r) => r.json()),
+    fetch(chrome.runtime.getURL('data/listages.bin')).then((r) => r.arrayBuffer()),
+  ]).then(([index, buf]) => prepareListAges(index, buf));
+  return listAgesPromise;
+}
+
+function loadAges() {
+  agesPromise ??= Promise.all([
+    fetch(chrome.runtime.getURL('data/ages.json')).then((r) => r.json()),
+    fetch(chrome.runtime.getURL('data/ages.bin')).then((r) => r.arrayBuffer()),
+  ]).then(([index, buf]) => prepareTemplates(index, buf));
+  return agesPromise;
+}
+
+const AGE_NUM = { dark: 1, feudal: 2, castle: 3, imperial: 4 };
+const AGE_BAND = 110;
+
+async function findAges(frame) {
+  const templates = await loadAges();
+  const { native, canvas } = frame;
+  const k = 1080 / native.height;
+  const W = Math.round(native.width * k);
+  const c = new OffscreenCanvas(W, AGE_BAND);
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(canvas, 0, 0, native.width, AGE_BAND / k, 0, 0, W, AGE_BAND);
+  const band = ctx.getImageData(0, 0, W, AGE_BAND);
+  return detect(band, templates, { solo: 0.8, minScore: 0.75, minMargin: 0.02, sweep: false }).map((d) => {
+    const up = d.civ.endsWith('_up');
+    return { x: d.x, cx: d.x * native.width, cy: (d.y * AGE_BAND) / k, age: AGE_NUM[d.civ.replace('_up', '')] - (up ? 1 : 0), label: d.civ };
+  });
+}
+
+async function applyAges(frame, teams) {
+  const icons = await findAges(frame).catch((e) => (console.warn('aoe2ov ages:', e), []));
+  const lines = await listLines(frame).catch(() => []);
+  const entries = teams.flat();
+  for (const e of entries) delete e.age;
+  const colorN = {};
+  for (const e of entries) if (e.color) colorN[e.color] = (colorN[e.color] || 0) + 1;
+  for (const e of entries) {
+    if (!e.color || colorN[e.color] !== 1) continue;
+    const ages = lines.filter((pl) => pl.line.color === e.color && pl.age).map((pl) => pl.age);
+    if (ages.length && ages.every((a) => a === ages[0])) { e.age = ages[0]; e.ageFrom = 'list'; }
+  }
+  const oneVsOne = teams.length === 2 && teams[0].length === 1 && teams[1].length === 1;
+  if (oneVsOne) {
+    for (const [si, side] of teams.entries()) {
+      const e = side[0];
+      const half = e.half ?? (e.x != null && (teams[0][0].x < 0.5) !== (teams[1][0].x < 0.5) ? (e.x < 0.5 ? 0 : 1) : si);
+      const mine = icons.filter((i) => (i.x < 0.5 ? 0 : 1) === half).sort((a, b) => a.cy - b.cy)[0];
+      if (mine && e.age == null) e.age = mine.age;
+    }
+  } else if (frame.armyBoxes?.length) {
+    const counts = {};
+    for (const e of entries) if (e.color) counts[e.color] = (counts[e.color] || 0) + 1;
+    for (const icon of icons) {
+      const below = frame.armyBoxes
+        .filter((b) => b.color && b.y > icon.cy && Math.abs(b.x + b.w / 2 - icon.cx) < 6 * b.w)
+        .sort((a, b) => Math.abs(a.x + a.w / 2 - icon.cx) + Math.abs(a.y - icon.cy) - (Math.abs(b.x + b.w / 2 - icon.cx) + Math.abs(b.y - icon.cy)))[0];
+      const e = below && counts[below.color] === 1 ? entries.find((x) => x.color === below.color) : null;
+      if (e && e.age == null) e.age = icon.age;
+    }
+  }
+  const known = entries.map((e) => e.age ?? e.unitAge).filter(Boolean);
+  for (const e of entries) {
+    e.ageSrc = e.age != null ? 'icon' : e.unitAge ? 'units' : known.length ? 'others' : null;
+    delete e.ageFrom;
+    e.age ??= e.unitAge || (known.length ? Math.min(...known) : null);
+    delete e.unitAge;
+  }
+}
 
 function loadArmy() {
   armyPromise ??= Promise.all([
@@ -48,7 +126,8 @@ function loadArmy() {
     fetch(chrome.runtime.getURL('data/army.bin')).then((r) => r.arrayBuffer()),
     fetch(chrome.runtime.getURL('data/digits.json')).then((r) => r.json()),
     fetch(chrome.runtime.getURL('data/avail.json')).then((r) => r.json()),
-  ]).then(([index, buf, digits, avail]) => ({ templates: prepareArmy(index, buf), digits, avail }));
+    fetch(chrome.runtime.getURL('data/unitage.json')).then((r) => r.json()),
+  ]).then(([index, buf, digits, avail, unitAge]) => ({ templates: prepareArmy(index, buf), digits, avail, unitAge }));
   return armyPromise;
 }
 
@@ -78,7 +157,7 @@ function sideColors(boxes, W) {
 }
 
 async function findArmies(frame, teams, civs, extras = []) {
-  const { templates, digits, avail } = await loadArmy();
+  const { templates, digits, avail, unitAge } = await loadArmy();
   const img = frame.native;
   const allBoxes = (im) => {
     const strict = findBoxes(im);
@@ -109,6 +188,11 @@ async function findArmies(frame, teams, civs, extras = []) {
     }
   }
   const entries = teams.flatMap((side, si) => side.map((e) => ({ e, si })));
+  frame.armyBoxes = boxes;
+  if (oneVsOne) {
+    teams[0][0].half = leftEntry === 0 ? 0 : 1;
+    teams[1][0].half = leftEntry === 0 ? 1 : 0;
+  }
   const colorCount = {};
   for (const { e } of entries) if (e.color) colorCount[e.color] = (colorCount[e.color] || 0) + 1;
   const ownerOf = (b) => {
@@ -159,6 +243,8 @@ async function findArmies(frame, teams, civs, extras = []) {
     const freq = {};
     for (const n of sl.counts) freq[n] = (freq[n] || 0) + 1;
     const n = sl.counts.length ? +Object.entries(freq).sort((p, q) => q[1] - p[1] || q[0] - p[0])[0][0] : 1;
+    const ua = unitAge?.[best.c.unit];
+    if (sl.owner.e && ua && !best.c.converted) sl.owner.e.unitAge = Math.max(sl.owner.e.unitAge || 0, ua);
     const a = armies[sl.owner.si];
     a[best.c.unit] ??= { unit: best.c.unit, cls: best.c.cls, icon: best.c.icon, n: 0 };
     a[best.c.unit].n += n || 1;
@@ -391,7 +477,12 @@ async function listLines(frame) {
       const prev = best.get(line);
       if (!prev || (found?.score ?? 0) > (prev.found?.score ?? 0)) best.set(line, { line, found });
     }
-    out.push(...best.values());
+    const T = await loadListAges().catch(() => null);
+    for (const pl of best.values()) {
+      const a = T ? findListAge(frame.native, pl.line, T, { minScore: 0.85 }) : null;
+      if (a) pl.age = a.age;
+      out.push(pl);
+    }
   }
   frame.listLines = out;
   return out;
@@ -561,6 +652,7 @@ async function analyze(tabKey, dataUrl, force, extra = []) {
     lap('recheck');
     const data = await loadMatchups();
     const armies = await findArmies(frame, prev.teams, civs, extra).catch((e) => (console.warn('aoe2ov army:', e), null));
+    await applyAges(frame, prev.teams);
     return { status: 'same', armies, teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs, prev.map), civs, times };
   }
   let found = findTeams(frame, templates, prev?.size, 'top');
@@ -576,6 +668,7 @@ async function analyze(tabKey, dataUrl, force, extra = []) {
       await applyListNames(frame, textTeams);
       const armies = await findArmies(frame, textTeams, civs, extra).catch(() => null);
       await applyListNames(frame, textTeams, false);
+      await applyAges(frame, textTeams);
       const data = await loadMatchups();
       return { status: prev ? 'changed' : 'found', armies, teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs, map), civs, times };
     }
@@ -605,6 +698,8 @@ async function analyze(tabKey, dataUrl, force, extra = []) {
   const armies = await findArmies(frame, teams, civs, extra).catch((e) => (console.warn('aoe2ov army:', e), null));
   await applyListNames(frame, teams, false);
   lap('army+names');
+  await applyAges(frame, teams);
+  lap('ages');
   await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
   const data = await loadMatchups();
   return { status: prev ? 'changed' : 'found', armies, teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };

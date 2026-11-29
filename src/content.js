@@ -82,10 +82,17 @@
     return army.filter((u, i) => i === 0 || u.n >= total * MAIN_SHARE);
   }
 
-  function bestCounter(me, army) {
+  const AGE_NAMES = ['', 'Dark Age', 'Feudal Age', 'Castle Age', 'Imperial Age'];
+  const AGE_ICONS = ['', 'dark', 'feudal', 'castle', 'imperial'];
+
+  const tierFor = (c, age) => (age ? (c.tiers || [c]).find((t) => (t.age || 0) <= age) : c);
+
+  function bestCounter(me, army, age) {
     const units = mainUnits(army);
     let best = null;
     for (const [key, c] of Object.entries(me.counters || {})) {
+      const tier = tierFor(c, age);
+      if (!tier) continue;
       const line = c.as || key;
       let score = 0;
       for (const u of units) {
@@ -94,22 +101,23 @@
         if ((WEAK[line] || []).includes(u.cls)) score -= u.n * 1.5;
       }
       if (c.as) score *= 1.1;
-      if (score > 0 && (!best || score > best.score)) best = { key, score };
+      if (score > 0 && (!best || score > best.score)) best = { tier, score };
     }
-    return best && { ...me.counters[best.key], vs: units };
+    return best && { ...best.tier, vs: units };
   }
 
-  function countersVs(me, opp) {
+  function countersVs(me, opp, age) {
     const score = {};
     for (const [threat, weight] of Object.entries(opp.threats || {}))
       (COUNTERS[threat] || []).forEach((line, i) => {
-        if (me.counters?.[line]) score[line] = (score[line] || 0) + weight * (3 - i);
+        if (me.counters?.[line] && tierFor(me.counters[line], age)) score[line] = (score[line] || 0) + weight * (3 - i);
       });
     return Object.entries(score)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 3)
-      .map(([line]) => me.counters[line]);
+      .map(([line]) => tierFor(me.counters[line], age));
   }
+
 
   const currentVideoId = () => new URLSearchParams(location.search).get('v') || location.pathname;
   const ytPlayer = () => document.querySelector('#movie_player');
@@ -234,7 +242,7 @@
   function versus(entry, opp, matchup, side) {
     const me = civs[entry.civ], other = civs[opp.civ];
     if (!me || !other) return null;
-    const picks = countersVs(me, other);
+    const picks = countersVs(me, other, entry.age);
     const wr = matchup ? matchup.p[side] : null;
     return el('div', { class: 'aoe2ov-line aoe2ov-vs' }, [
       el('span', { class: 'aoe2ov-vslabel', text: matchup?.map ? `vs ${other.code} · ${matchup.map}` : `vs ${other.code}` }),
@@ -251,10 +259,12 @@
     const army = res?.armies?.[1 - side];
     const me = civs[entry.civ];
     if (!army?.length || !me) return null;
-    const pick = bestCounter(me, army);
+    const pick = bestCounter(me, army, entry.age);
     if (!pick) return null;
     const vs = pick.vs.map((u) => `${u.n} ${u.unit}`).join(', ');
-    return el('div', { class: 'aoe2ov-line aoe2ov-army', title: `Best against the enemy army: ${vs}` }, [
+    const ageNote = entry.age ? `${AGE_NAMES[entry.age]}${entry.ageSrc === 'icon' ? '' : ' (estimated)'} · ` : '';
+    return el('div', { class: 'aoe2ov-line aoe2ov-army', title: `${ageNote}Best against the enemy army: ${vs}` }, [
+      entry.age && el('img', { class: 'aoe2ov-age', src: chrome.runtime.getURL(`assets/ages/${AGE_ICONS[entry.age]}.png`), alt: AGE_NAMES[entry.age] }),
       el('span', { class: 'aoe2ov-vslabel', text: 'Should build' }),
       el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${pick.icon}.png`), alt: pick.name }),
       el('b', { class: 'aoe2ov-build', text: pick.name }),

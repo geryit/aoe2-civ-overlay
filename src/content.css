@@ -39,4 +39,5 @@
 .aoe2ov-wr-down { color: #ff7a7a; }
 .aoe2ov-map { margin-top: 1px; }
 .aoe2ov-army { margin-top: 2px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.08); gap: 3px; }
+.aoe2ov-age { height: 14px; width: auto; flex: none; }
 .aoe2ov-build { color: #f3cf6b; font-size: 12px; font-weight: 700; white-space: nowrap; }

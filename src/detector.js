@@ -221,8 +221,9 @@ export function detect(frame, templates, opts = {}) {
           }
     }
     const ranked = [...perCiv.values()].sort((p, q) => q.score - p.score);
-    const [best, second] = ranked;
-    if (best && best.score >= MIN_SCORE && best.score - (second ? second.score : 0) >= MIN_MARGIN)
+    const best = ranked[0];
+    const second = best && ranked.find((r) => r !== best && (!opts.rival || opts.rival(best.civ, r.civ)));
+    if (best && best.score >= (opts.minScore ?? MIN_SCORE) && best.score - (second ? second.score : 0) >= (opts.minMargin ?? MIN_MARGIN))
       results.push({ ...best, margin: best.score - (second ? second.score : 0), cx: best.x + best.s / 2, cy: best.y + best.s / 2 });
   }
   results.sort((p, q) => q.score - p.score);
@@ -230,7 +231,7 @@ export function detect(frame, templates, opts = {}) {
   for (const r of results)
     if (!kept.some((k) => Math.abs(k.cx - r.cx) < Math.max(k.s, r.s) * 0.6 && Math.abs(k.cy - r.cy) < Math.max(k.s, r.s) * 0.6)) kept.push(r);
   const base = alignFilter(kept, opts.solo ?? SOLO_SCORE);
-  return sweepLines(frame, templates, base).map((r) => toResult(r, W, H));
+  return (opts.sweep === false ? base : sweepLines(frame, templates, base)).map((r) => toResult(r, W, H));
 }
 
 const SWEEP_SCORE = 0.74;
