@@ -1,7 +1,8 @@
 import { FRAME_H, prepareTemplates, detect, recheck, mirrorDet } from './detector.js';
 import { groupTeams } from './teams.js';
-import { emblemColor, dominantColor } from './colors.js';
-import { findBoxes, classifyBox, prepareArmy, countGlyphs, readCount } from './army.js';
+import { emblemColor, dominantColor, hueName } from './colors.js';
+import { findBoxes, classifyBox, prepareArmy, readBoxCount } from './army.js';
+import { colorTextLines, lineBitmap, parseListName } from './namelist.js';
 import { prepareNames, matchToken, aliasCore, matchMap, matchCiv } from './players.js';
 
 const ELO_URL = 'https://aoe-elo.com/api?request=players';
@@ -46,43 +47,103 @@ function loadArmy() {
     fetch(chrome.runtime.getURL('data/army.json')).then((r) => r.json()),
     fetch(chrome.runtime.getURL('data/army.bin')).then((r) => r.arrayBuffer()),
     fetch(chrome.runtime.getURL('data/digits.json')).then((r) => r.json()),
-  ]).then(([index, buf, digits]) => ({ templates: prepareArmy(index, buf), digits }));
+    fetch(chrome.runtime.getURL('data/avail.json')).then((r) => r.json()),
+  ]).then(([index, buf, digits, avail]) => ({ templates: prepareArmy(index, buf), digits, avail }));
   return armyPromise;
 }
 
-const ARMY_MIN_SCORE = 0.7;
-const NON_MILITARY = new Set(['villager', 'fishing', 'trade', 'tech', 'unknown']);
+const ARMY_MIN_SCORE = 0.8;
+const NON_MILITARY = new Set(['villager', 'fishing', 'trade', 'tech', 'unknown', 'transport']);
 
-async function findArmies(frame, teams) {
-  const { templates, digits } = await loadArmy();
+async function decodeNative(dataUrl) {
+  const bitmap = await createImageBitmap(await (await fetch(dataUrl)).blob());
+  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(bitmap, 0, 0);
+  return ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+}
+
+function sideColors(boxes, W) {
+  return [0, 1].map((h) => {
+    let r = 0, g = 0, bl = 0, n = 0;
+    for (const b of boxes) {
+      if (!b.rgb || (b.x + b.w / 2 < W / 2 ? 0 : 1) !== h) continue;
+      r += b.rgb[0]; g += b.rgb[1]; bl += b.rgb[2]; n++;
+    }
+    if (n < 2) return null;
+    const m = Math.max(r, g, bl) || 1;
+    return hueName((r * 255) / m, (g * 255) / m, (bl * 255) / m);
+  });
+}
+
+async function findArmies(frame, teams, civs, extras = []) {
+  const { templates, digits, avail } = await loadArmy();
   const img = frame.native;
   const boxes = findBoxes(img);
   if (!boxes.length) return null;
-  const halfColors = [0, 1].map((h) => {
-    const votes = {};
-    for (const b of boxes) if (b.color && (b.x + b.w / 2 < img.width / 2 ? 0 : 1) === h) votes[b.color] = (votes[b.color] || 0) + 1;
-    const [c, n] = Object.entries(votes).sort((a, b) => b[1] - a[1])[0] || [];
-    const total = Object.values(votes).reduce((a, b) => a + b, 0);
-    return n >= 2 && n >= 0.7 * total ? c : null;
-  });
-  if (teams.length === 2 && teams[0].length === 1 && teams[1].length === 1 && halfColors[0] && halfColors[1] && halfColors[0] !== halfColors[1]) {
+  const oneVsOne = teams.length === 2 && teams[0].length === 1 && teams[1].length === 1;
+  const halfColors = sideColors(boxes, img.width);
+  if (oneVsOne && halfColors[0] && halfColors[1] && halfColors[0] !== halfColors[1]) {
     const left = teams[0][0].x == null || teams[0][0].x < 0.5 ? 0 : 1;
     teams[0][0].color = halfColors[left];
     teams[1][0].color = halfColors[1 - left];
   }
-  const colorSide = new Map();
-  teams.forEach((side, i) => side.forEach((e) => e.color && colorSide.set(e.color, i)));
+  const entries = teams.flatMap((side, si) => side.map((e) => ({ e, si })));
+  const colorCount = {};
+  for (const { e } of entries) if (e.color) colorCount[e.color] = (colorCount[e.color] || 0) + 1;
+  const ownerOf = (b) => {
+    const half = b.x + b.w / 2 < img.width / 2 ? 0 : 1;
+    if (oneVsOne) {
+      const left = teams[0][0].x == null || teams[0][0].x < 0.5 ? 0 : 1;
+      return entries[half === left ? 0 : 1];
+    }
+    if (b.color && colorCount[b.color] === 1) return entries.find(({ e }) => e.color === b.color);
+    return teams.length === 2 ? { e: null, si: half } : null;
+  };
+  const allowCache = new Map();
+  const allowedFor = (civId) => {
+    if (!civId || !avail?.[civId]) return null;
+    if (!allowCache.has(civId)) {
+      const ok = new Set(avail[civId]);
+      allowCache.set(civId, (t) => !t.req || t.req.some((r) => ok.has(r)));
+    }
+    return allowCache.get(civId);
+  };
+  const frames = [img];
+  for (const u of extras) {
+    try { frames.push(await decodeNative(u)); } catch {}
+  }
+  const slots = boxes.map((b) => ({ b, owner: ownerOf(b), votes: new Map(), counts: [] }));
+  const S = boxes[0].w;
+  for (const [fi, im] of frames.entries()) {
+    const bx = fi === 0 ? boxes : findBoxes(im);
+    for (const b of bx) {
+      const slot = fi === 0 ? slots[boxes.indexOf(b)] : slots.find((sl) => Math.abs(sl.b.x - b.x) < S / 2 && Math.abs(sl.b.y - b.y) < S / 2);
+      if (!slot) continue;
+      const c = classifyBox(im, b, templates, allowedFor(slot.owner?.e?.civ));
+      if (c && c.score >= 0.55) {
+        const v = slot.votes.get(c.unit) || { c, sum: 0, n: 0 };
+        v.sum += c.score; v.n++;
+        slot.votes.set(c.unit, v);
+      }
+      const n = readBoxCount(im, b, digits);
+      if (n != null) slot.counts.push(n);
+    }
+  }
   const armies = teams.map(() => ({}));
   let seen = 0;
-  for (const b of boxes) {
-    const c = classifyBox(img, b, templates);
-    if (!c || c.score < ARMY_MIN_SCORE || NON_MILITARY.has(c.cls)) continue;
-    const n = readCount(countGlyphs(img, b), digits) ?? 1;
-    const side = colorSide.get(b.color) ?? (teams.length === 2 ? (b.x + b.w / 2 < img.width / 2 ? 0 : 1) : null);
-    if (side == null) continue;
-    const a = armies[side];
-    a[c.cls] ??= { cls: c.cls, n: 0 };
-    a[c.cls].n += n;
+  for (const sl of slots) {
+    if (!sl.owner) continue;
+    const best = [...sl.votes.values()].sort((p, q) => q.sum - p.sum)[0];
+    if (!best) continue;
+    const avg = best.sum / best.n;
+    if (avg < ARMY_MIN_SCORE || NON_MILITARY.has(best.c.cls)) continue;
+    const freq = {};
+    for (const n of sl.counts) freq[n] = (freq[n] || 0) + 1;
+    const n = sl.counts.length ? +Object.entries(freq).sort((p, q) => q[1] - p[1] || q[0] - p[0])[0][0] : 1;
+    const a = armies[sl.owner.si];
+    a[best.c.unit] ??= { unit: best.c.unit, cls: best.c.cls, icon: best.c.icon, n: 0 };
+    a[best.c.unit].n += n || 1;
     seen++;
   }
   if (!seen) return [];
@@ -271,6 +332,64 @@ async function findPlayers(frame, teams) {
   return byDet;
 }
 
+async function bitmapDataUrl(bm) {
+  const c = new OffscreenCanvas(bm.width, bm.height);
+  c.getContext('2d').putImageData(new ImageData(bm.data, bm.width, bm.height), 0, 0);
+  const buf = new Uint8Array(await (await c.convertToBlob({ type: 'image/png' })).arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return `data:image/png;base64,${btoa(bin)}`;
+}
+
+const RAW_NAME = /^[A-Za-z0-9_.\-]{3,20}$/;
+
+async function findListNames(frame, teams) {
+  const entries = teams.flat();
+  const colors = [...new Set(entries.map((e) => e.color).filter(Boolean))];
+  if (!colors.length) return new Map();
+  const lines = colorTextLines(frame.native, colors).sort((a, b) => b.w - a.w).slice(0, 16);
+  if (!lines.length) return new Map();
+  const crops = [];
+  for (const [i, l] of lines.entries()) crops.push({ id: `L${i}`, mode: 'line', scale: 3, dataUrl: await bitmapDataUrl(lineBitmap(frame.native, l, l.color)) });
+  await ensureOffscreen();
+  const [names, res] = await Promise.all([
+    loadNames(),
+    Promise.race([chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', crops }), new Promise((r) => setTimeout(() => r(null), OCR_TIMEOUT_MS))]),
+  ]);
+  const byColor = new Map();
+  for (const r of res?.results || []) {
+    const line = lines[+r.id.slice(1)];
+    const parsed = r.text && parseListName(r.text);
+    if (!line || !parsed) continue;
+    const m = names.length ? matchToken(parsed.name, names) : null;
+    let found = null;
+    if (m) found = { name: m.player.name, elo: m.player.elo ?? parsed.elo, score: 10 + m.player.n.length - m.dist * 3 };
+    else {
+      const core = aliasCore(parsed.name).replace(/[^A-Za-z0-9_.\-]/g, '');
+      if (RAW_NAME.test(core) && r.conf >= 70) found = { name: core, elo: parsed.elo, score: r.conf / 20 };
+    }
+    if (!found) continue;
+    const prev = byColor.get(line.color);
+    if (!prev || found.score > prev.score) byColor.set(line.color, found);
+  }
+  const out = new Map();
+  const counts = {};
+  for (const e of entries) if (e.color) counts[e.color] = (counts[e.color] || 0) + 1;
+  entries.forEach((e, k) => {
+    const f = e.color && counts[e.color] === 1 ? byColor.get(e.color) : null;
+    if (f) out.set(k, f);
+  });
+  return out;
+}
+
+async function applyListNames(frame, teams) {
+  const found = await findListNames(frame, teams).catch((e) => (console.warn('aoe2ov list names:', e), new Map()));
+  teams.flat().forEach((e, k) => {
+    const f = found.get(k);
+    if (f) e.player = { name: f.name, elo: f.elo ?? null };
+  });
+}
+
 function unchanged(known, again) {
   const hits = again.filter(Boolean);
   return hits.length >= Math.ceil(known.length / 2) && again.every((r, i) => !r || r.civ === known[i].civ);
@@ -391,7 +510,7 @@ async function findTeamsByText(frame, civs) {
   );
 }
 
-async function analyze(tabKey, dataUrl, force) {
+async function analyze(tabKey, dataUrl, force, extra = []) {
   const times = {};
   let t = performance.now();
   const lap = (k) => { const n = performance.now(); times[k] = Math.round(n - t); t = n; };
@@ -403,7 +522,7 @@ async function analyze(tabKey, dataUrl, force) {
   if (prev && !force && prev.mode !== 'text' && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
     lap('recheck');
     const data = await loadMatchups();
-    const armies = await findArmies(frame, prev.teams).catch((e) => (console.warn('aoe2ov army:', e), null));
+    const armies = await findArmies(frame, prev.teams, civs, extra).catch((e) => (console.warn('aoe2ov army:', e), null));
     return { status: 'same', armies, teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs, prev.map), civs, times };
   }
   let found = findTeams(frame, templates, prev?.size, 'top');
@@ -416,7 +535,8 @@ async function analyze(tabKey, dataUrl, force) {
       const map = await findMap(frame).catch(() => null);
       lap('map');
       await chrome.storage.session.set({ [tabKey]: { mode: 'text', dets: [], teams: textTeams, map } });
-      const armies = await findArmies(frame, textTeams).catch(() => null);
+      const armies = await findArmies(frame, textTeams, civs, extra).catch(() => null);
+      await applyListNames(frame, textTeams);
       const data = await loadMatchups();
       return { status: prev ? 'changed' : 'found', armies, teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs, map), civs, times };
     }
@@ -442,8 +562,10 @@ async function analyze(tabKey, dataUrl, force) {
     })
   );
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
-  const armies = await findArmies(frame, teams).catch((e) => (console.warn('aoe2ov army:', e), null));
+  const armies = await findArmies(frame, teams, civs, extra).catch((e) => (console.warn('aoe2ov army:', e), null));
   lap('army');
+  await applyListNames(frame, teams);
+  lap('names');
   await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
   const data = await loadMatchups();
   return { status: prev ? 'changed' : 'found', armies, teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };
@@ -489,7 +611,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return false;
   }
   if (msg?.type === 'badge' && sender.tab?.id != null) {
-    flashBadge(sender.tab.id, msg.state);
+    if (msg.state === 'scanning') startScanIndicator(sender.tab.id);
+    else flashBadge(sender.tab.id, msg.state);
     return false;
   }
   if (msg?.type !== 'frame') return false;
@@ -503,7 +626,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   const t0 = performance.now();
   if (tabId != null) startScanIndicator(tabId);
   let state = 'error';
-  analyze(key, msg.dataUrl, msg.force)
+  analyze(key, msg.dataUrl, msg.force, Array.isArray(msg.extra) ? msg.extra.slice(0, 4) : [])
     .then((r) => {
       state = r.status;
       reply({ ...r, ms: Math.round(performance.now() - t0) });

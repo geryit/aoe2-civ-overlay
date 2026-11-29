@@ -34,6 +34,7 @@ export function findBoxes(img, { yMax = 0.32 } = {}) {
         r += data[p]; g += data[p + 1]; bl += data[p + 2]; n++;
       }
     const m = Math.max(r, g, bl) || 1;
+    b.rgb = n ? [r / n, g / n, bl / n] : null;
     return hueName((r * 255) / m, (g * 255) / m, (bl * 255) / m);
   };
   const colFrac = (x, y0, y1, c) => {
@@ -172,9 +173,10 @@ export function findBoxes(img, { yMax = 0.32 } = {}) {
         const x = Math.round(x0 + k * P);
         if (slots.has(k)) {
           const e = c[ks.indexOf(k)];
-          res.push({ x, y, w: S, h: S, color: colorOf(e.b), real: true });
+          res.push({ x, y, w: S, h: S, color: colorOf(e.b), rgb: e.b.rgb, real: true });
         } else if (looksBox(x, y, hue0)) {
-          res.push({ x, y, w: S, h: S, color: colorOf({ x, y, w: S, h: S, hue: hue0 }) });
+          const nb = { x, y, w: S, h: S, hue: hue0 };
+          res.push({ x, y, w: S, h: S, color: colorOf(nb), rgb: nb.rgb });
         }
       }
     }
@@ -189,22 +191,24 @@ export const VEC_N = 24;
 
 const masked = (x, y) => (y < VEC_N * 0.38 && x < VEC_N * 0.32) || (y > VEC_N * 0.58 && x > VEC_N * 0.4);
 
-export function boxVector(img, b) {
-  const { width: W, data } = img;
+export const VEC_INSET = 1;
+
+export function rgbaVector(data, W, H, x0b, y0b, w, h) {
   const v = [];
   for (let gy = 0; gy < VEC_N; gy++)
     for (let gx = 0; gx < VEC_N; gx++) {
       if (masked(gx, gy)) continue;
-      const x0 = b.x + (gx * b.w) / VEC_N, x1 = b.x + ((gx + 1) * b.w) / VEC_N;
-      const y0 = b.y + (gy * b.h) / VEC_N, y1 = b.y + ((gy + 1) * b.h) / VEC_N;
+      const x0 = x0b + (gx * w) / VEC_N, x1 = x0b + ((gx + 1) * w) / VEC_N;
+      const y0 = y0b + (gy * h) / VEC_N, y1 = y0b + ((gy + 1) * h) / VEC_N;
       let s = 0, n = 0;
       for (let y = Math.floor(y0); y < Math.ceil(y1); y++)
         for (let x = Math.floor(x0); x < Math.ceil(x1); x++) {
+          if (x < 0 || y < 0 || x >= W || y >= H) continue;
           const p = (y * W + x) * 4;
-          s += 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+          s += Math.max(data[p], data[p + 1], data[p + 2]);
           n++;
         }
-      v.push(s / n);
+      v.push(n ? s / n : 0);
     }
   const m = v.reduce((a, c) => a + c, 0) / v.length;
   let norm = 0;
@@ -213,21 +217,41 @@ export function boxVector(img, b) {
   return Float32Array.from(v, (a) => a / norm);
 }
 
+export function boxVector(img, b) {
+  return rgbaVector(img.data, img.width, img.height, b.x + VEC_INSET, b.y + VEC_INSET, b.w - 2 * VEC_INSET, b.h - 2 * VEC_INSET);
+}
+
 export function prepareArmy(index, buffer) {
   const all = new Float32Array(buffer);
   const len = all.length / index.length;
   return index.map((t, i) => ({ ...t, v: all.subarray(i * len, (i + 1) * len) }));
 }
 
-export function classifyBox(img, box, templates) {
-  const v = boxVector(img, box);
-  let best = null, score = -1;
+const SHIFTS = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [-1, 1], [1, -1]];
+
+export function classifyBox(img, box, templates, allowed = null, k = 5) {
+  const vecs = SHIFTS.map(([dx, dy]) => boxVector(img, { ...box, x: box.x + dx, y: box.y + dy }));
+  const top = [];
   for (const t of templates) {
-    let s = 0;
-    for (let i = 0; i < v.length; i++) s += v[i] * t.v[i];
-    if (s > score) { score = s; best = t; }
+    if (allowed && !allowed(t)) continue;
+    let best = -1;
+    for (const v of vecs) {
+      let s2 = 0;
+      for (let i = 0; i < v.length; i++) s2 += v[i] * t.v[i];
+      if (s2 > best) best = s2;
+    }
+    if (top.length < k || best > top[top.length - 1].s) {
+      top.push({ t, s: best });
+      top.sort((p, q) => q.s - p.s);
+      if (top.length > k) top.pop();
+    }
   }
-  return best ? { cls: best.cls, score } : null;
+  if (!top.length) return null;
+  const votes = new Map();
+  for (const { t, s: sc } of top) if (sc >= top[0].s - 0.08) votes.set(t.unit, (votes.get(t.unit) || 0) + sc);
+  const [unit] = [...votes.entries()].sort((p, q) => q[1] - p[1])[0];
+  const best = top.find((x) => x.t.unit === unit);
+  return { unit, cls: best.t.cls, icon: best.t.icon, score: best.s };
 }
 
 export const DIG_W = 7, DIG_H = 11;
@@ -259,15 +283,15 @@ function holes(set, rw, x0, y0, gw, gh) {
   return count;
 }
 
-export function countGlyphs(img, b) {
+export function countGlyphs(img, b, thr = 175) {
   const { width: W, data } = img;
   const rx = Math.round(b.x + 0.25 * b.w), ry = Math.round(b.y + 0.4 * b.h);
-  const rw = Math.min(W - rx, Math.round(0.78 * b.w)), rh = Math.round(0.64 * b.h);
+  const rw = Math.min(W - rx, Math.round(0.9 * b.w)), rh = Math.min(img.height - ry, Math.round(0.75 * b.h));
   const on = new Uint8Array(rw * rh);
   for (let y = 0; y < rh; y++)
     for (let x = 0; x < rw; x++) {
       const p = ((ry + y) * W + rx + x) * 4;
-      on[y * rw + x] = Math.min(data[p], data[p + 1], data[p + 2]) > 175 ? 1 : 0;
+      on[y * rw + x] = Math.min(data[p], data[p + 1], data[p + 2]) > thr ? 1 : 0;
     }
   const seen = new Uint8Array(rw * rh);
   const glyphs = [];
@@ -288,7 +312,7 @@ export function countGlyphs(img, b) {
       }
     }
     const gh = y1 - y0 + 1, gw = x1 - x0 + 1;
-    if (gh < 0.27 * b.h || gh > 0.5 * b.h || gw > 0.32 * b.h || y1 < rh - 0.22 * b.h || pix.length < gh * 1.2) continue;
+    if (gh < 0.27 * b.h || gh > 0.5 * b.h || gw > 0.32 * b.h || y1 < 0.45 * b.h || pix.length < gh * 1.2) continue;
     const set = new Set(pix);
     const bm = new Float32Array(DIG_W * DIG_H);
     for (let gy = 0; gy < DIG_H; gy++)
@@ -298,11 +322,29 @@ export function countGlyphs(img, b) {
           for (let x = Math.floor(x0 + (gx * gw) / DIG_W); x < Math.ceil(x0 + ((gx + 1) * gw) / DIG_W); x++) { n++; if (set.has(y * rw + x)) c++; }
         bm[gy * DIG_W + gx] = n ? c / n : 0;
       }
-    glyphs.push({ x: x0, w: gw, h: gh, aspect: gw / gh, bm, holes: holes(set, rw, x0, y0, gw, gh) });
+    glyphs.push({ x: x0, w: gw, h: gh, y1, aspect: gw / gh, bm, holes: holes(set, rw, x0, y0, gw, gh) });
   }
   glyphs.sort((a, b2) => a.x - b2.x);
   const lineH = Math.max(0, ...glyphs.map((g) => g.h));
-  return glyphs.filter((g) => g.h >= lineH * 0.8);
+  const base = Math.max(0, ...glyphs.map((g) => g.y1));
+  const tall = glyphs.filter((g) => g.h >= lineH * 0.8 && base - g.y1 <= 0.12 * b.h);
+  const run = tall.length ? [tall[tall.length - 1]] : [];
+  for (let i = tall.length - 2; i >= 0; i--) {
+    if (run[0].x - (tall[i].x + tall[i].w) > lineH * 0.5) break;
+    run.unshift(tall[i]);
+  }
+  return run;
+}
+
+export function readBoxCount(img, b, digits) {
+  const votes = new Map();
+  for (const thr of [140, 160, 175, 205]) {
+    const n = readCount(countGlyphs(img, b, thr), digits);
+    if (n != null) votes.set(n, (votes.get(n) || 0) + 1);
+  }
+  let best = null, bv = 0;
+  for (const [n, v] of votes) if (v > bv || (v === bv && String(n).length > String(best).length)) { best = n; bv = v; }
+  return best;
 }
 
 export function readCount(glyphs, digits) {

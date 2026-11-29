@@ -14,9 +14,9 @@ export function hueName(r, g, b) {
   const d = max - min;
   let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
   h = (h * 60 + 360) % 360;
-  if (h < 14 || h >= 335) return 'red';
-  if (h < 38) return 'orange';
-  if (h < 68) return 'yellow';
+  if (h < 20 || h >= 335) return 'red';
+  if (h < 37) return 'orange';
+  if (h < 70) return 'yellow';
   if (h < 165) return 'green';
   if (h < 200) return 'cyan';
   if (h < 262) return 'blue';

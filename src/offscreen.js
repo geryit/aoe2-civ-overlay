@@ -54,10 +54,38 @@ async function variants(dataUrl, SCALE) {
   return out;
 }
 
+async function scaled(dataUrl, SCALE) {
+  const img = await createImageBitmap(await (await fetch(dataUrl)).blob());
+  const canvas = document.createElement('canvas');
+  canvas.width = img.width * SCALE;
+  canvas.height = img.height * SCALE;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/png');
+}
+
+async function ocrLines(w, crops) {
+  const out = [];
+  await w.setParameters({ tessedit_pageseg_mode: '7' });
+  try {
+    for (const crop of crops) {
+      const { data } = await w.recognize(await scaled(crop.dataUrl, crop.scale || 3));
+      out.push({ id: crop.id, text: (data.text || '').trim(), conf: data.confidence ?? 0 });
+    }
+  } finally {
+    await w.setParameters({ tessedit_pageseg_mode: '11' });
+  }
+  return out;
+}
+
 async function ocr(crops) {
   const w = await getWorker();
   const results = [];
+  const lineCrops = crops.filter((c) => c.mode === 'line');
+  if (lineCrops.length) results.push(...(await ocrLines(w, lineCrops)));
   for (const crop of crops) {
+    if (crop.mode === 'line') continue;
     const words = [];
     const lines = [];
     const SCALE = crop.scale || DEFAULT_SCALE;

@@ -212,7 +212,7 @@
   }
 
   const ARMY_CLASSES = {
-    archer: ['Archers', 90], skirm: ['Skirmishers', 21], cavalry: ['Knights', 49], lightcav: ['Light cav', 91],
+    archer: ['Archers', 90], skirm: ['Skirmishers', 21], cavalry: ['Knights', 49], lightcav: ['Light cav', 91], cavarcher: ['Cav archers', 71], camel: ['Camels', 79], eagle: ['Eagles', 12], gunpowder: ['Hand cannons', 22],
     infantry: ['Infantry', 72], spear: ['Spearmen', 104], siege: ['Siege', 101], monk: ['Monks', 292],
     elephant: ['Elephants', 228], ship: ['Warships', 25],
   };
@@ -221,13 +221,13 @@
     const army = res?.armies?.[1 - side];
     const me = civs[entry.civ];
     if (!army?.length || !me) return null;
-    const top = army.filter((u) => ARMY_CLASSES[u.cls]).slice(0, 3);
+    const top = army.filter((u) => u.icon != null || ARMY_CLASSES[u.cls]).slice(0, 3);
     if (!top.length) return null;
     const picks = countersVsArmy(me, army);
     const icon = (id, title) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${id}.png`), alt: title, title });
     return el('div', { class: 'aoe2ov-line aoe2ov-army' }, [
       el('span', { class: 'aoe2ov-vslabel', text: 'Enemy' }),
-      ...top.map((u) => el('span', { class: 'aoe2ov-au' }, [icon(ARMY_CLASSES[u.cls][1], `Enemy army: ${u.n} ${ARMY_CLASSES[u.cls][0].toLowerCase()}`), el('b', { text: String(u.n) })])),
+      ...top.map((u) => el('span', { class: 'aoe2ov-au' }, [icon(u.icon ?? ARMY_CLASSES[u.cls][1], `Enemy army: ${u.n} ${u.unit || ARMY_CLASSES[u.cls][0].toLowerCase()}`), el('b', { text: String(u.n) })])),
       picks.length && el('span', { class: 'aoe2ov-arrow', text: '\u2192' }),
       ...picks.map((u) => icon(u.icon, `Make ${u.name}`)),
     ]);
@@ -337,9 +337,17 @@
     }
     scanning = true;
     root?.classList.add('aoe2ov-scanning');
+    chrome.runtime.sendMessage({ type: 'badge', state: 'scanning' }).catch(() => {});
+    const extra = [];
+    if (!v.paused) {
+      for (let i = 0; i < 2; i++) {
+        await new Promise((r) => setTimeout(r, 400));
+        try { extra.push(grabFrame(v)); } catch {}
+      }
+    }
     let res;
     try {
-      res = await chrome.runtime.sendMessage({ type: 'frame', dataUrl, videoId: key, force });
+      res = await chrome.runtime.sendMessage({ type: 'frame', dataUrl, extra, videoId: key, force });
     } catch {
       return;
     } finally {
