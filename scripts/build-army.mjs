@@ -32,9 +32,9 @@ const BASE = {
   'Capped Ram': 'siege', 'Siege Ram': 'siege', 'Siege Tower': 'siege', 'Trebuchet (Packed)': 'siege', Trebuchet: 'siege', 'Traction Trebuchet': 'siege',
   'Mounted Trebuchet': 'siege', 'Bombard Cannon': 'siege', Petard: 'siege', Houfnice: 'siege', 'Organ Gun': 'siege', 'Rocket Cart': 'siege',
   'Heavy Rocket Cart': 'siege', 'Hussite Wagon': 'siege', 'War Chariot': 'cavarcher',
-  Galley: 'ship', 'War Galley': 'ship', Galleon: 'ship', 'Fire Galley': 'ship', 'Fire Ship': 'ship', 'Fast Fire Ship': 'ship', 'Demolition Raft': 'ship',
-  'Demolition Ship': 'ship', 'Heavy Demolition Ship': 'ship', 'Cannon Galleon': 'ship', Longship: 'ship', 'Turtle Ship': 'ship', Caravel: 'ship',
-  Carrack: 'ship', Dromon: 'ship', 'Lou Chuan': 'ship', 'Dragon Ship': 'ship', Hulk: 'ship', 'War Hulk': 'ship', 'Catapult Galleon': 'ship', Thirisadai: 'ship',
+  Galley: 'ship', 'War Galley': 'ship', Galleon: 'ship', 'Fire Galley': 'fireship', 'Fire Ship': 'fireship', 'Fast Fire Ship': 'fireship', 'Demolition Raft': 'demoship',
+  'Demolition Ship': 'demoship', 'Heavy Demolition Ship': 'demoship', 'Cannon Galleon': 'cannonship', Longship: 'ship', 'Turtle Ship': 'ship', Caravel: 'ship',
+  Carrack: 'ship', Dromon: 'cannonship', 'Lou Chuan': 'ship', 'Dragon Ship': 'ship', Hulk: 'ship', 'War Hulk': 'ship', 'Catapult Galleon': 'cannonship', Thirisadai: 'ship',
   tech: 'tech', unknown: 'unknown',
 };
 const clsOf = (name) => BASE[name] ?? BASE[name.replace(/^(Elite|Heavy) /, '')] ?? 'infantry';

@@ -71,6 +71,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -152,6 +164,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "War Galley",
+    "icon": 25
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -234,6 +258,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -338,6 +374,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -441,6 +489,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -528,6 +588,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -613,6 +685,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -714,6 +798,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -808,6 +904,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -911,6 +1019,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1001,6 +1121,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1090,6 +1222,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1184,6 +1328,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -1269,6 +1425,14 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
    }
   },
   "uniqueTechs": [
@@ -1362,6 +1526,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1458,6 +1634,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -1555,6 +1743,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1648,6 +1848,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -1747,6 +1959,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1844,6 +2068,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -1944,6 +2180,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2028,6 +2276,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -2104,6 +2364,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2206,6 +2478,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2298,6 +2582,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2384,6 +2680,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -2474,6 +2782,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "War Galley",
+    "icon": 25
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2567,6 +2887,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2664,6 +2996,14 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
    }
   },
   "uniqueTechs": [
@@ -2764,6 +3104,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2851,6 +3203,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -2943,6 +3307,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -3043,6 +3419,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "War Galley",
+    "icon": 25
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -3126,6 +3514,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -3205,6 +3605,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -3296,6 +3708,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -3379,6 +3803,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -3479,6 +3915,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -3576,6 +4024,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -3677,6 +4137,14 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
    }
   },
   "uniqueTechs": [
@@ -3766,6 +4234,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -3863,6 +4343,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -3952,6 +4444,14 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
    }
   },
   "uniqueTechs": [
@@ -4037,6 +4537,18 @@
    "ram": {
     "name": "Siege Ram",
     "icon": 73
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -4127,6 +4639,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -4217,6 +4741,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -4315,6 +4851,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -4417,6 +4965,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -4511,6 +5071,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -4592,6 +5164,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -4680,6 +5264,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -4768,6 +5364,14 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
    }
   },
   "uniqueTechs": [
@@ -4864,6 +5468,18 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [
@@ -4951,6 +5567,14 @@
    "treb": {
     "name": "Trebuchet",
     "icon": 29
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fire Ship",
+    "icon": 86
    }
   },
   "uniqueTechs": [
@@ -5039,6 +5663,18 @@
    "ram": {
     "name": "Siege Ram",
     "icon": 73
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Demolition Ship",
+    "icon": 84
    }
   },
   "uniqueTechs": [
@@ -5124,6 +5760,18 @@
    "scorpion": {
     "name": "Heavy Scorpion",
     "icon": 89
+   },
+   "galley": {
+    "name": "Galleon",
+    "icon": 60
+   },
+   "fire": {
+    "name": "Fast Fire Ship",
+    "icon": 85
+   },
+   "demo": {
+    "name": "Heavy Demolition Ship",
+    "icon": 83
    }
   },
   "uniqueTechs": [

@@ -1,9 +1,9 @@
 import { hueName } from './colors.js';
 
-function borderHue(d, p) {
+function borderHue(d, p, minV = 90, minS = 0.4) {
   const r = d[p], g = d[p + 1], b = d[p + 2];
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
-  if (max < 90 || (max - min) / max < 0.4) return null;
+  if (max < minV || (max - min) / max < minS) return null;
   const dd = max - min;
   const h = max === r ? ((g - b) / dd) % 6 : max === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
   return (h * 60 + 360) % 360;
@@ -11,7 +11,7 @@ function borderHue(d, p) {
 
 const near = (a, b) => a != null && b != null && Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) < 28;
 
-export function findBoxes(img, { yMax = 0.32 } = {}) {
+export function findBoxes(img, { yMax = 0.32, minV = 90, minS = 0.4 } = {}) {
   const { width: W, height: H, data } = img;
   const Lmin = Math.round(0.025 * H), Lmax = Math.round(0.038 * H);
   const Y = Math.min(H, Math.round(yMax * H));
@@ -19,7 +19,7 @@ export function findBoxes(img, { yMax = 0.32 } = {}) {
     const p = (y * W + x) * 4;
     return Math.max(data[p], data[p + 1], data[p + 2]) < 60;
   };
-  const hue = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? null : borderHue(data, (y * W + x) * 4));
+  const hue = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? null : borderHue(data, (y * W + x) * 4, minV, minS));
   const rowFrac = (y, x0, x1, c) => {
     let n = 0;
     for (let x = x0; x <= x1; x++) if (near(hue(x, y), c)) n++;
@@ -230,6 +230,13 @@ export function prepareArmy(index, buffer) {
 const SHIFTS = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-2, 0], [2, 0], [0, -2], [0, 2], [-1, -1], [1, 1], [-1, 1], [1, -1]];
 
 export function classifyBox(img, box, templates, allowed = null, k = 5) {
+  const r = classifyOnce(img, box, templates, allowed, k);
+  if (!allowed || (r && r.score >= 0.9)) return r;
+  const free = classifyOnce(img, box, templates, null, k);
+  return free && free.score >= 0.92 && (!r || free.score - r.score >= 0.1) ? { ...free, converted: true } : r;
+}
+
+function classifyOnce(img, box, templates, allowed, k) {
   const vecs = SHIFTS.map(([dx, dy]) => boxVector(img, { ...box, x: box.x + dx, y: box.y + dy }));
   const top = [];
   for (const t of templates) {
@@ -338,7 +345,7 @@ export function countGlyphs(img, b, thr = 175) {
 
 export function readBoxCount(img, b, digits) {
   const votes = new Map();
-  for (const thr of [140, 160, 175, 205]) {
+  for (const thr of [110, 125, 140, 160, 175, 205]) {
     const n = readCount(countGlyphs(img, b, thr), digits);
     if (n != null) votes.set(n, (votes.get(n) || 0) + 1);
   }

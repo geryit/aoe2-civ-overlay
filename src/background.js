@@ -52,7 +52,8 @@ function loadArmy() {
   return armyPromise;
 }
 
-const ARMY_MIN_SCORE = 0.8;
+const ARMY_MIN_SCORE = 0.78;
+const LOOSE = { minV: 75, minS: 0.36 };
 const NON_MILITARY = new Set(['villager', 'fishing', 'trade', 'tech', 'unknown', 'transport']);
 
 async function decodeNative(dataUrl) {
@@ -79,24 +80,40 @@ function sideColors(boxes, W) {
 async function findArmies(frame, teams, civs, extras = []) {
   const { templates, digits, avail } = await loadArmy();
   const img = frame.native;
-  const boxes = findBoxes(img);
+  const allBoxes = (im) => {
+    const strict = findBoxes(im);
+    const loose = findBoxes(im, LOOSE).filter((b) => !strict.some((t) => Math.abs(t.x - b.x) < t.w / 2 && Math.abs(t.y - b.y) < t.h / 2) && readBoxCount(im, b, digits) != null);
+    return [...strict, ...loose.map((b) => ({ ...b, loose: true }))];
+  };
+  const boxes = allBoxes(img);
   if (!boxes.length) return null;
   const oneVsOne = teams.length === 2 && teams[0].length === 1 && teams[1].length === 1;
-  const halfColors = sideColors(boxes, img.width);
-  if (oneVsOne && halfColors[0] && halfColors[1] && halfColors[0] !== halfColors[1]) {
-    const left = teams[0][0].x == null || teams[0][0].x < 0.5 ? 0 : 1;
-    teams[0][0].color = halfColors[left];
-    teams[1][0].color = halfColors[1 - left];
+  const strictColors = sideColors(boxes.filter((b) => !b.loose), img.width);
+  const looseColors = sideColors(boxes.filter((b) => b.loose), img.width);
+  const halfColors = strictColors.map((c, i) => c ?? looseColors[i]);
+  let leftEntry = 0;
+  if (oneVsOne) {
+    const a = teams[0][0], b = teams[1][0], hc = halfColors;
+    let le = null;
+    if (hc[0] && hc[1] && hc[0] !== hc[1]) {
+      if (a.color === hc[0] && b.color === hc[1]) le = 0;
+      else if (a.color === hc[1] && b.color === hc[0]) le = 1;
+    }
+    if (le == null && a.x != null && b.x != null && (a.x < 0.5) !== (b.x < 0.5)) le = a.x < 0.5 ? 0 : 1;
+    if (le == null && hc[0] && (a.color === hc[0]) !== (b.color === hc[0])) le = a.color === hc[0] ? 0 : 1;
+    if (le == null && hc[1] && (a.color === hc[1]) !== (b.color === hc[1])) le = a.color === hc[1] ? 1 : 0;
+    leftEntry = le ?? 0;
+    if (hc[0] && hc[1] && hc[0] !== hc[1]) {
+      (leftEntry === 0 ? a : b).color = hc[0];
+      (leftEntry === 0 ? b : a).color = hc[1];
+    }
   }
   const entries = teams.flatMap((side, si) => side.map((e) => ({ e, si })));
   const colorCount = {};
   for (const { e } of entries) if (e.color) colorCount[e.color] = (colorCount[e.color] || 0) + 1;
   const ownerOf = (b) => {
     const half = b.x + b.w / 2 < img.width / 2 ? 0 : 1;
-    if (oneVsOne) {
-      const left = teams[0][0].x == null || teams[0][0].x < 0.5 ? 0 : 1;
-      return entries[half === left ? 0 : 1];
-    }
+    if (oneVsOne) return entries[half === 0 ? leftEntry : 1 - leftEntry];
     if (b.color && colorCount[b.color] === 1) return entries.find(({ e }) => e.color === b.color);
     return teams.length === 2 ? { e: null, si: half } : null;
   };
@@ -116,10 +133,11 @@ async function findArmies(frame, teams, civs, extras = []) {
   const slots = boxes.map((b) => ({ b, owner: ownerOf(b), votes: new Map(), counts: [] }));
   const S = boxes[0].w;
   for (const [fi, im] of frames.entries()) {
-    const bx = fi === 0 ? boxes : findBoxes(im);
-    for (const b of bx) {
-      const slot = fi === 0 ? slots[boxes.indexOf(b)] : slots.find((sl) => Math.abs(sl.b.x - b.x) < S / 2 && Math.abs(sl.b.y - b.y) < S / 2);
-      if (!slot) continue;
+    const bx = fi === 0 ? boxes : allBoxes(im);
+    const pairs = fi === 0
+      ? slots.map((slot) => [slot, slot.b])
+      : slots.map((slot) => [slot, bx.find((b) => Math.abs(slot.b.x - b.x) < S / 2 && Math.abs(slot.b.y - b.y) < S / 2)]).filter(([, b]) => b);
+    for (const [slot, b] of pairs) {
       const c = classifyBox(im, b, templates, allowedFor(slot.owner?.e?.civ));
       if (c && c.score >= 0.55) {
         const v = slot.votes.get(c.unit) || { c, sum: 0, n: 0 };
@@ -343,51 +361,69 @@ async function bitmapDataUrl(bm) {
 
 const RAW_NAME = /^[A-Za-z0-9_.\-]{3,20}$/;
 
-async function findListNames(frame, teams) {
-  const entries = teams.flat();
-  const colors = [...new Set(entries.map((e) => e.color).filter(Boolean))];
-  if (!colors.length) return new Map();
-  const lines = colorTextLines(frame.native, colors).sort((a, b) => b.w - a.w).slice(0, 16);
-  if (!lines.length) return new Map();
-  const crops = [];
-  for (const [i, l] of lines.entries()) crops.push({ id: `L${i}`, mode: 'line', scale: 3, dataUrl: await bitmapDataUrl(lineBitmap(frame.native, l, l.color)) });
-  await ensureOffscreen();
-  const [names, res] = await Promise.all([
-    loadNames(),
-    Promise.race([chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', crops }), new Promise((r) => setTimeout(() => r(null), OCR_TIMEOUT_MS))]),
-  ]);
-  const byColor = new Map();
-  for (const r of res?.results || []) {
-    const line = lines[+r.id.slice(1)];
-    const parsed = r.text && parseListName(r.text);
-    if (!line || !parsed) continue;
-    const m = names.length ? matchToken(parsed.name, names) : null;
-    let found = null;
-    if (m) found = { name: m.player.name, elo: m.player.elo ?? parsed.elo, score: 10 + m.player.n.length - m.dist * 3 };
-    else {
-      const core = aliasCore(parsed.name).replace(/[^A-Za-z0-9_.\-]/g, '');
-      if (RAW_NAME.test(core) && r.conf >= 70) found = { name: core, elo: parsed.elo, score: r.conf / 20 };
+const LIST_COLORS = ['blue', 'red', 'green', 'yellow', 'cyan', 'purple', 'orange'];
+
+async function listLines(frame) {
+  if (frame.listLines) return frame.listLines;
+  const lines = colorTextLines(frame.native, LIST_COLORS).sort((a, b) => b.w - a.w).slice(0, 9);
+  const out = [];
+  if (lines.length) {
+    const crops = [];
+    for (const [i, l] of lines.entries())
+      for (const mode of ['contrast', 'gray', 'bright']) crops.push({ id: `L${i}:${mode}`, mode: 'line', scale: 3, dataUrl: await bitmapDataUrl(lineBitmap(frame.native, l, l.color, 4, mode)) });
+    await ensureOffscreen();
+    const [names, res] = await Promise.all([
+      loadNames(),
+      Promise.race([chrome.runtime.sendMessage({ target: 'offscreen', type: 'ocr', crops }), new Promise((r) => setTimeout(() => r(null), OCR_TIMEOUT_MS))]),
+    ]);
+    const best = new Map();
+    for (const r of res?.results || []) {
+      const line = lines[+r.id.slice(1).split(':')[0]];
+      const parsed = r.text && parseListName(r.text);
+      if (!line || !parsed) continue;
+      const m = names.length ? matchToken(parsed.name, names) : null;
+      let found = null;
+      if (m) found = { name: m.player.name, elo: m.player.elo ?? parsed.elo, score: 10 + m.player.n.length - m.dist * 3 };
+      else {
+        const core = aliasCore(parsed.name).replace(/[^A-Za-z0-9_.\-]/g, '');
+        if (RAW_NAME.test(core) && r.conf >= 70) found = { name: core, elo: parsed.elo, score: r.conf / 20 };
+      }
+      const prev = best.get(line);
+      if (!prev || (found?.score ?? 0) > (prev.found?.score ?? 0)) best.set(line, { line, found });
     }
-    if (!found) continue;
-    const prev = byColor.get(line.color);
-    if (!prev || found.score > prev.score) byColor.set(line.color, found);
+    out.push(...best.values());
   }
-  const out = new Map();
-  const counts = {};
-  for (const e of entries) if (e.color) counts[e.color] = (counts[e.color] || 0) + 1;
-  entries.forEach((e, k) => {
-    const f = e.color && counts[e.color] === 1 ? byColor.get(e.color) : null;
-    if (f) out.set(k, f);
-  });
+  frame.listLines = out;
   return out;
 }
 
-async function applyListNames(frame, teams) {
-  const found = await findListNames(frame, teams).catch((e) => (console.warn('aoe2ov list names:', e), new Map()));
-  teams.flat().forEach((e, k) => {
-    const f = found.get(k);
+async function applyListNames(frame, teams, recolor = true) {
+  const lines = await listLines(frame).catch((e) => (console.warn('aoe2ov list names:', e), []));
+  if (!lines.length) return;
+  const W = frame.native.width, H = frame.native.height;
+  const entries = teams.flat();
+  const taken = new Set();
+  for (const e of entries) {
+    if (e.x == null || e.y == null) continue;
+    const ex = e.x * W, ey = e.y * H;
+    const hit = lines.find((pl) => pl.found && !taken.has(pl) && ey >= pl.line.y - pl.line.h * 0.8 && ey <= pl.line.y + pl.line.h * 1.8 && ex > pl.line.x + pl.line.w && ex < pl.line.x + pl.line.w + pl.line.h * 14);
+    if (!hit || (!recolor && e.color && e.color !== hit.line.color)) continue;
+    taken.add(hit);
+    e.color = hit.line.color;
+    e.player = { name: hit.found.name, elo: hit.found.elo ?? null };
+  }
+  const byColor = new Map();
+  for (const pl of lines) {
+    if (taken.has(pl) || !pl.found) continue;
+    const prev = byColor.get(pl.line.color);
+    if (!prev || pl.found.score > prev.score) byColor.set(pl.line.color, pl.found);
+  }
+  const counts = {};
+  for (const e of entries) if (e.color) counts[e.color] = (counts[e.color] || 0) + 1;
+  for (const e of entries) {
+    const f = e.color && counts[e.color] === 1 ? byColor.get(e.color) : null;
     if (f) e.player = { name: f.name, elo: f.elo ?? null };
-  });
+  }
 }
 
 function unchanged(known, again) {
@@ -503,6 +539,8 @@ async function findTeamsByText(frame, civs) {
       const p = assigned.get(`${si}:${fi}`);
       return {
         civ: f.civ,
+        x: +(f.x / W).toFixed(3),
+        y: +(f.y / H).toFixed(3),
         color: (p && colorOf(p.w)) ?? colorOf(f.w) ?? barColor(f.w) ?? null,
         player: p ? { name: p.m.player.name, elo: p.m.player.elo } : null,
       };
@@ -535,8 +573,9 @@ async function analyze(tabKey, dataUrl, force, extra = []) {
       const map = await findMap(frame).catch(() => null);
       lap('map');
       await chrome.storage.session.set({ [tabKey]: { mode: 'text', dets: [], teams: textTeams, map } });
-      const armies = await findArmies(frame, textTeams, civs, extra).catch(() => null);
       await applyListNames(frame, textTeams);
+      const armies = await findArmies(frame, textTeams, civs, extra).catch(() => null);
+      await applyListNames(frame, textTeams, false);
       const data = await loadMatchups();
       return { status: prev ? 'changed' : 'found', armies, teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs, map), civs, times };
     }
@@ -558,14 +597,14 @@ async function analyze(tabKey, dataUrl, force, extra = []) {
       const same = dets.filter((d) => d.civ === det.civ && (d.x < 0.5) === (det.x < 0.5));
       const found = players.get(k++) ?? null;
       const color = found?.color ?? emblemColor(frame.native, det, layout) ?? null;
-      return { civ: det.civ, x: +det.x.toFixed(3), color, player: found && { name: found.name, elo: found.elo } };
+      return { civ: det.civ, x: +det.x.toFixed(3), y: +det.y.toFixed(3), color, player: found && { name: found.name, elo: found.elo } };
     })
   );
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
-  const armies = await findArmies(frame, teams, civs, extra).catch((e) => (console.warn('aoe2ov army:', e), null));
-  lap('army');
   await applyListNames(frame, teams);
-  lap('names');
+  const armies = await findArmies(frame, teams, civs, extra).catch((e) => (console.warn('aoe2ov army:', e), null));
+  await applyListNames(frame, teams, false);
+  lap('army+names');
   await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
   const data = await loadMatchups();
   return { status: prev ? 'changed' : 'found', armies, teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };

@@ -31,6 +31,9 @@ const LINES = {
   scorpion: ['Heavy Scorpion', 'Scorpion'],
   ram: ['Siege Ram', 'Capped Ram'],
   treb: ['Trebuchet (Packed)'],
+  galley: ['Galleon', 'War Galley', 'Galley'],
+  fire: ['Fast Fire Ship', 'Fire Ship', 'Fire Galley'],
+  demo: ['Heavy Demolition Ship', 'Demolition Ship', 'Demolition Raft'],
 };
 const TYPE_THREATS = {
   Cavalry: 'cavalry', Camel: 'camel', Archer: 'archer', 'Foot Archer': 'archer', 'Cavalry Archer': 'cavarcher',

@@ -48,12 +48,22 @@
     eagle: ['champ', 'knight', 'hc'],
     skirm: ['knight', 'champ', 'lightcav'],
     spear: ['archer', 'champ', 'hc'],
-    ship: [],
+    ship: ['fire', 'galley'],
+    fireship: ['galley', 'demo'],
+    demoship: ['galley'],
+    cannonship: ['fire', 'demo', 'galley'],
   };
+
+  const MAIN_SHARE = 0.15;
+
+  function mainUnits(army) {
+    const total = army.reduce((a, u) => a + u.n, 0);
+    return army.filter((u, i) => i === 0 || u.n >= total * MAIN_SHARE);
+  }
 
   function countersVsArmy(me, army) {
     const score = {};
-    for (const u of army)
+    for (const u of mainUnits(army))
       (COUNTERS[u.cls] || []).forEach((line, i) => {
         if (me.counters?.[line]) score[line] = (score[line] || 0) + u.n * (3 - i);
       });
@@ -212,7 +222,7 @@
   }
 
   const ARMY_CLASSES = {
-    archer: ['Archers', 90], skirm: ['Skirmishers', 21], cavalry: ['Knights', 49], lightcav: ['Light cav', 91], cavarcher: ['Cav archers', 71], camel: ['Camels', 79], eagle: ['Eagles', 12], gunpowder: ['Hand cannons', 22],
+    fireship: ['Fire ships', 203], demoship: ['Demo ships', 202], cannonship: ['Cannon galleons', 109], archer: ['Archers', 90], skirm: ['Skirmishers', 21], cavalry: ['Knights', 49], lightcav: ['Light cav', 91], cavarcher: ['Cav archers', 71], camel: ['Camels', 79], eagle: ['Eagles', 12], gunpowder: ['Hand cannons', 22],
     infantry: ['Infantry', 72], spear: ['Spearmen', 104], siege: ['Siege', 101], monk: ['Monks', 292],
     elephant: ['Elephants', 228], ship: ['Warships', 25],
   };
@@ -221,7 +231,8 @@
     const army = res?.armies?.[1 - side];
     const me = civs[entry.civ];
     if (!army?.length || !me) return null;
-    const top = army.filter((u) => u.icon != null || ARMY_CLASSES[u.cls]).slice(0, 3);
+    const total = army.reduce((a, u) => a + u.n, 0);
+    const top = army.filter((u, i) => (u.icon != null || ARMY_CLASSES[u.cls]) && (i === 0 || u.n >= total * 0.1)).slice(0, 3);
     if (!top.length) return null;
     const picks = countersVsArmy(me, army);
     const icon = (id, title) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${id}.png`), alt: title, title });

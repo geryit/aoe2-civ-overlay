@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Civ Overlay for AoE2 Casts",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Click while watching an Age of Empires II cast on YouTube, Twitch or Kick to see each player's civ, units, counters and win rates.",
   "background": {
     "service_worker": "src/background.js",
