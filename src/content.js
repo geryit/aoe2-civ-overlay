@@ -89,7 +89,7 @@
 
   function bestCounter(me, army, age) {
     const units = mainUnits(army);
-    let best = null;
+    const picks = [];
     for (const [key, c] of Object.entries(me.counters || {})) {
       const tier = tierFor(c, age);
       if (!tier) continue;
@@ -101,9 +101,11 @@
         if ((WEAK[line] || []).includes(u.cls)) score -= u.n * 1.5;
       }
       if (c.as) score *= 1.1;
-      if (score > 0 && (!best || score > best.score)) best = { tier, score };
+      if (score > 0) picks.push({ tier, score });
     }
-    return best && { ...best.tier, vs: units };
+    const seen = new Set();
+    const top = picks.sort((a, b) => b.score - a.score).filter((p) => !seen.has(p.tier.name) && seen.add(p.tier.name)).slice(0, 2);
+    return top.length ? { units: top.map((p) => p.tier), vs: units } : null;
   }
 
   function countersVs(me, opp, age) {
@@ -266,8 +268,11 @@
     return el('div', { class: 'aoe2ov-line aoe2ov-army', title: `${ageNote}Best against the enemy army: ${vs}` }, [
       entry.age && el('img', { class: 'aoe2ov-age', src: chrome.runtime.getURL(`assets/ages/${AGE_ICONS[entry.age]}.png`), alt: AGE_NAMES[entry.age] }),
       el('span', { class: 'aoe2ov-vslabel', text: 'Should build' }),
-      el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${pick.icon}.png`), alt: pick.name }),
-      el('b', { class: 'aoe2ov-build', text: pick.name }),
+      ...pick.units.map((u, i) => el('span', { class: 'aoe2ov-pick' }, [
+        i > 0 && el('span', { class: 'aoe2ov-sep', text: '+' }),
+        el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name }),
+        el('b', { class: 'aoe2ov-build', text: u.name }),
+      ])),
     ]);
   }
 
