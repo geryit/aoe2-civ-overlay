@@ -2,6 +2,8 @@
 
 Chrome extension for Age of Empires II casts on YouTube, Twitch and Kick. Press **Scan** and it reads the civ emblems and player names from the game HUD, then shows for each team: civ (3-letter code), power spike (Rush / Mid / Late), the player in their color (tournament Elo on hover), and the unique units with their icons. Player names are matched against the official ranked 1v1 leaderboard (top 2,000, Elo on hover) and [aoe-elo.com](https://aoe-elo.com) tournament players.
 
+Demo video: https://youtu.be/2zmUXam-0pk
+
 ## Install
 
 1. `chrome://extensions` → enable **Developer mode**
