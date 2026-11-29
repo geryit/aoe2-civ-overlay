@@ -43,7 +43,8 @@ export function dominantColor(img, x0, y0, x1, y1, { minVotes = 10, minShare = 0
   return best && votes[best] >= minVotes && votes[best] >= minShare * total && votes[best] >= minTextShare * bright ? best : null;
 }
 
-export function emblemColor(img, det) {
+export function emblemColor(img, det, layout) {
   const s = det.size * img.height, cx = det.x * img.width, cy = det.y * img.height;
+  if (layout === 'column') return dominantColor(img, cx - 1.7 * s, cy - 0.45 * s, cx - 0.6 * s, cy + 0.45 * s);
   return dominantColor(img, cx - 1.7 * s, cy - 1.2 * s, cx - 0.6 * s, cy + 0.6 * s);
 }

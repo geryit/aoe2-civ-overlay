@@ -1,10 +1,13 @@
+const STOP_WORDS = new Set(['play', 'all', 'army', 'idle', 'eco', 'best', 'final', 'finals', 'grand', 'map', 'game', 'show', 'over', 'team', 'vit', 'oni', 'wood', 'food', 'gold', 'stone', 'live', 'castle', 'feudal', 'dark', 'imperial', 'age', 'paused', 'relics', 'score', 'military', 'economy']);
+
 export const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
 
 export function prepareNames(list) {
   const byNorm = new Map();
   for (const p of list) {
     const n = norm(p.key ?? p.name ?? '');
-    if (n.length < 3 || /^\d+$/.test(n)) continue;
+    if (n.length < 3 || /^\d+$/.test(n) || STOP_WORDS.has(n)) continue;
+    if (p.elo == null && n.length < 5) continue;
     const prev = byNorm.get(n);
     if (!prev || (p.elo || 0) > (prev.elo || 0)) byNorm.set(n, { name: p.name, elo: p.elo ?? null, n });
   }
@@ -27,19 +30,27 @@ function substringDistance(pattern, text) {
 }
 
 export function matchToken(token, names) {
-  const t = norm(token);
-  if (t.length < 3) return null;
+  const parts = token.split(/[|.\s:_\[\]]+/).map((x) => norm(x)).filter((x) => x.length >= 3);
+  const whole = norm(token);
+  const base = [whole, ...parts.slice(-1)];
+  const variants = [...new Set([...base, ...base.map((x) => x.replace(/\d+$/, ''))])].filter((x) => x.length >= 3);
+  if (!variants.length) return null;
   let best = null;
   for (const p of names) {
     const L = p.n.length;
-    let dist;
-    if (t === p.n) dist = 0;
-    else if (L >= 4 && t.includes(p.n)) dist = 0;
-    else if (L >= 6 && t.length >= L - 1) {
-      const allowed = L >= 9 ? 2 : 1;
-      dist = substringDistance(p.n, t);
-      if (dist > allowed) continue;
-    } else continue;
+    let dist = null;
+    for (const t of variants) {
+      let d = null;
+      if (t === p.n) d = 0;
+      else if (p.elo == null) d = null;
+      else if (L >= 4 && t.endsWith(p.n) && L / t.length >= 0.5) d = 0;
+      else if (L >= 6 && Math.abs(t.length - L) <= 1) {
+        const e = editDistance(p.n, t);
+        if (e <= (L >= 9 ? 2 : 1)) d = e;
+      }
+      if (d != null && (dist == null || d < dist)) dist = d;
+    }
+    if (dist == null) continue;
     const score = L - dist * 3;
     if (!best || score > best.score || (score === best.score && (p.elo || 0) > (best.player.elo || 0))) best = { player: p, dist, score };
   }

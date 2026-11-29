@@ -370,11 +370,12 @@ async function analyze(tabKey, dataUrl, force) {
   const map = await findMap(frame).catch(() => null);
   lap('map');
   let k = 0;
+  const layout = layoutOf(grouped);
   const teams = grouped.map((side) =>
     side.map((det) => {
       const same = dets.filter((d) => d.civ === det.civ && (d.x < 0.5) === (det.x < 0.5));
       const found = players.get(k++) ?? null;
-      const color = found?.color ?? emblemColor(frame.native, det) ?? same.map((d) => emblemColor(frame.native, d)).find(Boolean) ?? null;
+      const color = found?.color ?? emblemColor(frame.native, det, layout) ?? null;
       return { civ: det.civ, color, player: found && { name: found.name, elo: found.elo } };
     })
   );
