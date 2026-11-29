@@ -229,7 +229,7 @@ export function detect(frame, templates, opts = {}) {
   const kept = [];
   for (const r of results)
     if (!kept.some((k) => Math.abs(k.cx - r.cx) < Math.max(k.s, r.s) * 0.6 && Math.abs(k.cy - r.cy) < Math.max(k.s, r.s) * 0.6)) kept.push(r);
-  const base = alignFilter(kept);
+  const base = alignFilter(kept, opts.solo ?? SOLO_SCORE);
   return sweepLines(frame, templates, base).map((r) => toResult(r, W, H));
 }
 
@@ -287,13 +287,13 @@ function toResult(r, W, H) {
   return { civ: r.civ, score: +r.score.toFixed(3), margin: +r.margin.toFixed(3), x: r.cx / W, y: r.cy / H, size: r.s / H };
 }
 
-function alignFilter(dets) {
+function alignFilter(dets, solo = SOLO_SCORE) {
   const aligned = (a, b) => {
     if (a === b || Math.abs(a.s - b.s) > Math.max(a.s, b.s) * 0.25) return false;
     const tol = Math.max(a.s, b.s) * 0.35;
     return Math.abs(a.cy - b.cy) < tol || Math.abs(a.cx - b.cx) < tol;
   };
-  return dets.filter((d) => d.score >= SOLO_SCORE || dets.some((o) => o.score >= MIN_SCORE && aligned(d, o)));
+  return dets.filter((d) => d.score >= solo || dets.some((o) => o.score >= MIN_SCORE && aligned(d, o)));
 }
 
 export function recheck(frame, templates, known) {
@@ -310,3 +310,17 @@ export function recheck(frame, templates, known) {
   });
 }
 
+
+export function mirrorDet(frame, templates, det, minScore = 0.6) {
+  const { width: W, height: H } = frame;
+  const s = Math.round(det.size * H);
+  const sizes = [s - 1, s, s + 1];
+  const cx = (1 - det.x) * W, cy = det.y * H;
+  let best = null;
+  for (let dy = -3; dy <= 3; dy++)
+    for (let dx = -4; dx <= 4; dx++) {
+      const r = bestCivAt(frame, templates, sizes, cx + dx, cy + dy);
+      if (r && (!best || r.score > best.score)) best = r;
+    }
+  return best && best.score >= minScore ? toResult(best, W, H) : null;
+}

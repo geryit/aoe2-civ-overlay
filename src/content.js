@@ -284,7 +284,7 @@
   }
 
   function rescanButton() {
-    const b = el('button', { class: 'aoe2ov-rescan', title: 'Rescan (Alt+S)', 'aria-label': 'Rescan', text: '\u21bb' });
+    const b = el('button', { class: 'aoe2ov-rescan', title: 'Rescan (Alt+S)', text: '\u21bb Rescan' });
     b.addEventListener('mousedown', (e) => e.stopPropagation());
     b.addEventListener('click', (e) => {
       e.stopPropagation();

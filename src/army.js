@@ -27,7 +27,7 @@ export function findBoxes(img, { yMax = 0.32 } = {}) {
   };
   const colorOf = (b) => {
     let r = 0, g = 0, bl = 0, n = 0;
-    for (const yy of [b.y - 2, b.y + b.h + 1])
+    for (const yy of [b.y - 2, b.y - 1, b.y, b.y + b.h - 1, b.y + b.h, b.y + b.h + 1])
       for (let x = b.x; x < b.x + b.w; x++) {
         if (!near(hue(x, yy), b.hue)) continue;
         const p = (yy * W + x) * 4;
@@ -42,53 +42,75 @@ export function findBoxes(img, { yMax = 0.32 } = {}) {
     return n / (y1 - y0 + 1);
   };
   const verify = (x, y, w, h, c) => {
-    if (x < 5 || y < 5 || x + w + 3 >= W || y + h + 3 >= H) return null;
-    const edge = (f, ks) => {
-      let k0 = null, best = 0, kb = ks[0];
-      for (const k of ks) {
-        const v = f(k);
-        if (v > best) { best = v; kb = k; }
-        if (k0 == null && v >= 0.7) k0 = k;
+    if (x < 8 || y < 6 || x + w + 6 >= W || y + h + 6 >= H) return null;
+    const cands = (f, ks) => ks.map((k) => ({ at: k, v: f(k) })).filter((e) => e.v >= 0.6);
+    const rows = (ks) => cands((yy) => rowFrac(yy, x + 2, x + w - 3, c), ks);
+    const cols = (ks, y0, y1) => cands((xx) => colFrac(xx, y0, y1, c), ks);
+    const range = (a, b2) => Array.from({ length: Math.abs(b2 - a) + 1 }, (_, i) => (a < b2 ? a + i : a - i));
+    const T = rows(range(y - 1, y - 6)), B = rows(range(y + h - 3, y + h + 4));
+    let best = null;
+    const tops = T.length ? T : [null], bots = B.length ? B : [null];
+    for (const t of tops) for (const bo of bots) {
+      if (!t && !bo) continue;
+      const y0 = t ? t.at + 1 : null, y1 = bo ? bo.at : null;
+      const hh = y0 != null && y1 != null ? y1 - y0 : null;
+      if (hh != null && (hh < Lmin || hh > Lmax + 2)) continue;
+      const cy0 = y0 ?? y1 - w, cy1 = y1 ?? y0 + w;
+      const L = cols(range(x - 1, x - 7), cy0 + 2, cy1 - 3), R = cols(range(x + w - 3, x + w + 5), cy0 + 2, cy1 - 3);
+      for (const l of L.length ? L : [null]) for (const r of R.length ? R : [null]) {
+        const n = [t, bo, l, r].filter(Boolean);
+        if (n.length < 3) continue;
+        const x0 = l ? l.at + 1 : null, x1 = r ? r.at : null;
+        const ww = x0 != null && x1 != null ? x1 - x0 : null;
+        const side = ww ?? hh;
+        if (side < Lmin || side > Lmax + 2) continue;
+        const skew = ww != null && hh != null ? Math.abs(ww - hh) : 0;
+        if (skew > 0.12 * side) continue;
+        const score = n.length * 2 + n.reduce((a2, e) => a2 + e.v, 0) - skew * 0.15 - (ww ?? hh) * 0.06;
+        if (!best || score > best.score) best = { score, x0: x0 ?? x1 - side, y0: y0 ?? y1 - side, x1: x1 ?? x0 + side, y1: y1 ?? y0 + side, ev: [t?.v || 0, bo?.v || 0, l?.v || 0, r?.v || 0] };
       }
-      return { ok: best >= 0.7, at: k0 ?? kb, v: best };
-    };
-    const t = edge((yy) => rowFrac(yy, x, x + w - 1, c), [y - 1, y - 2, y - 3, y - 4]);
-    const bo = edge((yy) => rowFrac(yy, x, x + w - 1, c), [y + h, y + h + 1, y + h + 2, y + h - 1]);
-    const l = edge((xx) => colFrac(xx, y, y + h - 1, c), [x - 1, x - 2, x - 3]);
-    const r = edge((xx) => colFrac(xx, y, y + h - 1, c), [x + w, x + w + 1, x + w + 2, x + w - 1]);
-    if ([t, bo, l, r].filter((e) => e.ok).length < 3) return null;
-    let top = t.at + 1, bottom = bo.at, left = l.at + 1, right = r.at;
-    if (!t.ok) top = bottom - (right - left);
-    if (!bo.ok) bottom = top + (right - left);
-    if (!l.ok) left = right - (bottom - top);
-    if (!r.ok) right = left + (bottom - top);
-    const nw = right - left, nh = bottom - top;
-    if (nw < Lmin || Math.abs(nw - nh) > 0.12 * nw) return null;
+    }
+    if (!best) return null;
     let d = 0, n = 0;
-    for (let yy = top + 1; yy < bottom - 1; yy += 2) for (let xx = left + 1; xx < right - 1; xx += 2) { n++; if (dark(xx, yy)) d++; }
-    return d / n > 0.3 ? { x: left, y: top, w: nw, h: nh, hue: c } : null;
+    for (let yy = best.y0 + 1; yy < best.y1 - 1; yy += 2) for (let xx = best.x0 + 1; xx < best.x1 - 1; xx += 2) { n++; if (dark(xx, yy)) d++; }
+    return d / n > 0.3 ? { x: best.x0, y: best.y0, w: best.x1 - best.x0, h: best.y1 - best.y0, hue: c, ev: best.ev } : null;
   };
   const boxes = [];
-  for (let y = 2; y < Y; y++)
-    for (let x = 2; x < W - Lmin; x++) {
+  const tryBox = (x, e, y, c) => {
+    const w = e - x + 1;
+    if (w < Lmin || w > Lmax) return;
+    let bottom = -1;
+    for (let yb = y + Math.round(w * 0.8); yb <= Math.min(H - 1, y + Math.round(w * 1.25)) && bottom < 0; yb++)
+      if (rowFrac(yb, x, e, c) > 0.7) bottom = yb;
+    if (bottom > 0 && Math.abs(bottom - y - w) <= 0.15 * w) {
+      const v = verify(x, y, w, bottom - y, c);
+      if (v) boxes.push(v);
+    }
+  };
+  const topOk = (x0, x1, y, c) => {
+    let top = 0;
+    for (let k = 1; k <= 4; k++) top = Math.max(top, rowFrac(y - k, x0, x1, c));
+    return top >= 0.6;
+  };
+  const guess = Math.round(0.0315 * H);
+  for (let y = Math.round(0.035 * H); y < Y; y++)
+    for (let x = 3; x < W - 3; x++) {
       if (!dark(x, y)) continue;
       const c = hue(x - 1, y) ?? hue(x - 2, y) ?? hue(x - 3, y);
-      if (c == null) continue;
-      let top = 0;
-      for (let k = 1; k <= 4; k++) top = Math.max(top, rowFrac(y - k, x, x + Lmin - 1, c));
-      if (top < 0.6) continue;
-      const yr = y + 2;
-      let e = x, nd = 0;
-      while (e - x < Lmax + 2 && !(near(hue(e + 1, yr), c) && near(hue(e + 2, yr), c))) { e++; if (dark(e, yr)) nd++; }
-      const w = e - x + 1;
-      if (w < Lmin || w > Lmax || nd / w < 0.5) continue;
-      let bottom = -1;
-      for (let yb = y + Math.round(w * 0.8); yb <= Math.min(H - 1, y + Math.round(w * 1.25)) && bottom < 0; yb++)
-        if (rowFrac(yb, x, e, c) > 0.7) bottom = yb;
-      if (bottom > 0 && Math.abs(bottom - y - w) <= 0.15 * w) {
-        const v = verify(x, y, w, bottom - y, c);
-        if (v) boxes.push(v);
+      if (c != null && x < W - Lmin && topOk(x, x + Lmin - 1, y, c)) {
+        const yr = y + 2;
+        let e = x, nd = 0;
+        while (e - x < Lmax + 2 && !(near(hue(e + 1, yr), c) && near(hue(e + 2, yr), c))) { e++; if (dark(e, yr)) nd++; }
+        if (nd / (e - x + 1) >= 0.5) tryBox(x, e, y, c);
+        continue;
       }
+      const cr = hue(x + 1, y) ?? hue(x + 2, y) ?? hue(x + 3, y);
+      if (cr == null || x < Lmin || !topOk(x - Lmin + 1, x, y, cr)) continue;
+      const yr = y + 2;
+      let s0 = x;
+      while (x - s0 < Lmax + 2 && !(near(hue(s0 - 1, yr), cr) && near(hue(s0 - 2, yr), cr))) s0--;
+      if (x - s0 > Lmax) s0 = x - guess + 1;
+      tryBox(s0, x, y, cr);
     }
   const out = [];
   const has = (x, y, w) => out.some((o) => Math.abs(o.x - x) < w / 2 && Math.abs(o.y - y) < w / 2);
@@ -106,7 +128,61 @@ export function findBoxes(img, { yMax = 0.32 } = {}) {
         if (v && !has(v.x, v.y, v.w)) { queue.push(v); break; }
       }
   }
-  return out.map((b) => ({ x: b.x, y: b.y, w: b.w, h: b.h, color: colorOf(b) }));
+  const med = (a) => a.slice().sort((p, q) => p - q)[a.length >> 1];
+  if (!out.length) return [];
+  const S = Math.round(med(out.map((b) => (b.w + b.h) / 2)));
+  const kept = out.filter((b) => Math.abs(b.w - S) <= 0.2 * S && Math.abs(b.h - S) <= 0.2 * S);
+  const rowsOf = [];
+  for (const b of kept.sort((p, q) => p.y - q.y)) {
+    const r = rowsOf.find((r2) => Math.abs(r2[0].y - b.y) < S / 3);
+    if (r) r.push(b); else rowsOf.push([b]);
+  }
+  const looksBox = (x, y, c) => {
+    if (x < 3 || x + S + 3 >= W || y < 3 || y + S + 3 >= H) return false;
+    const t = Math.max(rowFrac(y - 1, x + 2, x + S - 3, c), rowFrac(y, x + 2, x + S - 3, c), rowFrac(y - 2, x + 2, x + S - 3, c));
+    const bo = Math.max(rowFrac(y + S - 1, x + 2, x + S - 3, c), rowFrac(y + S, x + 2, x + S - 3, c), rowFrac(y + S + 1, x + 2, x + S - 3, c));
+    if (t < 0.6 || bo < 0.6) return false;
+    let d = 0, n = 0;
+    for (let yy = y + 3; yy < y + S - 3; yy += 2) for (let xx = x + 3; xx < x + S - 3; xx += 2) { n++; if (dark(xx, yy)) d++; }
+    return d / n > 0.12;
+  };
+  const res = [];
+  for (const r of rowsOf) {
+    const y = Math.round(med(r.map((b) => b.y + b.h / 2)) - S / 2);
+    const xs = r.map((b) => ({ x: b.x + b.w / 2 - S / 2, b })).sort((p, q) => p.x - q.x);
+    const diffs = [];
+    for (let i = 1; i < xs.length; i++) {
+      const d = xs[i].x - xs[i - 1].x;
+      for (let k = 1; k <= 3; k++) if (d / k >= 1.05 * S && d / k <= 1.35 * S) { diffs.push(d / k); break; }
+    }
+    const P = diffs.length ? med(diffs) : Math.round(S * 1.17);
+    const chains = [];
+    for (const e of xs) {
+      const c = chains[chains.length - 1];
+      if (c && e.x - c[c.length - 1].x < P * 3.5 && near(e.b.hue, c[0].b.hue)) c.push(e); else chains.push([e]);
+    }
+    for (const c of chains) {
+      if (c.length === 1 && chains.some((o) => o.length > 1)) continue;
+      const ks = c.map((e) => Math.round((e.x - c[0].x) / P));
+      const x0 = med(c.map((e, i) => e.x - ks[i] * P));
+      const hue0 = c[0].b.hue;
+      const kmax = ks[ks.length - 1];
+      const slots = new Set(ks);
+      for (let k = -1; k <= kmax + 1; k++) {
+        const x = Math.round(x0 + k * P);
+        if (slots.has(k)) {
+          const e = c[ks.indexOf(k)];
+          res.push({ x, y, w: S, h: S, color: colorOf(e.b), real: true });
+        } else if (looksBox(x, y, hue0)) {
+          res.push({ x, y, w: S, h: S, color: colorOf({ x, y, w: S, h: S, hue: hue0 }) });
+        }
+      }
+    }
+  }
+  const final = [];
+  for (const b of res.sort((p, q) => (q.real ? 1 : 0) - (p.real ? 1 : 0)))
+    if (!final.some((o) => Math.abs(o.x - b.x) < S / 2 && Math.abs(o.y - b.y) < S / 2)) final.push(b);
+  return final.map(({ real, ...b }) => b);
 }
 
 export const VEC_N = 24;

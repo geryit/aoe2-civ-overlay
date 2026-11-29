@@ -1,4 +1,5 @@
-const STOP_WORDS = new Set(['play', 'all', 'army', 'idle', 'eco', 'best', 'final', 'finals', 'grand', 'map', 'game', 'show', 'over', 'team', 'vit', 'oni', 'wood', 'food', 'gold', 'stone', 'live', 'castle', 'feudal', 'dark', 'imperial', 'age', 'paused', 'relics', 'score', 'military', 'economy']);
+const CIV_WORDS = ["armenian", "armenians", "aztec", "aztecas", "aztecs", "bengali", "bengalis", "berber", "berbers", "bizantinos", "bohemian", "bohemians", "britanos", "briton", "britons", "bulgarian", "bulgarians", "burgundian", "burgundians", "burmese", "byzantine", "byzantines", "celt", "celtas", "celts", "chinese", "chinos", "coreanos", "cuman", "cumans", "dane", "danes", "dravidian", "dravidians", "eslavos", "espanoles", "espa\u00f1oles", "ethiopian", "ethiopians", "francos", "frank", "franks", "georgian", "georgians", "godos", "goth", "goths", "gurjara", "gurjaras", "hindustani", "hindustanis", "hun", "hunos", "huns", "inca", "incas", "italian", "italianos", "italians", "japanese", "japoneses", "jurchen", "jurchens", "khitan", "khitans", "khmer", "korean", "koreans", "lithuanian", "lithuanians", "magiares", "magyar", "magyars", "malay", "malian", "malians", "mapuche", "mayan", "mayans", "mayas", "mongol", "mongoles", "mongols", "muisca", "persas", "persian", "persians", "pole", "poles", "portuguese", "portugueses", "roman", "romans", "saracen", "saracens", "sarracenos", "saxon", "saxons", "shu", "sicilian", "sicilians", "slav", "slavs", "spanish", "tatar", "tatars", "teuton", "teutones", "teutons", "tupi", "turcos", "turk", "turks", "varangian", "varangians", "vietnamese", "vietnamitas", "viking", "vikingos", "vikings", "wei", "wu"];
+const STOP_WORDS = new Set([...CIV_WORDS, 'play', 'all', 'army', 'idle', 'eco', 'best', 'final', 'finals', 'grand', 'map', 'game', 'show', 'over', 'team', 'vit', 'oni', 'wood', 'food', 'gold', 'stone', 'live', 'castle', 'feudal', 'dark', 'imperial', 'age', 'paused', 'relics', 'score', 'military', 'economy', 'like', 'dale', 'suscribete', 'subscribe', 'follow', 'donate', 'casting', 'cast', 'round', 'semifinal', 'semifinals', 'quarterfinal', 'quarterfinals', 'garrison', 'winner', 'loser', 'bracket', 'match', 'day', 'top', 'viewers', 'monthly', 'donation', 'count', 'subscriber']);
 
 export const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
 
@@ -44,6 +45,9 @@ export function matchToken(token, names) {
       if (t === p.n) d = 0;
       else if (p.elo == null) d = null;
       else if (L >= 4 && t.endsWith(p.n) && L / t.length >= 0.5) d = 0;
+      else if (L >= 6 && t.length >= 5 && p.n.startsWith(t) && t.length / L >= 0.65) d = 1;
+      else if (L >= 6 && t.startsWith(p.n) && t.length - L <= 3) d = 1;
+      else if (L >= 8 && Math.abs(t.length - L) <= 3 && substringDistance(p.n, t) <= 1) d = 1;
       else if (L >= 6 && Math.abs(t.length - L) <= 1) {
         const e = editDistance(p.n, t);
         if (e <= (L >= 9 ? 2 : 1)) d = e;

@@ -1,4 +1,4 @@
-import { FRAME_H, prepareTemplates, detect, recheck } from './detector.js';
+import { FRAME_H, prepareTemplates, detect, recheck, mirrorDet } from './detector.js';
 import { groupTeams } from './teams.js';
 import { emblemColor, dominantColor } from './colors.js';
 import { findBoxes, classifyBox, prepareArmy, countGlyphs, readCount } from './army.js';
@@ -58,6 +58,18 @@ async function findArmies(frame, teams) {
   const img = frame.native;
   const boxes = findBoxes(img);
   if (!boxes.length) return null;
+  const halfColors = [0, 1].map((h) => {
+    const votes = {};
+    for (const b of boxes) if (b.color && (b.x + b.w / 2 < img.width / 2 ? 0 : 1) === h) votes[b.color] = (votes[b.color] || 0) + 1;
+    const [c, n] = Object.entries(votes).sort((a, b) => b[1] - a[1])[0] || [];
+    const total = Object.values(votes).reduce((a, b) => a + b, 0);
+    return n >= 2 && n >= 0.7 * total ? c : null;
+  });
+  if (teams.length === 2 && teams[0].length === 1 && teams[1].length === 1 && halfColors[0] && halfColors[1] && halfColors[0] !== halfColors[1]) {
+    const left = teams[0][0].x == null || teams[0][0].x < 0.5 ? 0 : 1;
+    teams[0][0].color = halfColors[left];
+    teams[1][0].color = halfColors[1 - left];
+  }
   const colorSide = new Map();
   teams.forEach((side, i) => side.forEach((e) => e.color && colorSide.set(e.color, i)));
   const armies = teams.map(() => ({}));
@@ -73,7 +85,7 @@ async function findArmies(frame, teams) {
     a[c.cls].n += n;
     seen++;
   }
-  if (!seen) return null;
+  if (!seen) return [];
   return armies.map((a) => Object.values(a).sort((x, y) => y.n - x.n));
 }
 const busy = new Set();
@@ -175,9 +187,9 @@ function nameRegions(det, W, H, layout) {
     const x0 = Math.max(0, Math.round(x)), y0 = Math.max(0, Math.round(y));
     return { x: x0, y: y0, w: Math.max(1, Math.min(W, Math.round(x + w)) - x0), h: Math.max(1, Math.min(H, Math.round(y + h)) - y0) };
   };
-  const block = clip(cx - 4.5 * s, cy - 1.2 * s, 5.5 * s, 3.8 * s);
+  const block = clip(cx - 6.5 * s, cy - 1.4 * s, 7.5 * s, 4 * s);
   const strip = clip(cx - 10 * s, cy - 0.75 * s, 9.4 * s, 1.5 * s);
-  const right = clip(cx + 0.5 * s, cy - 1 * s, 11 * s, 2.2 * s);
+  const right = clip(cx + 0.5 * s, cy - 1.6 * s, 11 * s, 2.8 * s);
   const kinds = layout === 'row' ? [block, right] : layout === 'column' ? [strip, right] : [block, strip, right];
   return kinds.map((r) => ({ ...r, fallback: r === right }));
 }
@@ -275,6 +287,16 @@ function findTeams(frame, templates, prevSize, scope) {
     const dets = detect(frame.small, templates, opts);
     const grouped = dets.length >= 2 ? groupTeams(dets) : null;
     if (validTeams(grouped)) return { dets, grouped };
+    if (scope === 'top') {
+      const loose = dets.length ? dets : detect(frame.small, templates, { ...opts, solo: 0.8 });
+      const lone = loose.filter((d) => d.y < 0.09 && d.x > 0.2 && d.x < 0.8 && Math.abs(d.x - 0.5) > 0.05).sort((a, b) => b.score - a.score)[0];
+      const other = lone && mirrorDet(frame.small, templates, lone);
+      if (other) {
+        const pair = [lone, other];
+        const g = groupTeams(pair);
+        if (validTeams(g)) return { dets: pair, grouped: g };
+      }
+    }
   }
   return null;
 }
@@ -416,13 +438,13 @@ async function analyze(tabKey, dataUrl, force) {
       const same = dets.filter((d) => d.civ === det.civ && (d.x < 0.5) === (det.x < 0.5));
       const found = players.get(k++) ?? null;
       const color = found?.color ?? emblemColor(frame.native, det, layout) ?? null;
-      return { civ: det.civ, color, player: found && { name: found.name, elo: found.elo } };
+      return { civ: det.civ, x: +det.x.toFixed(3), color, player: found && { name: found.name, elo: found.elo } };
     })
   );
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
-  await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
   const armies = await findArmies(frame, teams).catch((e) => (console.warn('aoe2ov army:', e), null));
   lap('army');
+  await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
   const data = await loadMatchups();
   return { status: prev ? 'changed' : 'found', armies, teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };
 }
