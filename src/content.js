@@ -35,23 +35,44 @@
   const COUNTERS = {
     cavalry: ['pike', 'camel', 'monk'],
     camel: ['pike', 'champ', 'archer'],
-    archer: ['skirm', 'knight', 'onager'],
+    archer: ['skirm', 'knight', 'eagle', 'onager'],
     cavarcher: ['skirm', 'knight', 'onager'],
     infantry: ['archer', 'hc', 'scorpion'],
     elephant: ['pike', 'monk', 'camel'],
     gunpowder: ['skirm', 'lightcav', 'onager'],
-    siege: ['lightcav', 'knight', 'bombard'],
-    monk: ['lightcav', 'archer'],
+    siege: ['lightcav', 'eagle', 'knight', 'champ', 'bombard'],
+    monk: ['lightcav', 'eagle', 'archer'],
     defensive: ['treb', 'bombard', 'ram'],
     counter: ['archer', 'champ'],
     lightcav: ['pike', 'camel', 'knight'],
     eagle: ['champ', 'knight', 'hc'],
-    skirm: ['knight', 'champ', 'lightcav'],
+    skirm: ['knight', 'champ', 'lightcav', 'eagle'],
     spear: ['archer', 'champ', 'hc'],
-    ship: ['fire', 'galley'],
-    fireship: ['galley', 'demo'],
+    ship: ['fire', 'demo'],
+    fireship: ['demo', 'galley'],
     demoship: ['galley'],
     cannonship: ['fire', 'demo', 'galley'],
+  };
+
+  const WEAK = {
+    pike: ['archer', 'infantry', 'gunpowder', 'siege', 'cavarcher'],
+    camel: ['spear', 'infantry', 'monk', 'archer'],
+    monk: ['lightcav', 'eagle', 'siege', 'cavarcher'],
+    skirm: ['cavalry', 'lightcav', 'infantry', 'siege', 'eagle'],
+    knight: ['spear', 'camel', 'monk', 'elephant'],
+    lightcav: ['spear', 'camel', 'cavalry', 'elephant'],
+    onager: ['cavalry', 'lightcav', 'siege'],
+    archer: ['skirm', 'cavalry', 'siege', 'eagle', 'cavarcher', 'lightcav'],
+    hc: ['archer', 'siege', 'cavalry', 'skirm'],
+    bombard: ['cavalry', 'lightcav', 'infantry'],
+    champ: ['archer', 'gunpowder', 'cavarcher', 'cavalry'],
+    scorpion: ['cavalry', 'lightcav', 'siege'],
+    ram: ['infantry', 'cavalry', 'lightcav'],
+    treb: ['cavalry', 'lightcav'],
+    galley: ['fireship'],
+    fire: ['demoship'],
+    demo: ['ship'],
+    eagle: ['infantry', 'gunpowder', 'cavalry'],
   };
 
   const MAIN_SHARE = 0.15;
@@ -61,16 +82,21 @@
     return army.filter((u, i) => i === 0 || u.n >= total * MAIN_SHARE);
   }
 
-  function countersVsArmy(me, army) {
-    const score = {};
-    for (const u of mainUnits(army))
-      (COUNTERS[u.cls] || []).forEach((line, i) => {
-        if (me.counters?.[line]) score[line] = (score[line] || 0) + u.n * (3 - i);
-      });
-    return Object.entries(score)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(([line]) => me.counters[line]);
+  function bestCounter(me, army) {
+    const units = mainUnits(army);
+    let best = null;
+    for (const [key, c] of Object.entries(me.counters || {})) {
+      const line = c.as || key;
+      let score = 0;
+      for (const u of units) {
+        const rank = (COUNTERS[u.cls] || []).indexOf(line);
+        if (rank >= 0) score += u.n * Math.max(0.5, 3 - rank);
+        if ((WEAK[line] || []).includes(u.cls)) score -= u.n * 1.5;
+      }
+      if (c.as) score *= 1.1;
+      if (score > 0 && (!best || score > best.score)) best = { key, score };
+    }
+    return best && { ...me.counters[best.key], vs: units };
   }
 
   function countersVs(me, opp) {
@@ -221,26 +247,17 @@
     ]);
   }
 
-  const ARMY_CLASSES = {
-    fireship: ['Fire ships', 203], demoship: ['Demo ships', 202], cannonship: ['Cannon galleons', 109], archer: ['Archers', 90], skirm: ['Skirmishers', 21], cavalry: ['Knights', 49], lightcav: ['Light cav', 91], cavarcher: ['Cav archers', 71], camel: ['Camels', 79], eagle: ['Eagles', 12], gunpowder: ['Hand cannons', 22],
-    infantry: ['Infantry', 72], spear: ['Spearmen', 104], siege: ['Siege', 101], monk: ['Monks', 292],
-    elephant: ['Elephants', 228], ship: ['Warships', 25],
-  };
-
   function armyLine(res, side, entry) {
     const army = res?.armies?.[1 - side];
     const me = civs[entry.civ];
     if (!army?.length || !me) return null;
-    const total = army.reduce((a, u) => a + u.n, 0);
-    const top = army.filter((u, i) => (u.icon != null || ARMY_CLASSES[u.cls]) && (i === 0 || u.n >= total * 0.1)).slice(0, 3);
-    if (!top.length) return null;
-    const picks = countersVsArmy(me, army);
-    const icon = (id, title) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${id}.png`), alt: title, title });
-    return el('div', { class: 'aoe2ov-line aoe2ov-army' }, [
-      el('span', { class: 'aoe2ov-vslabel', text: 'Enemy' }),
-      ...top.map((u) => el('span', { class: 'aoe2ov-au' }, [icon(u.icon ?? ARMY_CLASSES[u.cls][1], `Enemy army: ${u.n} ${u.unit || ARMY_CLASSES[u.cls][0].toLowerCase()}`), el('b', { text: String(u.n) })])),
-      picks.length && el('span', { class: 'aoe2ov-arrow', text: '\u2192' }),
-      ...picks.map((u) => icon(u.icon, `Make ${u.name}`)),
+    const pick = bestCounter(me, army);
+    if (!pick) return null;
+    const vs = pick.vs.map((u) => `${u.n} ${u.unit}`).join(', ');
+    return el('div', { class: 'aoe2ov-line aoe2ov-army', title: `Best against the enemy army: ${vs}` }, [
+      el('span', { class: 'aoe2ov-vslabel', text: 'Should build' }),
+      el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${pick.icon}.png`), alt: pick.name }),
+      el('b', { class: 'aoe2ov-build', text: pick.name }),
     ]);
   }
 

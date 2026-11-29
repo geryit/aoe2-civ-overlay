@@ -72,7 +72,7 @@ console.log(JSON.stringify(teams, null, 1));
 console.log('win bar present:', !!(await page.$('.aoe2ov-win')));
 console.log('top bar present:', !!(await page.$('.aoe2ov-bar')));
 console.log('vs lines:', JSON.stringify(await page.$$eval('.aoe2ov-vs, .aoe2ov-map', (l) => l.map((x) => x.textContent + ' ' + [...x.querySelectorAll('img')].map((i) => i.alt + (i.naturalWidth ? '' : '[noimg]')).join('/') + ' | ' + (x.querySelector('.aoe2ov-wr')?.title || '')))));
-console.log('army lines:', JSON.stringify(await page.$$eval('.aoe2ov-army', (els) => els.map((e) => [...e.querySelectorAll('img')].map((i) => i.title).join(' | ')))));
+console.log('army lines:', JSON.stringify(await page.$$eval('.aoe2ov-army', (els) => els.map((e) => `${e.textContent} [${e.title}]`))));
 await page.click('.aoe2ov-side1 .aoe2ov-row');
 console.log('details best units:', await page.$$eval('.aoe2ov-side1 .aoe2ov-open .aoe2ov-best li', (l) => l.map((x) => x.textContent + (x.querySelector('img').naturalWidth ? '[img]' : '[noimg]')).join(', ')));
 await new Promise((r) => setTimeout(r, 500));

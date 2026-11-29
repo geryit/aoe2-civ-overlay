@@ -83,6 +83,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Composite Bowman",
+    "icon": 522,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Warrior Priest",
+    "icon": 409,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -165,6 +175,10 @@
     "name": "Trebuchet",
     "icon": 29
    },
+   "eagle": {
+    "name": "Elite Eagle Warrior",
+    "icon": 149
+   },
    "galley": {
     "name": "War Galley",
     "icon": 25
@@ -176,6 +190,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Jaguar Warrior",
+    "icon": 486,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -270,6 +289,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Ratha",
+    "icon": 520,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -386,6 +410,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Camel Archer",
+    "icon": 498,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Elite Genitour",
+    "icon": 499,
+    "as": "skirm"
    }
   },
   "uniqueTechs": [
@@ -600,6 +634,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Longbowman",
+    "icon": 472,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -697,6 +736,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Konnik",
+    "icon": 506,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -810,6 +854,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Coustillier",
+    "icon": 511,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Flemish Militia",
+    "icon": 354,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -916,6 +970,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Arambai",
+    "icon": 504,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -1031,6 +1090,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Cataphract",
+    "icon": 476,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -1133,6 +1197,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Woad Raider",
+    "icon": 475,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -1234,6 +1303,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Chu Ko Nu",
+    "icon": 482,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Dragon Ship",
+    "icon": 178,
+    "as": "galley"
    }
   },
   "uniqueTechs": [
@@ -1340,6 +1419,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Kipchak",
+    "icon": 508,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -1433,6 +1517,11 @@
    "fire": {
     "name": "Fast Fire Ship",
     "icon": 85
+   },
+   "uu0": {
+    "name": "Elite Jomsviking",
+    "icon": 909,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -1538,6 +1627,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Urumi Swordsman",
+    "icon": 515,
+    "as": "champ"
+   },
+   "uu1": {
+    "name": "Thirisadai",
+    "icon": 387,
+    "as": "galley"
    }
   },
   "uniqueTechs": [
@@ -1646,6 +1745,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Shotel Warrior",
+    "icon": 501,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -1755,6 +1859,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Throwing Axeman",
+    "icon": 473,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -1860,6 +1969,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Monaspa",
+    "icon": 523,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -1971,6 +2085,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Huskarl",
+    "icon": 478,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -2080,6 +2199,21 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Chakram Thrower",
+    "icon": 517,
+    "as": "champ"
+   },
+   "uu1": {
+    "name": "Elite Shrivamsha Rider",
+    "icon": 519,
+    "as": "knight"
+   },
+   "uu2": {
+    "name": "Camel Scout",
+    "icon": 392,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -2192,6 +2326,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Ghulam",
+    "icon": 518,
+    "as": "champ"
+   },
+   "uu1": {
+    "name": "Imperial Camel Rider",
+    "icon": 185,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -2288,6 +2432,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Tarkan",
+    "icon": 487,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -2376,6 +2525,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Kamayuk",
+    "icon": 495,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -2490,6 +2644,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Genoese Crossbowman",
+    "icon": 492,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Condottiero",
+    "icon": 134,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -2594,6 +2758,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Samurai",
+    "icon": 483,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -2692,6 +2861,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Iron Pagoda",
+    "icon": 524,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Grenadier",
+    "icon": 462,
+    "as": "hc"
    }
   },
   "uniqueTechs": [
@@ -2794,6 +2973,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Liao Dao",
+    "icon": 525,
+    "as": "champ"
+   },
+   "uu1": {
+    "name": "Mounted Trebuchet",
+    "icon": 464,
+    "as": "scorpion"
    }
   },
   "uniqueTechs": [
@@ -2899,6 +3088,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Ballista Elephant",
+    "icon": 502,
+    "as": "scorpion"
    }
   },
   "uniqueTechs": [
@@ -3004,6 +3198,16 @@
    "fire": {
     "name": "Fast Fire Ship",
     "icon": 85
+   },
+   "uu0": {
+    "name": "Elite War Wagon",
+    "icon": 490,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Elite Turtle Ship",
+    "icon": 491,
+    "as": "galley"
    }
   },
   "uniqueTechs": [
@@ -3116,6 +3320,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Leitis",
+    "icon": 509,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Winged Hussar",
+    "icon": 371,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -3215,6 +3429,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Magyar Huszar",
+    "icon": 493,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -3319,6 +3538,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Karambit Warrior",
+    "icon": 503,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -3431,6 +3655,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Gbeto",
+    "icon": 500,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -3526,6 +3755,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Kona",
+    "icon": 546,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Elite Bolas Rider",
+    "icon": 548,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -3606,6 +3845,10 @@
     "name": "Trebuchet",
     "icon": 29
    },
+   "eagle": {
+    "name": "Elite Eagle Warrior",
+    "icon": 149
+   },
    "galley": {
     "name": "Galleon",
     "icon": 60
@@ -3617,6 +3860,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Plumed Archer",
+    "icon": 488,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -3720,6 +3968,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Mangudai",
+    "icon": 484,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -3815,6 +4068,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Guecha Warrior",
+    "icon": 544,
+    "as": "skirm"
+   },
+   "uu1": {
+    "name": "Elite Temple Guard",
+    "icon": 554,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -3927,6 +4190,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite War Elephant",
+    "icon": 481,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Savar",
+    "icon": 410,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -4036,6 +4309,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Obuch",
+    "icon": 513,
+    "as": "champ"
+   },
+   "uu1": {
+    "name": "Winged Hussar",
+    "icon": 371,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -4145,6 +4428,11 @@
    "fire": {
     "name": "Fire Ship",
     "icon": 86
+   },
+   "uu1": {
+    "name": "Elite Caravel",
+    "icon": 497,
+    "as": "galley"
    }
   },
   "uniqueTechs": [
@@ -4246,6 +4534,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Centurion",
+    "icon": 521,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Legionary",
+    "icon": 139,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -4355,6 +4653,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Mameluke",
+    "icon": 479,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -4452,6 +4755,11 @@
    "fire": {
     "name": "Fire Ship",
     "icon": 86
+   },
+   "uu0": {
+    "name": "Elite Hearth Troop",
+    "icon": 905,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -4549,6 +4857,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite White Feather Guard",
+    "icon": 527,
+    "as": "champ"
+   },
+   "uu1": {
+    "name": "War Chariot",
+    "icon": 435,
+    "as": "onager"
    }
   },
   "uniqueTechs": [
@@ -4651,6 +4969,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Serjeant",
+    "icon": 512,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -4753,6 +5076,11 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Boyar",
+    "icon": 494,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -4863,6 +5191,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Conquistador",
+    "icon": 489,
+    "as": "hc"
    }
   },
   "uniqueTechs": [
@@ -4977,6 +5310,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Keshik",
+    "icon": 507,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Flaming Camel",
+    "icon": 270,
+    "as": "scorpion"
    }
   },
   "uniqueTechs": [
@@ -5083,6 +5426,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Teutonic Knight",
+    "icon": 477,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -5176,6 +5524,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Blackwood Archer",
+    "icon": 550,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Elite Ibirapema Warrior",
+    "icon": 552,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -5276,6 +5634,11 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Janissary",
+    "icon": 480,
+    "as": "hc"
    }
   },
   "uniqueTechs": [
@@ -5372,6 +5735,11 @@
    "fire": {
     "name": "Fast Fire Ship",
     "icon": 85
+   },
+   "uu0": {
+    "name": "Elite Jarl",
+    "icon": 907,
+    "as": "knight"
    }
   },
   "uniqueTechs": [
@@ -5480,6 +5848,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Rattan Archer",
+    "icon": 505,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Imperial Skirmisher",
+    "icon": 229,
+    "as": "skirm"
    }
   },
   "uniqueTechs": [
@@ -5575,6 +5953,11 @@
    "fire": {
     "name": "Fire Ship",
     "icon": 86
+   },
+   "uu0": {
+    "name": "Elite Berserk",
+    "icon": 485,
+    "as": "champ"
    }
   },
   "uniqueTechs": [
@@ -5675,6 +6058,16 @@
    "demo": {
     "name": "Demolition Ship",
     "icon": 84
+   },
+   "uu0": {
+    "name": "Elite Tiger Cavalry",
+    "icon": 526,
+    "as": "knight"
+   },
+   "uu1": {
+    "name": "Xianbei Raider",
+    "icon": 433,
+    "as": "archer"
    }
   },
   "uniqueTechs": [
@@ -5772,6 +6165,16 @@
    "demo": {
     "name": "Heavy Demolition Ship",
     "icon": 83
+   },
+   "uu0": {
+    "name": "Elite Fire Archer",
+    "icon": 528,
+    "as": "archer"
+   },
+   "uu1": {
+    "name": "Jian Swordsman",
+    "icon": 437,
+    "as": "champ"
    }
   },
   "uniqueTechs": [

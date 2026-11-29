@@ -39,6 +39,4 @@
 .aoe2ov-wr-down { color: #ff7a7a; }
 .aoe2ov-map { margin-top: 1px; }
 .aoe2ov-army { margin-top: 2px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.08); gap: 3px; }
-.aoe2ov-au { position: relative; display: inline-flex; }
-.aoe2ov-au b { position: absolute; right: -1px; bottom: -2px; font-size: 9px; line-height: 10px; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
-.aoe2ov-arrow { color: #f3cf6b; font-size: 11px; margin: 0 2px; }
+.aoe2ov-build { color: #f3cf6b; font-size: 12px; font-weight: 700; white-space: nowrap; }

@@ -31,6 +31,7 @@ const LINES = {
   scorpion: ['Heavy Scorpion', 'Scorpion'],
   ram: ['Siege Ram', 'Capped Ram'],
   treb: ['Trebuchet (Packed)'],
+  eagle: ['Elite Eagle Warrior', 'Eagle Warrior'],
   galley: ['Galleon', 'War Galley', 'Galley'],
   fire: ['Fast Fire Ship', 'Fire Ship', 'Fire Galley'],
   demo: ['Heavy Demolition Ship', 'Demolition Ship', 'Demolition Raft'],
@@ -45,6 +46,12 @@ const UU_THREATS = {
   'Mounted Skirmisher': 'cavarcher', Infantry: 'infantry', 'Siege Weapon': 'siege', 'Siege Cavalry': 'siege',
   'Siege Gunpowder Unit': 'siege', 'Gunpowder Unit': 'gunpowder', 'Foot Gunner': 'gunpowder', 'Mounted Gunner': 'gunpowder',
   'Mounted Monk': 'monk', Skirmisher: 'archer',
+};
+
+const UU_ROLE = {
+  Cavalry: 'knight', 'Foot Archer': 'archer', 'Mounted Archer': 'archer', 'Ranged Mounted Unit': 'archer', 'Mounted Skirmisher': 'skirm',
+  Infantry: 'champ', 'Siege Weapon': 'onager', 'Siege Cavalry': 'scorpion', 'Gunpowder Unit': 'hc', 'Foot Gunner': 'hc', 'Mounted Gunner': 'hc',
+  Skirmisher: 'skirm', Camel: 'camel', Elephant: 'knight', 'Ship': 'galley', 'Warship': 'galley',
 };
 
 const CODES = {
@@ -86,6 +93,15 @@ const civs = Object.entries(data.civs).map(([name, c]) => {
   for (const [line, tiers] of Object.entries(LINES)) {
     const tier = tiers.find((t) => available.has(t));
     if (tier) counters[line] = { name: tier.replace(' (Packed)', ''), icon: available.get(tier) };
+  }
+  for (const [i, part] of uniqueUnits.split(/,\s*(?![^()]*\))/).entries()) {
+    const m = part.match(/^(.*?)\s*\(([^)]+)\)/);
+    if (!m) continue;
+    const as = UU_ROLE[m[2]];
+    const base = m[1].trim();
+    const elite = `Elite ${base}`;
+    const pickName = available.has(elite) ? elite : available.has(base) ? base : null;
+    if (as && pickName) counters[`uu${i}`] = { name: pickName, icon: available.get(pickName), as };
   }
   const threats = {};
   const typeText = sections[0].replace(/ civilization$/i, '');
