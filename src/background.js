@@ -1,6 +1,7 @@
 import { FRAME_H, prepareTemplates, detect, recheck } from './detector.js';
 import { groupTeams } from './teams.js';
 import { emblemColor, dominantColor } from './colors.js';
+import { findBoxes, classifyBox, prepareArmy, countGlyphs, readCount } from './army.js';
 import { prepareNames, matchToken, aliasCore, matchMap, matchCiv } from './players.js';
 
 const ELO_URL = 'https://aoe-elo.com/api?request=players';
@@ -38,6 +39,43 @@ async function matchupFor(teams, civs, map) {
   return r && r.n >= 40 ? pack(r, null) : null;
 }
 let namesPromise;
+let armyPromise;
+
+function loadArmy() {
+  armyPromise ??= Promise.all([
+    fetch(chrome.runtime.getURL('data/army.json')).then((r) => r.json()),
+    fetch(chrome.runtime.getURL('data/army.bin')).then((r) => r.arrayBuffer()),
+    fetch(chrome.runtime.getURL('data/digits.json')).then((r) => r.json()),
+  ]).then(([index, buf, digits]) => ({ templates: prepareArmy(index, buf), digits }));
+  return armyPromise;
+}
+
+const ARMY_MIN_SCORE = 0.7;
+const NON_MILITARY = new Set(['villager', 'fishing', 'trade', 'tech', 'unknown']);
+
+async function findArmies(frame, teams) {
+  const { templates, digits } = await loadArmy();
+  const img = frame.native;
+  const boxes = findBoxes(img);
+  if (!boxes.length) return null;
+  const colorSide = new Map();
+  teams.forEach((side, i) => side.forEach((e) => e.color && colorSide.set(e.color, i)));
+  const armies = teams.map(() => ({}));
+  let seen = 0;
+  for (const b of boxes) {
+    const c = classifyBox(img, b, templates);
+    if (!c || c.score < ARMY_MIN_SCORE || NON_MILITARY.has(c.cls)) continue;
+    const n = readCount(countGlyphs(img, b), digits) ?? 1;
+    const side = colorSide.get(b.color) ?? (teams.length === 2 ? (b.x + b.w / 2 < img.width / 2 ? 0 : 1) : null);
+    if (side == null) continue;
+    const a = armies[side];
+    a[c.cls] ??= { cls: c.cls, n: 0 };
+    a[c.cls].n += n;
+    seen++;
+  }
+  if (!seen) return null;
+  return armies.map((a) => Object.values(a).sort((x, y) => y.n - x.n));
+}
 const busy = new Set();
 
 function loadTemplates() {
@@ -343,7 +381,8 @@ async function analyze(tabKey, dataUrl, force) {
   if (prev && !force && prev.mode !== 'text' && unchanged(prev.dets, recheck(frame.small, templates, prev.dets))) {
     lap('recheck');
     const data = await loadMatchups();
-    return { status: 'same', teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs, prev.map), civs, times };
+    const armies = await findArmies(frame, prev.teams).catch((e) => (console.warn('aoe2ov army:', e), null));
+    return { status: 'same', armies, teams: prev.teams, map: prev.map, mapRates: mapRates(prev.teams, prev.map, data, civs), matchup: await matchupFor(prev.teams, civs, prev.map), civs, times };
   }
   let found = findTeams(frame, templates, prev?.size, 'top');
   lap('detect');
@@ -355,8 +394,9 @@ async function analyze(tabKey, dataUrl, force) {
       const map = await findMap(frame).catch(() => null);
       lap('map');
       await chrome.storage.session.set({ [tabKey]: { mode: 'text', dets: [], teams: textTeams, map } });
+      const armies = await findArmies(frame, textTeams).catch(() => null);
       const data = await loadMatchups();
-      return { status: prev ? 'changed' : 'found', teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs, map), civs, times };
+      return { status: prev ? 'changed' : 'found', armies, teams: textTeams, map, mapRates: mapRates(textTeams, map, data, civs), matchup: await matchupFor(textTeams, civs, map), civs, times };
     }
     found = findTeams(frame, templates, prev?.size, 'full');
     lap('detectFull');
@@ -381,8 +421,10 @@ async function analyze(tabKey, dataUrl, force) {
   );
   const size = dets.map((d) => d.size).sort((a, b) => a - b)[dets.length >> 1];
   await chrome.storage.session.set({ [tabKey]: { dets, teams, size, map } });
+  const armies = await findArmies(frame, teams).catch((e) => (console.warn('aoe2ov army:', e), null));
+  lap('army');
   const data = await loadMatchups();
-  return { status: prev ? 'changed' : 'found', teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };
+  return { status: prev ? 'changed' : 'found', armies, teams, map, mapRates: mapRates(teams, map, data, civs), matchup: await matchupFor(teams, civs, map), civs, times };
 }
 
 const ICON = { 16: 'icons/icon16.png', 32: 'icons/icon32.png', 48: 'icons/icon48.png' };

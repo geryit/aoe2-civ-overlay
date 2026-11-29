@@ -44,7 +44,24 @@
     monk: ['lightcav', 'archer'],
     defensive: ['treb', 'bombard', 'ram'],
     counter: ['archer', 'champ'],
+    lightcav: ['pike', 'camel', 'knight'],
+    eagle: ['champ', 'knight', 'hc'],
+    skirm: ['knight', 'champ', 'lightcav'],
+    spear: ['archer', 'champ', 'hc'],
+    ship: [],
   };
+
+  function countersVsArmy(me, army) {
+    const score = {};
+    for (const u of army)
+      (COUNTERS[u.cls] || []).forEach((line, i) => {
+        if (me.counters?.[line]) score[line] = (score[line] || 0) + u.n * (3 - i);
+      });
+    return Object.entries(score)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([line]) => me.counters[line]);
+  }
 
   function countersVs(me, opp) {
     const score = {};
@@ -194,6 +211,28 @@
     ]);
   }
 
+  const ARMY_CLASSES = {
+    archer: ['Archers', 90], skirm: ['Skirmishers', 21], cavalry: ['Knights', 49], lightcav: ['Light cav', 91],
+    infantry: ['Infantry', 72], spear: ['Spearmen', 104], siege: ['Siege', 101], monk: ['Monks', 292],
+    elephant: ['Elephants', 228], ship: ['Warships', 25],
+  };
+
+  function armyLine(res, side, entry) {
+    const army = res?.armies?.[1 - side];
+    const me = civs[entry.civ];
+    if (!army?.length || !me) return null;
+    const top = army.filter((u) => ARMY_CLASSES[u.cls]).slice(0, 3);
+    if (!top.length) return null;
+    const picks = countersVsArmy(me, army);
+    const icon = (id, title) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${id}.png`), alt: title, title });
+    return el('div', { class: 'aoe2ov-line aoe2ov-army' }, [
+      el('span', { class: 'aoe2ov-vslabel', text: 'Enemy' }),
+      ...top.map((u) => el('span', { class: 'aoe2ov-au' }, [icon(ARMY_CLASSES[u.cls][1], `Enemy army: ${u.n} ${ARMY_CLASSES[u.cls][0].toLowerCase()}`), el('b', { text: String(u.n) })])),
+      picks.length && el('span', { class: 'aoe2ov-arrow', text: '\u2192' }),
+      ...picks.map((u) => icon(u.icon, `Make ${u.name}`)),
+    ]);
+  }
+
   function mapLine(res, side, entry) {
     const idx = (res?.teams?.[side] || []).indexOf(entry);
     const r = res?.mapRates?.[side]?.[idx];
@@ -235,6 +274,7 @@
       ]),
       res?.oneVsOne && versus(entry, res.teams[1 - side][0], res.matchup, side),
       !res?.oneVsOne && mapLine(res, side, entry),
+      armyLine(res, side, entry),
       details,
     ]);
     node.addEventListener('click', () => {
@@ -243,10 +283,23 @@
     return node;
   }
 
+  function rescanButton() {
+    const b = el('button', { class: 'aoe2ov-rescan', title: 'Rescan (Alt+S)', 'aria-label': 'Rescan', text: '\u21bb' });
+    b.addEventListener('mousedown', (e) => e.stopPropagation());
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      scan(true);
+    });
+    return b;
+  }
+
   function render(res) {
     const teams = res.teams || [];
     const oneVsOne = teams.length === 2 && teams[0]?.length === 1 && teams[1]?.length === 1;
-    sides.forEach((side, i) => side.replaceChildren(...(teams[i] || []).map((e) => row(e, i, { ...res, oneVsOne }))));
+    sides.forEach((side, i) => {
+      const rows = (teams[i] || []).map((e) => row(e, i, { ...res, oneVsOne }));
+      side.replaceChildren(...(i === 0 && rows.length ? [rescanButton(), ...rows] : rows));
+    });
   }
 
   function grabFrame(v) {
@@ -283,6 +336,7 @@
       return;
     }
     scanning = true;
+    root?.classList.add('aoe2ov-scanning');
     let res;
     try {
       res = await chrome.runtime.sendMessage({ type: 'frame', dataUrl, videoId: key, force });
@@ -290,6 +344,7 @@
       return;
     } finally {
       scanning = false;
+      root?.classList.remove('aoe2ov-scanning');
     }
     if (!res || res.status === 'busy' || res.status === 'error') return;
     civs = res.civs;

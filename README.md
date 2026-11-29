@@ -21,6 +21,7 @@ The toolbar icon is the only control (it is greyed out on other sites):
 - Click a civ row for its top 3 units (with icons), bonuses and team bonus
 - In a 1v1, each row also shows the 3 units to make against the opponent and the civ-vs-civ win rate at pro level (RM 1v1, 1900+ Elo, both directions combined, at least 40 games)
 - When the map name under the minimap is a ladder map (e.g. Arabia, Arena), each civ's 1900+ win rate on that map is shown too; custom tournament maps have no data
+- On casts with the CaptureAge army panel (the colored unit boxes under each resource bar), each row shows the enemy army by unit class with counts (e.g. 31 archers) and the units to make against it, limited to that civ's tech tree; the small ↻ button above the left panel rescans
 - Works for 1v1 to 4v4: teams come from the emblem row that spans both halves of the screen (or the player list column); overlays that write the civ as text ("Shu", "Spanish") instead of an emblem are read with OCR
 
 ## How it works
@@ -28,6 +29,7 @@ The toolbar icon is the only control (it is greyed out on other sites):
 - `src/content.js` grabs the current video frame and sends it to the background worker
 - `src/detector.js` finds emblems by template matching at 540p: cell-descriptor candidates, masked normalized cross-correlation to pick the civ, an alignment filter against false positives, and row/column sweeps for weaker matches
 - `src/teams.js` splits detections into teams; `src/colors.js` reads the player color from the colored HUD text beside each emblem
+- `src/army.js` finds the army boxes by their colored border and black interior, classifies each unit image against labeled samples from real casts (`data/army.bin`, built by `scripts/build-army.mjs`) and reads the count digits against digit samples (`data/digits.json`)
 - `src/offscreen.js` runs Tesseract OCR on the name area next to each emblem; `src/players.js` fuzzy-matches the text to the top 2,000 ranked 1v1 players plus aoe-elo.com tournament players (cached for 12 hours)
 
 ## Publishing

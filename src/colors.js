@@ -8,7 +8,7 @@ export const PALETTE = {
   orange: '#ff9326',
 };
 
-function hueName(r, g, b) {
+export function hueName(r, g, b) {
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
   if (max < 100 || (max - min) / max < 0.42) return null;
   const d = max - min;

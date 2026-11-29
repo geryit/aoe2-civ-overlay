@@ -4,6 +4,10 @@
 .aoe2ov-side { position: absolute; top: 19.5%; width: 232px; display: flex; flex-direction: column; gap: 3px; cursor: move; user-select: none; }
 .aoe2ov-side:empty { display: none; }
 .aoe2ov-side1 { left: 0.6%; }
+.aoe2ov-rescan { position: absolute; top: -15px; left: 0; width: 14px; height: 14px; padding: 0; border: 0; border-radius: 3px; background: rgba(10, 12, 16, 0.62); color: #bbb; font: 11px/14px Arial, sans-serif; cursor: pointer; opacity: 0.8; }
+.aoe2ov-rescan:hover { opacity: 1; color: #fff; }
+.aoe2ov-scanning .aoe2ov-rescan { animation: aoe2ov-spin 0.8s linear infinite; opacity: 1; color: #f3cf6b; }
+@keyframes aoe2ov-spin { to { transform: rotate(360deg); } }
 .aoe2ov-side2 { right: 0.6%; }
 .aoe2ov-row { background: rgba(10, 12, 16, 0.62); border-left: 3px solid #888; border-radius: 4px; padding: 2px 5px 3px; cursor: pointer; }
 .aoe2ov-row:hover { background: rgba(10, 12, 16, 0.85); }
@@ -35,3 +39,7 @@
 .aoe2ov-wr-up { color: #6fdc7f; }
 .aoe2ov-wr-down { color: #ff7a7a; }
 .aoe2ov-map { margin-top: 1px; }
+.aoe2ov-army { margin-top: 2px; padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.08); gap: 3px; }
+.aoe2ov-au { position: relative; display: inline-flex; }
+.aoe2ov-au b { position: absolute; right: -1px; bottom: -2px; font-size: 9px; line-height: 10px; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+.aoe2ov-arrow { color: #f3cf6b; font-size: 11px; margin: 0 2px; }
