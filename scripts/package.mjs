@@ -4,9 +4,7 @@ import { execFileSync } from 'node:child_process';
 const { version } = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
 const files = [
   'manifest.json',
-  'src/background.js', 'src/content.js', 'src/content.css', 'src/offscreen.html', 'src/offscreen.js',
-  'src/detector.js', 'src/teams.js', 'src/colors.js', 'src/players.js',
-  'data/civs.json', 'data/templates.json', 'data/templates.bin', 'data/matchups.json',
+  'src', 'data',
   'assets', 'icons', 'vendor/tesseract',
 ];
 for (const f of files) if (!fs.existsSync(f)) throw new Error(`missing ${f}`);

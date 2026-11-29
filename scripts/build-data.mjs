@@ -136,6 +136,36 @@ for (const f of fs.readdirSync('ref/trees'))
     if (u.use_type === 'Unit' && u.age_id) unitAge[u.name] = Math.min(unitAge[u.name] ?? 9, u.age_id);
 fs.writeFileSync('data/unitage.json', JSON.stringify(unitAge));
 fs.writeFileSync('data/civs.json', JSON.stringify(civs, null, 1));
+const unitInfo = {};
+const unitAges = {};
+for (const f of fs.readdirSync('ref/trees'))
+  for (const n of JSON.parse(fs.readFileSync(`ref/trees/${f}`, 'utf8')).units_techs)
+    if (n.use_type === 'Unit') ((unitAges[n.node_id] ??= {})[n.age_id] = (unitAges[n.node_id][n.age_id] || 0) + 1);
+for (const f of fs.readdirSync('ref/trees'))
+  for (const n of JSON.parse(fs.readFileSync(`ref/trees/${f}`, 'utf8')).units_techs) {
+    if (n.use_type !== 'Unit' || unitInfo[n.picture_index]) continue;
+    const u = data.data.Unit[n.node_id];
+    if (!u) continue;
+    const help = (strings[u.LanguageNameId + 21000] || '').split('<br>')[1] || '';
+    const sentences = help.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=\.)(?<!vs\.)\s+(?=[A-Z])/);
+    const pick = (re) => sentences.filter((t) => re.test(t)).map((t) => t.replace(re, '').replace(/\.$/, '').trim()).join('; ') || null;
+    const strongRe = /^(?:Exceptionally |Very )?strong vs\.?\s*/i;
+    const weakRe = /^Weak vs\.?\s*/i;
+    const cost = Object.fromEntries(Object.entries(u.Cost || {}).filter(([, v]) => v > 0));
+    unitInfo[n.picture_index] = {
+      name: n.name,
+      about: sentences.find((t) => !strongRe.test(t) && !weakRe.test(t))?.replace(/\.$/, '') || null,
+      strong: pick(strongRe),
+      weak: pick(weakRe),
+      cost,
+      hp: u.HP,
+      atk: u.Attack,
+      armor: [u.MeleeArmor, u.PierceArmor],
+      range: u.Range || 0,
+      age: Number(Object.entries(unitAges[n.node_id]).sort((a, b) => b[1] - a[1])[0][0]),
+    };
+  }
+fs.writeFileSync('data/units.json', JSON.stringify(unitInfo));
 for (const c of civs) for (const u of Object.values(c.counters)) if (!fs.existsSync(`assets/units/${u.icon}.png`)) missingIcons.add(u.icon);
 if (missingIcons.size) {
   fs.writeFileSync('.scratch/missing-icons.txt', [...missingIcons].join(' '));

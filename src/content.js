@@ -144,6 +144,49 @@
     Object.assign(root.style, { inset: 'auto', position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 2147483000 });
   }
 
+  let unitInfo = null, tip = null, tipTimer = 0;
+  const RES = { Food: 'F', Wood: 'W', Gold: 'G', Stone: 'S' };
+
+  function onTipOver(e) {
+    const t = e.target.closest?.('[data-unit]');
+    if (!t || t.contains(e.relatedTarget)) return;
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => showTip(t), 350);
+  }
+
+  function onTipOut(e) {
+    const t = e.target.closest?.('[data-unit]');
+    if (!t || t.contains(e.relatedTarget)) return;
+    clearTimeout(tipTimer);
+    tip?.remove();
+    tip = null;
+  }
+
+  async function showTip(t) {
+    unitInfo ??= await fetch(chrome.runtime.getURL('data/units.json')).then((r) => r.json()).catch(() => ({}));
+    const u = unitInfo[t.dataset.unit];
+    if (!u || !t.isConnected || !root) return;
+    tip?.remove();
+    const stats = [`HP ${u.hp}`, `Atk ${u.atk}`, `Armor ${u.armor[0]}/${u.armor[1]}`, u.range > 0 && `Range ${u.range}`].filter(Boolean).join(' · ');
+    tip = el('div', { class: 'aoe2ov-tip' }, [
+      el('div', { class: 'aoe2ov-tip-head' }, [
+        el('img', { src: chrome.runtime.getURL(`assets/units/${t.dataset.unit}.png`), alt: '' }),
+        el('div', {}, [el('b', { text: u.name }), el('span', { class: 'aoe2ov-tip-age', text: [AGE_NAMES[u.age], Object.entries(u.cost).map(([k, v]) => `${v}${RES[k] || k}`).join(' ')].filter(Boolean).join(' · ') })]),
+      ]),
+      t.dataset.note && el('div', { class: 'aoe2ov-tip-note', text: t.dataset.note }),
+      u.about && el('div', { class: 'aoe2ov-tip-about', text: u.about }),
+      el('div', { class: 'aoe2ov-tip-stats', text: stats }),
+      u.strong && el('div', { class: 'aoe2ov-tip-strong' }, [el('b', { text: 'Strong vs ' }), u.strong]),
+      u.weak && el('div', { class: 'aoe2ov-tip-weak' }, [el('b', { text: 'Weak vs ' }), u.weak]),
+    ]);
+    root.append(tip);
+    const rr = root.getBoundingClientRect(), r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    let top = r.bottom - rr.top + 4;
+    if (top + h > rr.height && r.top - rr.top - h - 4 >= 0) top = r.top - rr.top - h - 4;
+    const left = Math.max(4, Math.min(r.left - rr.left, rr.width - w - 4));
+    Object.assign(tip.style, { left: `${left}px`, top: `${Math.max(4, top)}px` });
+  }
+
   function ensureUi() {
     if (root && root.isConnected && root.parentElement === host()) return;
     root?.remove();
@@ -151,6 +194,8 @@
     sides[0].dataset.origin = 'left';
     sides[1].dataset.origin = 'right';
     root = el('div', { class: 'aoe2ov-root' }, sides);
+    root.addEventListener('mouseover', onTipOver);
+    root.addEventListener('mouseout', onTipOut);
     host().append(root);
     syncFloating();
     for (const node of sides) makeDraggable(node);
@@ -248,7 +293,7 @@
     const wr = matchup ? matchup.p[side] : null;
     return el('div', { class: 'aoe2ov-line aoe2ov-vs' }, [
       el('span', { class: 'aoe2ov-vslabel', text: matchup?.map ? `vs ${other.code} · ${matchup.map}` : `vs ${other.code}` }),
-      ...picks.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: `${u.name} (good vs ${other.name})` })),
+      ...picks.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, 'data-unit': u.icon, 'data-note': `Good vs ${other.name}` })),
       wr != null && el('span', {
         class: `aoe2ov-wr ${wr >= 50 ? 'aoe2ov-wr-up' : 'aoe2ov-wr-down'}`,
         text: `${Math.round(wr)}% WR`,
@@ -265,13 +310,13 @@
     if (!pick) return null;
     const vs = pick.vs.map((u) => `${u.n} ${u.unit}`).join(', ');
     const ageNote = entry.age ? `${AGE_NAMES[entry.age]}${entry.ageSrc === 'icon' ? '' : ' (estimated)'} · ` : '';
-    return el('div', { class: 'aoe2ov-line aoe2ov-army', title: `${ageNote}Best against the enemy army: ${vs}` }, [
+    return el('div', { class: 'aoe2ov-line aoe2ov-army' }, [
       entry.age && el('img', { class: 'aoe2ov-age', src: chrome.runtime.getURL(`assets/ages/${AGE_ICONS[entry.age]}.png`), alt: AGE_NAMES[entry.age] }),
-      el('span', { class: 'aoe2ov-vslabel', text: 'Should build' }),
+      el('span', { class: 'aoe2ov-vslabel', text: 'Should build', title: `${ageNote}Best against the enemy army: ${vs}` }),
       ...pick.units.map((u, i) => el('span', { class: 'aoe2ov-pick' }, [
         i > 0 && el('span', { class: 'aoe2ov-sep', text: '+' }),
-        el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name }),
-        el('b', { class: 'aoe2ov-build', text: u.name }),
+        el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, 'data-unit': u.icon }),
+        el('b', { class: 'aoe2ov-build', text: u.name, 'data-unit': u.icon }),
       ])),
     ]);
   }
@@ -297,7 +342,7 @@
     const details = el('div', { class: 'aoe2ov-details' }, [
       el('div', { class: 'aoe2ov-dlabel', text: 'Best units' }),
       el('ol', { class: 'aoe2ov-best' }, c.bestUnits.map((u, i) =>
-        el('li', {}, [el('i', { text: String(i + 1) }), el('img', { src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: '' }), el('span', { text: u.name })])
+        el('li', {}, [el('i', { text: String(i + 1) }), el('img', { src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: '', 'data-unit': u.icon }), el('span', { text: u.name })])
       )),
       el('div', { class: 'aoe2ov-dname', text: `${c.name} · ${c.type}` }),
       el('ul', {}, c.bonuses.map((b) => el('li', { text: b }))),
@@ -312,7 +357,7 @@
         entry.player && el('span', { class: 'aoe2ov-player', text: entry.player.name, style: { color }, title: entry.player.elo ? `${entry.player.name} · RM 1v1 Elo ${entry.player.elo}` : entry.player.name }),
       ]),
       el('div', { class: 'aoe2ov-line aoe2ov-line2' }, [
-        ...c.uu.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, title: u.name })),
+        ...c.uu.map((u) => el('img', { class: 'aoe2ov-uu', src: chrome.runtime.getURL(`assets/units/${u.icon}.png`), alt: u.name, 'data-unit': u.icon })),
         el('span', { class: 'aoe2ov-uuname', text: c.uu.map((u) => u.name).join(', ') }),
       ]),
       res?.oneVsOne && versus(entry, res.teams[1 - side][0], res.matchup, side),
